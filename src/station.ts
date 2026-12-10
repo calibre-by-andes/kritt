@@ -13,7 +13,7 @@ import { STATION, type StationStrings } from "./i18n-station.ts";
 import { isVoice, lineSide, voiceLabel, voiceSides, type VoiceSide, type Voices } from "./voices.ts";
 
 export type CheckStatus = "have" | "ask" | "missing";
-export type TopicId = "objective" | "problems" | "visionmatch" | "value" | "power" | "plan";
+export type TopicId = "objective" | "problems" | "fit" | "value" | "power" | "plan";
 
 type Text = Record<Lang, string>;
 const text = (pick: (strings: StationStrings) => string): Text => Object.fromEntries(LANG_CODES.map((l) => [l, pick(STATION[l])])) as Text;
@@ -22,7 +22,7 @@ const text = (pick: (strings: StationStrings) => string): Text => Object.fromEnt
 const SHAPE: { id: TopicId; checks: string[] }[] = [
   { id: "objective", checks: ["goal", "timing", "issue"] },
   { id: "problems", checks: ["cause", "impact", "tried"] },
-  { id: "visionmatch", checks: ["fix_view", "match", "why_us"] },
+  { id: "fit", checks: ["fix_view", "match", "why_us"] },
   { id: "value", checks: ["metric", "cost_of_waiting", "personal"] },
   { id: "power", checks: ["decider", "others", "process"] },
   { id: "plan", checks: ["next_step", "timeline", "concerns"] },
@@ -204,22 +204,22 @@ export function applyMeeting(m: Meeting, body: { length_min?: unknown; action?: 
 }
 
 /**
- * VisionMatch is the slowest topic to fill because its three checks need different evidence. fix_view had no hint at all,
+ * Fit is the slowest topic to fill because its three checks need different evidence. fix_view had no hint at all,
  * and match / why_us asked for an explicit "yes" that clients rarely say aloud. This text says what counts for each.
  */
-export const VISIONMATCH_GUIDANCE = [
-  "visionmatch.fix_view = the client describes, in any words, what a fix must do or what the wanted future looks like (\"know before the shipment spoils\", \"the alert reaches the right person\"). have as soon as the client says it, no seller line needed.",
-  "visionmatch.match = something we offer was set against that need (the seller proposes it, or the client asks for it) and the client accepts it: says yes, repeats it back, or moves on as if it holds (asks how it works, what the setup or price is, how to start a pilot, or says it reassures them). Agreement can be implicit and can come lines later than the seller's point, so use the earlier lines. Not have if the client objected and nothing answered it, or only the seller spoke.",
-  "visionmatch.why_us = the seller names what is different from today's tool or the alternatives (a ready connector, other customers, a pilot that proves it), and the client does not reject it: they acknowledge it, are reassured, or build on it. A plain feature list with no client reaction is ask, not have.",
-  "A VisionMatch check stays ask only while the client has not yet reacted or the point is still open. Do not hold a check at ask once the conversation already contains it.",
+export const FIT_GUIDANCE = [
+  "fit.fix_view = the client describes, in any words, what a fix must do or what the wanted future looks like (\"know before the shipment spoils\", \"the alert reaches the right person\"). have as soon as the client says it, no seller line needed.",
+  "fit.match = something we offer was set against that need (the seller proposes it, or the client asks for it) and the client accepts it: says yes, repeats it back, or moves on as if it holds (asks how it works, what the setup or price is, how to start a pilot, or says it reassures them). Agreement can be implicit and can come lines later than the seller's point, so use the earlier lines. Not have if the client objected and nothing answered it, or only the seller spoke.",
+  "fit.why_us = the seller names what is different from today's tool or the alternatives (a ready connector, other customers, a pilot that proves it), and the client does not reject it: they acknowledge it, are reassured, or build on it. A plain feature list with no client reaction is ask, not have.",
+  "A Fit check stays ask only while the client has not yet reacted or the point is still open. Do not hold a check at ask once the conversation already contains it.",
 ].join(" ");
 
-const SYSTEM = `You keep a seller's private live checklist during a sales conversation (value selling).
+const SYSTEM = `You keep a seller's private live checklist during a sales conversation (AndesSelling).
 You get the checklist with current statuses, some earlier lines for context, and NEW transcript lines with ids.
 Call update_station once. Rules:
-- For every NEW line give speaker (seller = the one selling, asking discovery questions or presenting; client = the buyer side) and topic (one of: objective, problems, visionmatch, value, power, plan, other). If the line says it came from a mic channel it is the seller. A tab line is the call audio: normally the client side, but it may carry an anonymous voice id (tab spk_0, tab spk_1, ...) and one of those voices can be the seller's own colleague on the call, so judge each voice by what it says (selling, presenting, answering for the seller's company = seller; describing their own business, needs and buying = client). A line may carry an anonymous voice id (spk_0, spk_1, ...): the same id is the same person, so label it the same way every time. A "Voices the seller marked" line gives sides the seller set by hand: use them as given. Small talk and logistics are "other".
+- For every NEW line give speaker (seller = the one selling, asking discovery questions or presenting; client = the buyer side) and topic (one of: objective, problems, fit, value, power, plan, other). If the line says it came from a mic channel it is the seller. A tab line is the call audio: normally the client side, but it may carry an anonymous voice id (tab spk_0, tab spk_1, ...) and one of those voices can be the seller's own colleague on the call, so judge each voice by what it says (selling, presenting, answering for the seller's company = seller; describing their own business, needs and buying = client). A line may carry an anonymous voice id (spk_0, spk_1, ...): the same id is the same person, so label it the same way every time. A "Voices the seller marked" line gives sides the seller set by hand: use them as given. Small talk and logistics are "other".
 - checks: only checks whose status should CHANGE. have = the client has said it, even in one sentence, clearly enough to write down (a figure, a date, a name, their words). ask = it came up only vaguely, or the seller asked and the answer is still open. missing = not touched yet. Never move have back. When the client confirms a summary ("yes, that's right"), the summarised checks are have.
-- Check hints: objective.timing = any deadline or date for the goal (why now is a bonus). objective.issue = what goes wrong with today's way. problems.tried = how they do it today or what they tried (a folder, phone calls, a workaround). ${VISIONMATCH_GUIDANCE} value.metric = any number for the goal or the loss. value.cost_of_waiting = what happens or is lost if nothing changes. power.others = anyone else named with a role (owner, partner, foreman, users). power.process = budget limits, approval steps, how they buy. plan.timeline = dates for the next steps or the start. plan.concerns = any worry or doubt the client raises: ask while it is open, have once the seller answered it and the client accepts. note = at most 12 words in the conversation language, the client's point (no names of people or companies).
+- Check hints: objective.timing = any deadline or date for the goal (why now is a bonus). objective.issue = what goes wrong with today's way. problems.tried = how they do it today or what they tried (a folder, phone calls, a workaround). ${FIT_GUIDANCE} value.metric = any number for the goal or the loss. value.cost_of_waiting = what happens or is lost if nothing changes. power.others = anyone else named with a role (owner, partner, foreman, users). power.process = budget limits, approval steps, how they buy. plan.timeline = dates for the next steps or the start. plan.concerns = any worry or doubt the client raises: ask while it is open, have once the seller answered it and the client accepts. note = at most 12 words in the conversation language, the client's point (no names of people or companies).
 - questions: for each topic that is not complete, up to 2 short questions the seller could ask next, in the conversation language, open and in plain words, building on what the client just said. Do not ask for anything already have. Return questions for topics whose questions should change, and for any topic that has none yet once it comes up.
 - Only use what is in the transcript. Do not guess.`;
 export const STATION_PROMPT = SYSTEM;

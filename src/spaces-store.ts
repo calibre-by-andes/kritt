@@ -600,7 +600,7 @@ export class SpaceStore {
       this.db.prepare("UPDATE deal_cases SET space_id = ? WHERE workspace = ? AND opportunity_id = ?").run(toSpaceId, workspace, opportunityId);
       // The deal's workstreams, their log and their proposals carry the space stamp too (src/workstream-store.ts); the rows themselves never change.
       for (const table of ["workstreams", "workstream_changes", "workstream_proposals"]) this.db.prepare(`UPDATE ${table} SET space_id = ? WHERE workspace = ? AND opportunity_id = ?`).run(toSpaceId, workspace, opportunityId);
-      for (const table of ["signal_targets", "signals", "research_runs", "research_results", "research_findings"]) {
+      for (const table of ["signal_targets", "signals"]) {
         if (this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(table)) {
           this.db.prepare(`UPDATE ${table} SET space_id = ? WHERE workspace = ? AND opportunity_id = ?`).run(toSpaceId,workspace,opportunityId);
         }

@@ -3,7 +3,7 @@
     {
       "id": "harbor",
       "name": "Harbor Advisory (fictional)",
-      "features": ["research", "signals"],
+      "features": ["signals"],
       "ownDomains": ["harbor-advisory.example"]
     },
     {

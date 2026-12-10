@@ -27,7 +27,6 @@ const config = loadConfig({
   KRITT_REGISTRATION: "open",
   KRITT_PUBLIC_URL: base,
   KRITT_MCP_REDIRECT_HOSTS: "",
-  KRITT_RESEARCH_LIVE: "0",
   ANTHROPIC_API_KEY: "",
   ELEVENLABS_API_KEY: "",
   AZURE_SPEECH_KEY: "",

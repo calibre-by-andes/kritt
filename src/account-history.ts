@@ -12,7 +12,7 @@ import type { LiveRow } from "./live-store.ts";
 import type { GoalResult } from "./meeting-goal.ts";
 import type { WorkstreamChange } from "./workstream-store.ts";
 
-export const HISTORY_KINDS = ["meeting", "event", "workstream", "signal","research"] as const;
+export const HISTORY_KINDS = ["meeting", "event", "workstream", "signal"] as const;
 export type HistoryKind = (typeof HISTORY_KINDS)[number];
 export const isHistoryKind = (v: unknown): v is HistoryKind => (HISTORY_KINDS as readonly unknown[]).includes(v);
 /** The most entries one answer carries. */
@@ -71,16 +71,14 @@ export function changeEntry(c: WorkstreamChange, by: string): HistoryEntry {
 
 export const signalEntry = (s:{id:string;title:string;feed:string;state_at:string|null;fetched_at:string}):HistoryEntry =>
   base("signal",s.state_at??s.fetched_at,s.id,"#signals",s.feed,oneLine(s.title,200));
-export const researchEntry=(s:{id:string;title:string;factor:string;state_at:string|null}):HistoryEntry =>
-  base("research",s.state_at??"",s.id,"#signals",s.factor,oneLine(s.title,200));
-const KIND_ORDER: Record<HistoryKind, number> = { meeting: 0, event: 1, workstream: 2, signal: 3,research:4 };
+const KIND_ORDER: Record<HistoryKind, number> = { meeting: 0, event: 1, workstream: 2, signal: 3 };
 
 /**
  * The timeline: every entry, newest first (a tie goes meeting, event, workstream, then by id, so the order never shuffles), at most HISTORY_MAX,
  * optionally one kind only. An unknown kind filter is no filter.
  */
-export function mergeHistory(parts: { meetings?: HistoryEntry[]; events?: HistoryEntry[]; changes?: HistoryEntry[]; signals?:HistoryEntry[];research?:HistoryEntry[] }, opts: { kind?: unknown; limit?: number } = {}): HistoryEntry[] {
-  const all = [...(parts.meetings ?? []), ...(parts.events ?? []), ...(parts.changes ?? []), ...(parts.signals ?? []),...(parts.research??[])];
+export function mergeHistory(parts: { meetings?: HistoryEntry[]; events?: HistoryEntry[]; changes?: HistoryEntry[]; signals?:HistoryEntry[] }, opts: { kind?: unknown; limit?: number } = {}): HistoryEntry[] {
+  const all = [...(parts.meetings ?? []), ...(parts.events ?? []), ...(parts.changes ?? []), ...(parts.signals ?? [])];
   const want = isHistoryKind(opts.kind) ? opts.kind : null;
   return all
     .filter((e) => !want || e.kind === want)

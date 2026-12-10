@@ -2,7 +2,7 @@
  * The business case of one deal (docs/ONE-CASE-DESIGN.md) as a tree, each level with a KPI:
  * corporate objective (owned by the CEO) -> mission-critical priorities (programmes owned by a line of business) -> under each one,
  * rows of challenge + client initiative ("two sides of the same coin") with our resource plan and anticipated ROI, and the fix picture
- * and value that row serves. Power, plan, people, the four ValueSelling scores and "tackle next meeting" sit beside the tree.
+ * and value that row serves. Power, plan, people, the four AndesSelling scores and "tackle next meeting" sit beside the tree.
  * Every leaf item carries a status, its sources (with a quote) and when it was last confirmed.
  *
  * Status rules, enforced here and never left to the model:

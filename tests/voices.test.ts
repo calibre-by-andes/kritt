@@ -63,8 +63,8 @@ test("tab lines with a voice id are no longer forced to the client: the model's 
     lines: [
       { id: "m", speaker: "client", topic: "other" },
       { id: "a", speaker: "client", topic: "problems" },
-      { id: "b", speaker: "seller", topic: "visionmatch" },
-      { id: "c", speaker: "seller", topic: "visionmatch" },
+      { id: "b", speaker: "seller", topic: "fit" },
+      { id: "c", speaker: "seller", topic: "fit" },
       { id: "d", speaker: "seller", topic: "other" },
     ],
   };

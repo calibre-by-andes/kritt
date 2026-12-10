@@ -39,7 +39,7 @@ const mock = {
   async create(body: Record<string, unknown>) {
     if ((body.tools as any[] | undefined)?.[0]?.name === "plan") {
       mock.plans.push(structuredClone(body));
-      return mock.planQueue.shift() ?? { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot with the quality team.", arc: ["Discovery of the repeat findings", "VisionMatch: one place for review evidence", "Power: who signs", "Plan: a dated pilot"], pov: "One place for review evidence may calm the audit cycle. A hypothesis to confirm.", target_next_step: "Simon and the QA lead meet us on a date in the next two weeks to scope the pilot." } }], usage: { input_tokens: 4500, output_tokens: 320 } };
+      return mock.planQueue.shift() ?? { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot with the quality team.", arc: ["Discovery of the repeat findings", "Fit: one place for review evidence", "Power: who signs", "Plan: a dated pilot"], pov: "One place for review evidence may calm the audit cycle. A hypothesis to confirm.", target_next_step: "Simon and the QA lead meet us on a date in the next two weeks to scope the pilot." } }], usage: { input_tokens: 4500, output_tokens: 320 } };
     }
     mock.calls.push(structuredClone(body));
     const r = mock.queue.shift();
@@ -80,7 +80,7 @@ const seller = await signUp("seller@example.com");
 const other = await signUp("other@example.com");
 
 const FILE_MARKER = "FILE-ONLY-SECRET-4410";
-const empty = { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" };
+const empty = { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" };
 const model = {
   summary: "Orchard wants a calmer way to run its quality reviews.",
   goal: "Agree a pilot with the quality team.",
@@ -88,7 +88,7 @@ const model = {
   our_attendees: [{ name: "Anna Seller", role: "Account lead" }],
   their_attendees: [{ name: "Simon Larch", role: "Head of Quality" }],
   stakeholders: [
-    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], visionmatch: "One place for review evidence", value_business: [], value_personal: [], objections: ["We already have a validated system", "Who maintains this after the pilot?"], how_they_talk: "Dry, precise", relationships: [], vp: { ...empty, business_issue: "Audit findings keep recurring" } },
+    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], fit: "One place for review evidence", value_business: [], value_personal: [], objections: ["We already have a validated system", "Who maintains this after the pilot?"], how_they_talk: "Dry, precise", relationships: [], vp: { ...empty, business_issue: "Audit findings keep recurring" } },
   ],
   checklist: [
     { key: "objective.goal", status: "have", note: "Calmer quality reviews before the 2027 audit", source: "x" },
@@ -158,7 +158,7 @@ test("the rules answer what the person just said first, then steer by the arc, a
   assert.match(system, /First answer what the other person just said when it needs an answer \(an objection, a question, a worry, a request\)/);
   assert.ok(system.indexOf("First answer what the other person just said") < system.indexOf("Never ask again a topic"), "answering comes before steering");
   assert.match(system, /open \(invite them to describe\)/);
-  assert.match(system, /VISIONMATCH HYPOTHESIS/);
+  assert.match(system, /FIT HYPOTHESIS/);
   assert.match(system, /Never contradict a hard line/);
   assert.match(system, /not in CASE or SCRIPT/);
   assert.match(system, /Never use dashes/);

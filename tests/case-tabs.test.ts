@@ -2,15 +2,10 @@
 import "./legacy-seats.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attendeesOf, crmNotes, groupOf, hashFor, liveShares, mergePeople, meetingRecords, nameKey, notesOf, tabFromHash, TAB_GROUPS, TABS, researchNeedsAttention } from "../web/case-tabs.js";
+import { attendeesOf, crmNotes, groupOf, hashFor, liveShares, mergePeople, meetingRecords, nameKey, notesOf, tabFromHash, TAB_GROUPS, TABS } from "../web/case-tabs.js";
 
-test("Signals flags an approval or an unseen completed research run", () => {
+test("Signals is a tab", () => {
   assert.equal(TABS.find(([key])=>key==="signals")?.[1],"Signals");
-  assert.equal(researchNeedsAttention({id:"request",state:"awaiting_approval"},"request"),true);
-  assert.equal(researchNeedsAttention({id:"result",state:"done"}),true);
-  assert.equal(researchNeedsAttention({id:"result",state:"done"},"result"),false);
-  for(const state of ["queued","running","failed","capped","cancelled","declined"])assert.equal(researchNeedsAttention({id:"run",state}),false);
-  assert.equal(researchNeedsAttention(null),false);
 });
 
 test("tabFromHash: four tabs, hash decides, anything else is the Business case", () => {

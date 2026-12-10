@@ -431,7 +431,7 @@ function bindModal(boardId) {
   const shareCase = app.querySelector("#case");
   if (shareCase) {
     shareCase.onclick = async () => {
-      for (const field of ["objective", "business_issue", "problems", "fix_view", "visionmatch", "business_value", "plan", "objections", "next_advance"]) {
+      for (const field of ["objective", "business_issue", "problems", "fix_view", "fit", "business_value", "plan", "objections", "next_advance"]) {
         await api(`/api/boards/${boardId}/share-field`, { method: "POST", body: { field, shared: true } });
       }
       state.board = await api(`/api/boards/${boardId}`);

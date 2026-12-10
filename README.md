@@ -47,7 +47,7 @@ A workspace is a wall. It has its own CRM (a Twenty workspace), people, deals, b
 
 ## Sales methodology
 
-Kritt checks a conversation against a methodology. The default is a **four-factor check**: Fit, Value, Power and Plan, three questions each, after a short opening on the goal and the problems. A methodology is plain data. You can switch to the small example (`KRITT_METHODOLOGY=three-questions`) or write your own file, including one you hold a licence for. See `docs/methodology.md`.
+Kritt checks a conversation against a methodology. The default is **AndesSelling**: four factors (Fit, Value, Power and Plan), three questions each, after a short opening on the goal and the problems. A methodology is plain data. You can switch to the small example (`KRITT_METHODOLOGY=three-questions`) or write your own file, including one you hold a licence for. See `docs/methodology.md`.
 
 ## Agent gateway
 
@@ -75,4 +75,4 @@ An agent gets a **bot token** (`Authorization: Bearer kritt_...`). With that tok
 
 ## Licence
 
-No licence file is in this extract yet. See `CONTRIBUTING.md` and the maintainers' notes before you reuse the code.
+Apache-2.0. See `LICENSE` and `NOTICE`. "Kritt" and "AndesSelling" are names of Andes: see `TRADEMARKS.md`. A fork must use another name.

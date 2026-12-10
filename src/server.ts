@@ -39,13 +39,6 @@ import { createServiceRoutes } from "./service-routes.ts";
 import { createReconcileRoutes } from "./reconcile-routes.ts";
 import { createSignalRoutes } from "./signal-routes.ts";
 import { createSignalJob } from "./signals/fetch-job.ts";
-import { createResearchJob } from "./research/job.ts";
-import { createFixtureEngine } from "./research/fixture-engine.ts";
-import { createResearchRoutes } from "./research/routes.ts";
-import type { ResearchEngine } from "./research/engine.ts";
-import { configuredResearch } from "./research/managed-agents.ts";
-import { testLedger } from "./research/ledger.ts";
-import { EMPTY_RESEARCH_IDS,guardLiveResearch,parseResearchTestDeals } from "./research/live-gate.ts";
 import { createSpaceFeedRoutes } from "./space-feed.ts";
 import { createPinRoutes } from "./pin-routes.ts";
 import { createContractRoutes } from "./contract-routes.ts";
@@ -90,7 +83,6 @@ import { batchSegments, type BatchLimits } from "./extract-batches.ts";
 import { countMerge, mergeUsers, resolveMerge } from "./user-merge.ts";
 import { isScannerProbe } from "./scanner-trap.ts";
 import { UPLOAD_MAX_BYTES } from "../web/upload-kinds.js";
-import { workspaceHas } from "./workspaces.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WEB = path.join(ROOT, "web");
@@ -299,7 +291,7 @@ class Extractor {
 export type App = ReturnType<typeof createApp>;
 
 /** overrides: tests inject a CRM-fields source instead of the model call. */
-export function createApp(config: AppConfig, overrides: { now?: () => number; personSources?: PersonSources; reconcile?: { sources?: PersonSources; now?: () => number }; crmFields?: CrmFieldsSource; demosDir?: string; caseBuilder?: CaseBuilder; askClient?: AskClient; businessCaseCaller?: CaseCaller; listenerModels?: ListenDeps["models"]; workModels?: (who: { userId: string; ws: string }) => WorkModels; llm?: Llm; researchFixtureEngine?: ResearchEngine; researchLiveEngine?: ResearchEngine; resume?: { graceMs?: number; now?: () => number } } = {}) {
+export function createApp(config: AppConfig, overrides: { now?: () => number; personSources?: PersonSources; reconcile?: { sources?: PersonSources; now?: () => number }; crmFields?: CrmFieldsSource; demosDir?: string; caseBuilder?: CaseBuilder; askClient?: AskClient; businessCaseCaller?: CaseCaller; listenerModels?: ListenDeps["models"]; workModels?: (who: { userId: string; ws: string }) => WorkModels; llm?: Llm; resume?: { graceMs?: number; now?: () => number } } = {}) {
   /** Guided demos: folders found at start. The demo routes read only these, never the database. */
   const demos = scanDemos(overrides.demosDir ?? path.join(ROOT, "demos"));
   const store = openStore(config.dbPath, config.sqliteJournal);
@@ -708,33 +700,6 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   createSignalRoutes({store,deals,enabled:signalJob.enabled,refresh:signalJob.refresh,refreshState:signalJob.refreshState}).mount({on,requireUser,readJson,send});
   const signalsTimer = setInterval(()=>void signalJob.tick().catch(()=>{}),15*60_000);
   signalsTimer?.unref();
-  const researchEngine = overrides.researchFixtureEngine ?? createFixtureEngine();
-  if(!researchEngine.synthetic)throw new Error("The fixture must be a synthetic engine.");
-  const researchIds=config.researchLive?parseResearchTestDeals(config.researchTestDeals):EMPTY_RESEARCH_IDS;
-  if(config.researchLive&&!researchIds.size)throw new Error("A live research test needs a private deal allowlist.");
-  const ledger=researchIds.size?testLedger(store.database,(ws,id)=>workspaceHas(ws,"research")&&researchIds.has(id)):null;
-  if(ledger)store.research.useTestLedger(ledger);
-  // An uncleaned row locks admission at startup; the client remains available only to recover it.
-  const bootRecoveryOnly=ledger?.hasOpen()??false;
-  const upstream=researchIds.size?(overrides.researchLiveEngine??configuredResearch({
-    ...config,researchAgentsPath:path.join(path.dirname(config.dbPath),"research-agents.json"),
-  })):null;
-  if(researchIds.size&&!upstream)throw new Error("The research test requires its configured credentials.");
-  const liveResearch=upstream&&ledger?guardLiveResearch(store.database,upstream,researchIds,{
-    ledger,onSession:(id,session)=>store.research.session(id,session),
-  }):null;
-  const liveAllows=(user:{email:string},ws:string,id:string)=>!bootRecoveryOnly&&workspaceHas(ws,"research")&&researchIds.has(id)&&isOwner(user);
-  const researchJob=createResearchJob(store.research,researchEngine,overrides.now,liveResearch?{
-    engine:liveResearch,allowed:r=>{
-      const u=store.userById(r.approved_by??r.requested_by);
-      return Boolean(u&&liveAllows(u,r.workspace,r.opportunity_id));
-    },
-  }:undefined);
-  const researchRoutes=createResearchRoutes({store,deals,engine:researchEngine,job:researchJob,cap:config.researchRunCents??300,
-    daily:config.researchDailyCents??1500,live:liveResearch?{engine:liveResearch,allows:liveAllows}:undefined});
-  researchRoutes.mount({on,requireUser,readJson,readRaw,send});
-  const researchTimer=setInterval(()=>void researchJob.tick().catch(()=>{}),liveResearch?5000:30000);
-  researchTimer.unref();
   createBotRoutes({ store, deals, changes }).mount({ on, requireUser, requireSession, readJson, send });
   // Stored person and case pages: rebuilt every night, served while current (src/page-builder.ts). The timer is cleared on close; hour -1 switches it off.
   const pageSources = overrides.personSources ?? twentySources(deals, overrides.now);
@@ -755,7 +720,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   createSkillRoutes({ skill }).mount({ on, requireUser, send });
   const mandate = createMandateRoutes({ store, workspaces: () => crm.workspaces(), deals, changes, skill, standardsOf: shelf.standardsOf });
   mandate.mount({ on, requireUser, requireSession, requireOwnerSession, readJson, send });
-  botTools = createBotTools({ store, deals, requestResearch:researchRoutes.botRequest, workspaces: () => crm.workspaces(), skill, mandate, rota, now: overrides.now, personSources: pageSources, pages, rerunIngestion: (userId, ws, dealId) => caseRoutes.rerun(userId, ws, dealId), addCaseNote: (userId, ws, dealId, input) => caseRoutes.noteTo(userId, ws, dealId, input), canWriteDeal: (userId, ws, dealId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && (isOwner(u) || (store.spaces.scoped(u.id) && store.spaces.mayDeal(u.id, ws, dealId, "write")))); }, canRerun: (userId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && isOwner(u)); } });
+  botTools = createBotTools({ store, deals, workspaces: () => crm.workspaces(), skill, mandate, rota, now: overrides.now, personSources: pageSources, pages, rerunIngestion: (userId, ws, dealId) => caseRoutes.rerun(userId, ws, dealId), addCaseNote: (userId, ws, dealId, input) => caseRoutes.noteTo(userId, ws, dealId, input), canWriteDeal: (userId, ws, dealId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && (isOwner(u) || (store.spaces.scoped(u.id) && store.spaces.mayDeal(u.id, ws, dealId, "write")))); }, canRerun: (userId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && isOwner(u)); } });
   createProposalRoutes({ store, workspaces: () => crm.workspaces(), isOwner: (userId) => isOwner(store.userById(userId)) }).mount({ on, requireUser, requireSession, requireOwnerSession, readJson, send });
   const askApi = createAsk({ store, config, deals, changes, view: (boardId) => station.view(boardId), workspaces: () => crm.workspaces(), isOwner, client: overrides.askClient });
   askApi.mount({ on, requireUser, requireOwner, readJson, send });
@@ -1831,13 +1796,11 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
         clearInterval(sweeper);
         if (pagesTimer) clearInterval(pagesTimer);
         if (signalsTimer) clearInterval(signalsTimer);
-        clearInterval(researchTimer);
-        const researchDone=researchJob.stop();
         extractor.dispose();
         station.dispose();
         wss.close();
         server.close(() => {
-          void Promise.allSettled([researchDone,...transcribing]).then(() => {
+          void Promise.allSettled([...transcribing]).then(() => {
             store.close();
             resolve();
           });

@@ -179,9 +179,9 @@ test("client projection drops scores, notes, method terms and unshared items", (
     { ...base, id: "b", field: "internal_notes", text: "Virker stresset", label: "GUESS", quote_ids: [], shared: true, confidence: 1 },
     { ...base, id: "c", field: "differentiation", text: "Eget navn", label: "MENTIONED", quote_ids: ["s1"], shared: true },
     { ...base, id: "d", field: "personal_value", text: "Jeg jobber kveldene.", label: "MENTIONED", quote_ids: ["s1"], shared: false },
-    { ...base, id: "e", field: "problems", text: "Their VisionMatch is already qualified.", label: "MENTIONED", quote_ids: ["s1"], shared: true },
+    { ...base, id: "e", field: "problems", text: "Their Fit is already qualified.", label: "MENTIONED", quote_ids: ["s1"], shared: true },
     { ...base, id: "f", field: "power", text: "Jeg bestemmer innkjøp under femti tusen.", label: "MENTIONED", quote_ids: ["s1"], shared: false },
-    { ...base, id: "g", field: "visionmatch", text: "Butikken står klar på deres eget navn.", label: "CONFIRMED", quote_ids: ["s1"], shared: true },
+    { ...base, id: "g", field: "fit", text: "Butikken står klar på deres eget navn.", label: "CONFIRMED", quote_ids: ["s1"], shared: true },
     { ...base, id: "h", field: "objections", text: "Jeg er usikker på om vi rekker det før jul.", label: "MENTIONED", quote_ids: ["s1"], shared: true },
   ];
   const { view, blocked } = projectClient({
@@ -195,14 +195,14 @@ test("client projection drops scores, notes, method terms and unshared items", (
   });
   assertClientSafe(view);
   const blob = JSON.stringify(view);
-  assert.equal(blob.includes("VisionMatch"), false);
+  assert.equal(blob.includes("Fit"), false);
   assert.equal(blob.includes("score"), false);
   assert.equal(blob.includes("Virker stresset"), false);
   assert.equal(blob.includes("kveldene"), false);
   assert.equal(blob.includes("Eget navn"), false);
   assert.match(blob, /Ditt mål/);
   assert.match(blob, /tretti prosent/);
-  assert.equal(blob.includes("visionmatch"), false);
+  assert.equal(blob.includes("fit"), false);
   assert.equal(blob.includes("objections"), false);
   assert.equal(view.sections[0]?.key, "goal");
   assert.equal(blocked.some((entry) => entry.item_id === "b"), true);
@@ -242,7 +242,7 @@ test("a shared personal line can be shown, and a paused view stays frozen", () =
   const later = projectClient({
     title: "Atelier",
     language: "nb",
-    items: [{ ...item, text: "Hemmelig oppdatering med Power og VisionMatch" }],
+    items: [{ ...item, text: "Hemmelig oppdatering med Power og Fit" }],
     segments,
     seq: 9,
     mode: "live",
@@ -258,7 +258,7 @@ test("the weakest factor is named and a zero means not qualified", () => {
   const empty = factorCheck([], "nb", "t");
   assert.equal(empty.qualified, false);
   assert.equal(empty.weakest, "power");
-  assert.equal(empty.visionmatch.score_vault, 0);
+  assert.equal(empty.fit.score_vault, 0);
 
   const items: Item[] = [
     item("objective", "Vi vil ha tretti prosent mer omsetning.", "CONFIRMED"),
@@ -269,7 +269,7 @@ test("the weakest factor is named and a zero means not qualified", () => {
     item("next_advance", "Jeg kan sende tallene på fredag.", "CO_OWNED"),
   ];
   const scored = factorCheck(items, "nb", "t");
-  assert.equal(scored.visionmatch.score_vault > 0, true);
+  assert.equal(scored.fit.score_vault > 0, true);
   assert.equal(scored.power.score_vault > 0, true);
   assert.equal(scored.plan.score_vault > 0, true);
   assert.ok(scored.suggestion.length > 10);
@@ -301,7 +301,7 @@ test("the Norwegian role-play fills the board with verbatim quotes", () => {
   const result = run([], segments, ops);
   assert.equal(result.rejected.length, 0, JSON.stringify(result.rejected));
   const fields = new Set(result.items.filter((item) => item.status === "active").map((item) => item.field));
-  const wanted = ["objective", "business_issue", "problems", "fix_view", "business_value", "personal_value", "power", "plan", "next_advance", "objections", "visionmatch"] as const;
+  const wanted = ["objective", "business_issue", "problems", "fix_view", "business_value", "personal_value", "power", "plan", "next_advance", "objections", "fit"] as const;
   for (const field of wanted) {
     assert.equal(fields.has(field), true, `missing ${field}; have ${[...fields].join(",")}`);
   }
@@ -312,7 +312,7 @@ test("the Norwegian role-play fills the board with verbatim quotes", () => {
     const quoted = segments.find((segment) => segment.id === item.quote_ids[0]);
     assert.equal(quoted?.text.includes(item.text.replace(/…$/, "")) || quoted?.text === item.text || quoteIsVerbatim(item.text, quoted?.text ?? ""), true);
   }
-  const vision = result.items.find((item) => item.field === "visionmatch");
+  const vision = result.items.find((item) => item.field === "fit");
   assert.equal(vision?.label, "CONFIRMED");
 });
 

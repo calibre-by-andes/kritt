@@ -1,5 +1,5 @@
 /**
- * The default methodology: the four-factor check. After a short opening (the goal, the problems), a conversation is checked on four
+ * The default methodology: AndesSelling. After a short opening (the goal, the problems), a conversation is checked on four
  * factors, each with three questions: Fit (their picture of the fix and how we match it), Value, Power and Plan. Each factor is scored
  * 0 to 4 (0 nothing, 1 a guess, 2 mentioned by the buyer, 3 confirmed by the buyer, 4 evidenced or co-owned).
  *
@@ -15,7 +15,7 @@ const station = (pick: (s: StationStrings) => string): Localized => Object.fromE
 const SHAPE: { id: string; checks: string[] }[] = [
   { id: "objective", checks: ["goal", "timing", "issue"] },
   { id: "problems", checks: ["cause", "impact", "tried"] },
-  { id: "visionmatch", checks: ["fix_view", "match", "why_us"] },
+  { id: "fit", checks: ["fix_view", "match", "why_us"] },
   { id: "value", checks: ["metric", "cost_of_waiting", "personal"] },
   { id: "power", checks: ["decider", "others", "process"] },
   { id: "plan", checks: ["next_step", "timeline", "concerns"] },
@@ -23,8 +23,8 @@ const SHAPE: { id: string; checks: string[] }[] = [
 
 export const FOUR_FACTOR: Methodology = {
   schema: 1,
-  id: "four-factor",
-  name: "Four-factor check",
+  id: "andesselling",
+  name: "AndesSelling",
   version: "1.0.0",
   summary: "Goal and problems first, then four scored factors: Fit, Value, Power and Plan, three questions each.",
   license: "Apache-2.0",
@@ -36,7 +36,7 @@ export const FOUR_FACTOR: Methodology = {
   })),
   // Ties go to the factor that is hardest to repair first: Power, then Plan, then Value, then Fit.
   factors: [
-    { key: "visionmatch", label: "Fit", topic: "visionmatch", tieRank: 4 },
+    { key: "fit", label: "Fit", topic: "fit", tieRank: 4 },
     { key: "value", label: "Value", topic: "value", tieRank: 3 },
     { key: "power", label: "Power", topic: "power", tieRank: 1 },
     { key: "plan", label: "Plan", topic: "plan", tieRank: 2 },

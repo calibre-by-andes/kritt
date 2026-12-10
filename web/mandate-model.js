@@ -12,14 +12,13 @@ export const blankRoutine = () => ({ id: "", kind: "first_touch", label: "", tar
 
 /** The floor as the page edits it (text fields), from the API's shape. */
 export const floorState = (floor) => ({ ...structuredClone(floor),
-  needs_owner:floor.allow_research_spend===true?floor.needs_owner:[...new Set([...floor.needs_owner,"research_spend"])],
+  needs_owner:floor.needs_owner,
   do_not_contact: floor.do_not_contact.map((s) => ({ ...s, until: s.until || "" })) });
 export const floorPayload = (s) => ({
   intent: s.intent.filter((i) => i.line.trim()),
   no: s.no.filter((r) => r.value.trim()),
   walk_away: s.walk_away.filter((r) => r.text.trim()),
   needs_owner: s.needs_owner,
-  ...(!s.needs_owner.includes("research_spend")?{allow_research_spend:true}:{}),
   do_not_contact: s.do_not_contact.filter((r) => r.name.trim()).map((r) => ({ ...r, until: r.until || null })),
 });
 

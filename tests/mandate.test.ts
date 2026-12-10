@@ -21,7 +21,7 @@ const ask = (f: Floor, l: Lane, action: any, facts: Facts = {}, ctx: { today: st
 test("the floor always sends a tender submission to the owner, and refuses unknown fields and bad values", () => {
   assert.deepEqual(validateFloor({ needs_owner: ["price"] }).needs_owner, ["price", "tender_submission", "won_lost"], "a tender and closing a deal cannot be removed");
   assert.deepEqual(validateFloor({}).needs_owner, ["tender_submission", "won_lost"]);
-  assert.deepEqual(emptyFloor().needs_owner, ["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission","research_spend"], "the default floor asks about all seven");
+  assert.deepEqual(emptyFloor().needs_owner, ["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission"], "the default floor asks about all seven");
   assert.throws(() => validateFloor({ hard_lines: ["x"] }), /no field hard_lines/);
   assert.throws(() => validateFloor({ no: [{ kind: "colour", value: "red" }] }), /kind must be one of/);
   assert.throws(() => validateFloor({ no: [{ kind: "country", value: "" }] }), /needs a value/);
@@ -281,8 +281,8 @@ test("existing hard lines are copied to the mandate's walk-away list, and the pr
   const ctx = s3.sell.contextFor("harbor")!;
   assert.deepEqual(ctx.profile.hard_lines, ["Never name a customer without consent", "Never quote a price"]);
   assert.match(profileText(ctx.profile), /Hard lines of the profile \(never cross\): Never name a customer without consent; Never quote a price/);
-  const empty = { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" };
-  const model = normalizeModel({ summary: "S", goal: "G", slot_min: 40, our_attendees: [], their_attendees: [], stakeholders: [{ id: "s1", name: "Jan", role: "", powers: [], cares_about: [], visionmatch: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: empty }], checklist: [], hard_lines: [], verify_flags: [], assets: [] }, { trust: true });
+  const empty = { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" };
+  const model = normalizeModel({ summary: "S", goal: "G", slot_min: 40, our_attendees: [], their_attendees: [], stakeholders: [{ id: "s1", name: "Jan", role: "", powers: [], cares_about: [], fit: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: empty }], checklist: [], hard_lines: [], verify_flags: [], assets: [] }, { trust: true });
   assert.match(buildCoachSystem({ model, script: null, language: "en", meetingType: "x", sell: ctx }), /Never quote a price/, "the coach prompt carries the walk-away lines");
   s3.close();
 });
@@ -369,8 +369,8 @@ test("a floor made by the hard-line migration asks about every approval kind", (
   s1.prepare("INSERT INTO sell_profile (workspace, version, json, note, created_at, created_by) VALUES ('harbor', 1, ?, '', '2026-11-01T00:00:00Z', 'u1')").run(JSON.stringify({ company: "A", one_liner: "", offerings: [], alternatives: [], objections: [], hard_lines: ["Never quote a price"] }));
   s1.close();
   const s2 = openStore(file);
-  assert.deepEqual(new Set(s2.mandate.floor("harbor").value.needs_owner), new Set(["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission","research_spend"]));
-  assert.deepEqual(new Set(s2.mandate.floor("summit").value.needs_owner), new Set(["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission","research_spend"]), "and so does a workspace with no floor yet");
+  assert.deepEqual(new Set(s2.mandate.floor("harbor").value.needs_owner), new Set(["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission"]));
+  assert.deepEqual(new Set(s2.mandate.floor("summit").value.needs_owner), new Set(["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission"]), "and so does a workspace with no floor yet");
   s2.close();
 });
 

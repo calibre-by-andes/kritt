@@ -10,9 +10,9 @@ import { WORKSPACES } from "./workspaces.ts";
 
 export const NO_KINDS = ["country", "sector", "buyer_type", "organisation", "offering", "size_band"] as const;
 export type NoKind = (typeof NO_KINDS)[number];
-export const NEEDS_KINDS = ["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission","research_spend"] as const;
+export const NEEDS_KINDS = ["price", "commitment", "lift_decline", "norway", "won_lost", "tender_submission"] as const;
 export type NeedsKind = (typeof NEEDS_KINDS)[number];
-export const LANE_ACTIONS = ["create_deal", "add_postit", "upload_prep", "move_stage", "report_activity", "add_case_note", "propose_workstream","request_research"] as const;
+export const LANE_ACTIONS = ["create_deal", "add_postit", "upload_prep", "move_stage", "report_activity", "add_case_note", "propose_workstream"] as const;
 export type LaneAction = (typeof LANE_ACTIONS)[number];
 /** What a bot may ask to check: its lane actions, plus an outward message and a tender submission (never allowed to go). */
 export type CheckAction = LaneAction | "contact" | "submit_tender";
@@ -32,7 +32,6 @@ export const NEEDS_LABEL: Record<NeedsKind, string> = {
   norway: "Norway",
   won_lost: "Won or lost",
   tender_submission: "Submitting a tender",
-  research_spend:"Research spend",
 };
 export const LIMITS = { intent: 5, rules: 40, list: 20, short: 200, mid: 400, routines: 15, name: 120 } as const;
 
@@ -40,7 +39,7 @@ export type Rule = { text: string; reason: string };
 export type NoRule = { kind: NoKind; value: string; reason: string };
 export type YesRule = { kind: NoKind; values: string[] };
 export type Stop = { name: string; until: string | null; reason: string };
-export type Floor = { intent: { line: string; example: string }[]; no: NoRule[]; walk_away: Rule[]; needs_owner: NeedsKind[]; do_not_contact: Stop[];allow_research_spend?:boolean };
+export type Floor = { intent: { line: string; example: string }[]; no: NoRule[]; walk_away: Rule[]; needs_owner: NeedsKind[]; do_not_contact: Stop[] };
 export type Routine = { id: string; kind: string; label: string; target: number; period: "day" | "week"; days: number[]; cap: number | null };
 export type Lane = {
   /** The workspaces this bot works in. Empty means every workspace that is switched on. */
@@ -107,8 +106,7 @@ const rules = (v: unknown, where: string): Rule[] =>
 /** The floor a caller sent, checked and cleaned. Rejects with 400 on a wrong type or a limit; never silently cuts. Submitting a tender and closing a deal are always for the owner. */
 export function validateFloor(raw: unknown): Floor {
   const o = obj(raw, "The mandate");
-  only(o, ["intent", "no", "walk_away", "needs_owner", "do_not_contact","allow_research_spend"], "The mandate");
-  if(o.allow_research_spend!==undefined && typeof o.allow_research_spend!=="boolean")bad("Research approval setting must be a boolean.");
+  only(o, ["intent", "no", "walk_away", "needs_owner", "do_not_contact"], "The mandate");
   const intent = arr(o.intent, "intent", LIMITS.intent)
     .map((x, i) => {
       const e = typeof x === "string" ? { line: x } : obj(x, `Intent ${i + 1}`);
@@ -125,8 +123,7 @@ export function validateFloor(raw: unknown): Floor {
     .filter((s) => s.name);
   const needs = picks(o.needs_owner, NEEDS_KINDS, "needs_owner");
   for (const k of FORCED_NEEDS) if (!needs.includes(k)) needs.push(k);
-  return { intent, no: noRules(o.no, "no"), walk_away: rules(o.walk_away, "walk_away"), needs_owner: needs, do_not_contact: stops,
-    ...(o.allow_research_spend===true&&!needs.includes("research_spend")?{allow_research_spend:true}:{}) };
+  return { intent, no: noRules(o.no, "no"), walk_away: rules(o.walk_away, "walk_away"), needs_owner: needs, do_not_contact: stops };
 }
 
 const same = (a: string, b: string) => norm(a) === norm(b);
@@ -297,10 +294,6 @@ export function evaluate(floor: Floor, lane: Lane, input: CheckInput, ctx: Check
   if (isNorway(facts.country)) wanted.push("norway");
   if (closing) wanted.push("won_lost");
   if (action === "submit_tender") wanted.push("tender_submission");
-  if(action==="request_research"){
-    wanted.push("research_spend");
-    if(floor.allow_research_spend!==true)enabled.add("research_spend");
-  }
   const needs = wanted.filter((k) => enabled.has(k));
 
   const questions = [
@@ -314,8 +307,7 @@ export function evaluate(floor: Floor, lane: Lane, input: CheckInput, ctx: Check
   if (no.length) decision = "no_go";
   else if (needs.length) {
     decision = "needs_owner";
-    for (const k of needs) reasons.push({ source: floor.needs_owner.includes(k) || k==="research_spend"&&floor.allow_research_spend!==true ? "floor" : "lane",
-      rule:"needs_owner",text:k==="research_spend"?"A person must approve research spend.":`${NEEDS_LABEL[k]} is for the owner to decide` });
+    for (const k of needs) reasons.push({ source: floor.needs_owner.includes(k) ? "floor" : "lane", rule: "needs_owner", text: `${NEEDS_LABEL[k]} is for the owner to decide` });
   } else if (prepareOnly || missingKinds.length) {
     decision = "prepare_only";
     if (prepareOnly) reasons.push({ source: "lane", rule: "allowed_actions", text: `${action} is not in this lane; you may prepare it with a post-it or a prep file` });

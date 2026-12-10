@@ -35,7 +35,7 @@ const mock = {
   queue: [] as Reply[],
   calls: [] as any[],
   async create(body: Record<string, unknown>) {
-    if ((body.tools as any[] | undefined)?.[0]?.name === "plan") return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot.", arc: ["Discovery", "VisionMatch", "Power", "Plan"], pov: "A hypothesis to confirm.", target_next_step: "A dated pilot." } }], usage: { input_tokens: 4000, output_tokens: 300 } };
+    if ((body.tools as any[] | undefined)?.[0]?.name === "plan") return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot.", arc: ["Discovery", "Fit", "Power", "Plan"], pov: "A hypothesis to confirm.", target_next_step: "A dated pilot." } }], usage: { input_tokens: 4000, output_tokens: 300 } };
     mock.calls.push(structuredClone(body));
     const r = mock.queue.shift();
     if (!r) throw new Error("no scripted reply");
@@ -61,13 +61,13 @@ const cookie = (login.headers.get("set-cookie") || "").split(";")[0];
 await fetch(`${base}/api/me/consent`, { method: "POST", headers: { ...json, cookie }, body: JSON.stringify({ accept: true, version: PRIVACY_VERSION }) });
 const userId = ((await (await fetch(`${base}/api/auth/me`, { headers: { cookie } })).json()) as any).user.id as string;
 
-const empty = { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" };
+const empty = { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" };
 const model = {
   summary: "Bayer wants a calmer way to prepare its audits.", goal: "Agree a pilot.", slot_min: 40,
   our_attendees: [{ name: "Anna Seller", role: "Account lead" }], their_attendees: [{ name: "Jan Berg", role: "Head of Quality" }],
   stakeholders: [
-    { id: "s1", name: "Jan Berg", role: "Head of Quality", powers: ["influencer"], cares_about: ["audit readiness"], visionmatch: "One place for evidence", value_business: [], value_personal: [], objections: ["We would build it ourselves"], how_they_talk: "Dry", relationships: [], vp: { ...empty } },
-    { id: "s2", name: "Eva Moll", role: "CIO", powers: ["decision_maker"], cares_about: [], visionmatch: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: { ...empty } },
+    { id: "s1", name: "Jan Berg", role: "Head of Quality", powers: ["influencer"], cares_about: ["audit readiness"], fit: "One place for evidence", value_business: [], value_personal: [], objections: ["We would build it ourselves"], how_they_talk: "Dry", relationships: [], vp: { ...empty } },
+    { id: "s2", name: "Eva Moll", role: "CIO", powers: ["decision_maker"], cares_about: [], fit: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: { ...empty } },
   ],
   checklist: [{ key: "objective.goal", status: "have", note: "Calmer audits", source: "x" }],
   hard_lines: [], verify_flags: [], assets: [],

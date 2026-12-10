@@ -3,9 +3,9 @@
  * Pure functions plus a small in-memory store. No network, no database, and text is never logged.
  *
  * Three things live here:
- * - The ledger: for each ValueSelling topic, how often it was asked and what came back (confirmed, deflected, will check).
+ * - The ledger: for each AndesSelling topic, how often it was asked and what came back (confirmed, deflected, will check).
  *   Outcomes come from the model's own report each turn, with a plain heuristic filling in until it reports.
- * - The arc: opening, discovery, VisionMatch, value, power, plan, closed. The phase follows what is covered, the weakest area of
+ * - The arc: opening, discovery, Fit, value, power, plan, closed. The phase follows what is covered, the weakest area of
  *   the case and the time left, not the order of the script.
  * - The guards: no repeated line, no re-asked topic, a Share when the buyer asks for our view, and a hard stop once the
  *   next step is agreed and the closing line is said.
@@ -13,7 +13,7 @@
 import type { BusinessCase } from "./business-case-model.ts";
 import { addressesObjection, DEFERRAL, deferrals, detectObjections, objectionKindOf, powerState, POWER_Q, reasks, type Deferral, type DetectedObjection, type PowerState } from "./meeting-signals.ts";
 
-export const TOPICS = ["objective", "issue", "cause", "impact", "attempts", "fix_vision", "visionmatch", "value_figure", "personal_value", "decider", "budget", "buying_process", "next_step", "other"] as const;
+export const TOPICS = ["objective", "issue", "cause", "impact", "attempts", "fix_vision", "fit", "value_figure", "personal_value", "decider", "budget", "buying_process", "next_step", "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 export const TOPIC_LABEL: Record<Topic, string> = {
   objective: "Objective and timing",
@@ -22,7 +22,7 @@ export const TOPIC_LABEL: Record<Topic, string> = {
   impact: "Impact and cost",
   attempts: "What they tried",
   fix_vision: "Their picture of the fix",
-  visionmatch: "Our fit (VisionMatch)",
+  fit: "Our fit",
   value_figure: "Value figure",
   personal_value: "Personal value",
   decider: "Decision maker",
@@ -31,7 +31,7 @@ export const TOPIC_LABEL: Record<Topic, string> = {
   next_step: "Next step",
   other: "Other",
 };
-export const PHASES = ["opening", "discovery", "visionmatch", "value", "power", "plan", "delivery", "closed"] as const;
+export const PHASES = ["opening", "discovery", "fit", "value", "power", "plan", "delivery", "closed"] as const;
 export type Phase = (typeof PHASES)[number];
 /** The topics of the discovery arc. A delivery meeting skips them: its meeting is the work between meetings, not what the buyer needs. */
 export const DISCOVERY_TOPICS: readonly Topic[] = ["objective", "issue", "cause", "impact", "attempts"];
@@ -42,14 +42,14 @@ export const CLOSED_NOTE = "Meeting closed: end it";
 type Group = Exclude<Phase, "opening" | "closed" | "delivery">;
 const GROUPS: Record<Group, Topic[]> = {
   discovery: ["objective", "issue", "cause", "impact", "attempts"],
-  visionmatch: ["fix_vision", "visionmatch"],
+  fit: ["fix_vision", "fit"],
   value: ["value_figure", "personal_value"],
   power: ["decider", "budget", "buying_process"],
   plan: ["next_step"],
 };
-const GROUP_ORDER: Group[] = ["discovery", "visionmatch", "value", "power", "plan"];
+const GROUP_ORDER: Group[] = ["discovery", "fit", "value", "power", "plan"];
 /** The case's factor names (and ours) to the phase that strengthens them. */
-const FACTOR_GROUP: Record<string, Group> = { fit: "visionmatch", visionmatch: "visionmatch", value: "value", power: "power", plan: "plan" };
+const FACTOR_GROUP: Record<string, Group> = { fit: "fit", value: "value", power: "power", plan: "plan" };
 
 export type Reported = { gist: string; outcome: Outcome };
 export type Objection = { text: string; handled: boolean };
@@ -170,7 +170,7 @@ const isCovered = (e: LedgerEntry) => e.outcome !== "open" && e.topic !== "other
 type CheckView = { topics?: { id: string; checks: { id: string; status: string }[] }[] } | null;
 export const CHECK_TOPIC: Record<string, Topic> = {
   "objective.goal": "objective", "objective.issue": "issue", "problems.cause": "cause", "problems.impact": "impact", "problems.tried": "attempts",
-  "visionmatch.fix_view": "fix_vision", "visionmatch.match": "visionmatch", "value.metric": "value_figure", "value.cost_of_waiting": "impact", "value.personal": "personal_value",
+  "fit.fix_view": "fix_vision", "fit.match": "fit", "value.metric": "value_figure", "value.cost_of_waiting": "impact", "value.personal": "personal_value",
   "power.decider": "decider", "power.others": "buying_process", "power.process": "buying_process", "plan.next_step": "next_step",
 };
 /** Topics the case, the prep checklist or the live board already hold as established. Hypotheses never count. */
@@ -186,7 +186,7 @@ export function coveredByCase(o: { bc?: BusinessCase | null; checklist?: { key: 
     for (const r of bc.rows) {
       if (ok(r.challenge)) put("issue", r.challenge.text);
       if (ok(r.fix_picture.must_do)) put("fix_vision", r.fix_picture.must_do.text);
-      if (ok(r.fix_picture.our_match)) put("visionmatch", r.fix_picture.our_match.text);
+      if (ok(r.fix_picture.our_match)) put("fit", r.fix_picture.our_match.text);
       if (ok(r.value.figure)) put("value_figure", r.value.figure.text);
     }
     if (ok(bc.power.decision_maker)) put("decider", bc.power.decision_maker.text);
@@ -239,7 +239,7 @@ const groupDone = (g: Group, led: Record<Topic, LedgerEntry>) => {
   if (g === "discovery") return n >= 3 && (isCovered(led.issue) || isCovered(led.cause));
   if (g === "power") return isCovered(led.decider) && (isCovered(led.budget) || isCovered(led.buying_process));
   if (g === "value") return isCovered(led.value_figure);
-  if (g === "visionmatch") return isCovered(led.visionmatch);
+  if (g === "fit") return isCovered(led.fit);
   return isCovered(led.next_step);
 };
 
@@ -342,8 +342,8 @@ export function analyse(mem: Memory, i: AnalyseIn): Analysis {
   lines.push(`NEXT STEP: ${ns.state}${ns.text ? `, "${ns.text}"` : ""}. Named people: ${ns.who ? "yes" : "no"}. Date: ${ns.when ? "yes" : "no"}. Reason: ${ns.why ? "yes" : "no"}. Buyer's own action: ${ns.action ? "yes" : "no"}.${mem.plan?.target_next_step ? ` Target: ${goal || mem.plan.target_next_step}` : goal ? ` Target: ${goal}` : ""}`);
 
   const dir: string[] = [];
-  if (mustShare) dir.push("THE BUYER JUST ASKED FOR OUR VIEW. The type must be share. Give a short, concrete point of view from the VISIONMATCH HYPOTHESIS in the case, in at most two short sentences, as how you read it so far. Then end with one confirm question in their words. Never say you have no view.");
-  else if (phase === "visionmatch" && !mem.issued.some((s) => s.type === "share")) dir.push("The problem is clear enough. Offer our point of view now (type share) from the VISIONMATCH HYPOTHESIS, then confirm it with them.");
+  if (mustShare) dir.push("THE BUYER JUST ASKED FOR OUR VIEW. The type must be share. Give a short, concrete point of view from the FIT HYPOTHESIS in the case, in at most two short sentences, as how you read it so far. Then end with one confirm question in their words. Never say you have no view.");
+  else if (phase === "fit" && !mem.issued.some((s) => s.type === "share")) dir.push("The problem is clear enough. Offer our point of view now (type share) from the FIT HYPOTHESIS, then confirm it with them.");
   if (mode === "normal" && !mustShare && openObjections.length) {
     const o = [...openObjections].sort((a, b) => b.raised - a.raised)[0];
     const hint = (i.hints?.(o.kind, o.label, o.reply) ?? []).join(" ");
@@ -419,7 +419,7 @@ export function verdictOf(s: { say: string; type: string; topic: Topic }, a: Ana
     if (o && (s.type !== "handle" || !addressesObjection(o.kind, s.say, o.stage))) return { ok: false, reason: o.stage === "answered" ? `the buyer just said what "${o.label}" would cost ("${o.reply}"), so this must use it to contrast with the value (opportunity cost), not move on` : `the buyer's objection "${o.label}" is still open, so this must handle it: ${o.how}`, hard: false };
     if (!o && a.power.open && !POWER_Q.test(s.say)) return { ok: false, reason: "the buyer said the decision is not theirs, so ask who decides, who funds it and how it gets approved before anything else", hard: false };
   }
-  if (a.mustShare && s.type !== "share") return { ok: false, reason: "the buyer asked for our view, so this must be a share from the VisionMatch hypothesis", hard: false };
+  if (a.mustShare && s.type !== "share") return { ok: false, reason: "the buyer asked for our view, so this must be a share from the Fit hypothesis", hard: false };
   if (a.mode === "push" && s.type === "close" && a.power.open && !POWER_Q.test(s.say)) return { ok: false, reason: "the buyer said the decision is not theirs, so the push must ask who decides, who funds a purchase like this and how it gets approved, not who should join", hard: false };
   if ((a.mode === "push" || a.mode === "close") && s.type !== "close") return { ok: false, reason: a.mode === "push" ? "the next step is weak, so push once politely (type close)" : "the next step is agreed, so close (type close)", hard: false };
   return { ok: true };

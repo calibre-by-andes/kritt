@@ -6,7 +6,7 @@ import { setNavUser } from "/nav.js";
 let app = document.querySelector("#app");
 const st = { embedded: false, id: "", ws: "", list: [], data: null, script: null, dirty: false, busy: false, msg: "", err: false, caseTitle: "", hasModel: false };
 const KINDS = ["opening", "discovery", "demo", "objection", "close"];
-const TOPICS = [["", "None"], ["objective", "Objective"], ["problems", "Problems"], ["visionmatch", "VisionMatch"], ["value", "Value"], ["power", "Power"], ["plan", "Plan"]];
+const TOPICS = [["", "None"], ["objective", "Objective"], ["problems", "Problems"], ["fit", "Fit"], ["value", "Value"], ["power", "Power"], ["plan", "Plan"]];
 const lines = (t) => String(t).split("\n").map((x) => x.trim()).filter(Boolean);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const bar = () => (st.embedded ? "" : topbar("prep", st.ws, st.list));

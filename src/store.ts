@@ -15,7 +15,6 @@ import { migratePostits, POSTIT_SCHEMA, PostitStore } from "./postit-store.ts";
 import { LIVE_SCHEMA, LiveStore, migrateLive } from "./live-store.ts";
 import { WORKSTREAM_SCHEMA, WorkstreamStore } from "./workstream-store.ts";
 import { SIGNAL_SCHEMA, SignalStore } from "./signal-store.ts";
-import { RESEARCH_SCHEMA, ResearchStore } from "./research-store.ts";
 import { GAP_SCHEMA, GapStore } from "./gap-store.ts";
 import { VOICE_SCHEMA, VoiceStore } from "./voices.ts";
 import { CaseNoteStore, NOTES_SCHEMA, likeNote } from "./case-notes-store.ts";
@@ -32,6 +31,7 @@ import { PINS_SCHEMA, PinStore } from "./source-pins.ts";
 import { SHELF_SCHEMA, ShelfStore } from "./shelf-store.ts";
 import { eraseUserContracts } from "./contract-store.ts";
 import { MANDATE_SCHEMA, MandateStore, migrateHardLines } from "./mandate-store.ts";
+import { migrateFactorKeys } from "./migrate-keys.ts";
 import { BOT_SCHEMA, BotStore, migrateBots, type Bot } from "./bot-store.ts";
 import { SPACES_SCHEMA, SpaceStore } from "./spaces-store.ts";
 import { DEAL_SHARE_SCHEMA, DealShareStore, prepareDealShare } from "./deal-share-store.ts";
@@ -464,13 +464,13 @@ export function openStore(dbPath: string, journal = "WAL"): Store {
   db.exec(SPACES_SCHEMA);
   db.exec(WORKSTREAM_SCHEMA);
   db.exec(SIGNAL_SCHEMA);
-  db.exec(RESEARCH_SCHEMA);
   prepareDealShare(db);
   db.exec(DEAL_SHARE_SCHEMA);
   migratePostits(db);
   migrate(db);
   migrateBots(db);
   migrateHardLines(db);
+  migrateFactorKeys(db);
   const store = new Store(db);
   // Spaces: one default per workspace, then every existing row that names a workspace lands in it (additive, idempotent).
   store.spaces.init();
@@ -581,7 +581,6 @@ export class Store {
   /** Account workstreams, their change log and the proposals waiting for a person (src/workstream-store.ts). */
   readonly workstreams: WorkstreamStore;
   readonly signals: SignalStore;
-  readonly research: ResearchStore;
   constructor(private db: DatabaseSync) {
     this.spaces = new SpaceStore(db);
     this.cases = new CaseStore(db);
@@ -611,7 +610,6 @@ export class Store {
     this.workstreams = new WorkstreamStore(db);
     this.workstreams.access = this.spaces;
     this.signals = new SignalStore(db,this.spaces);
-    this.research = new ResearchStore(db,this.spaces,Date.now,id=>this.userById(id)?.status==="active");
     // A case a bot creates is owned by that bot.
     this.cases.afterCreate = (c) => {
       const actor = currentActor();

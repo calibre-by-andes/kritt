@@ -144,7 +144,7 @@ await mk(owner, `/api/deal-cases/harbor/${DEAL.A}/live`, { mode: "real", new: tr
 test("the owner reads the whole timeline: the workstream log, the step, the ended meeting with its goal and result; a running meeting is not in it", async () => {
   const r = await call(owner, url("harbor", DEAL.A));
   assert.equal(r.status, 200, r.text);
-  assert.deepEqual(r.json.kinds, ["meeting", "event", "workstream", "signal","research"]);
+  assert.deepEqual(r.json.kinds, ["meeting", "event", "workstream", "signal"]);
   const e = r.json.entries as Json[];
   const meetings = e.filter((x) => x.kind === "meeting");
   assert.equal(meetings.length, 1, "the second meeting is still running, so it is not history yet");

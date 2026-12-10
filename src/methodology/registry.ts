@@ -1,12 +1,12 @@
 /**
  * Which methodology Kritt runs. It is chosen once, at start-up, and a restart changes it:
  *   KRITT_METHODOLOGY_FILE  path to a methodology JSON file (see config/methodologies/three-questions.example.json), or
- *   KRITT_METHODOLOGY       the id of a built-in: "four-factor" (the default) or "three-questions" (a small example).
+ *   KRITT_METHODOLOGY       the id of a built-in: "andesselling" (the default) or "three-questions" (a small example).
  * Kritt ships no licensed methodology. If you hold a licence for one, write it as a file of your own and keep it out of the repository.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { FOUR_FACTOR } from "./four-factor.ts";
+import { FOUR_FACTOR } from "./andesselling.ts";
 import type { Methodology } from "./types.ts";
 import { validateMethodology } from "./validate.ts";
 

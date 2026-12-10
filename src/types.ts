@@ -3,7 +3,7 @@ export const FIELDS = [
   "business_issue",
   "problems",
   "fix_view",
-  "visionmatch",
+  "fit",
   "business_value",
   "personal_value",
   "power",
@@ -22,7 +22,7 @@ export type Label = (typeof LABELS)[number];
 export const QUESTION_TYPES = ["OPEN", "PROBE", "CONFIRM", "ANXIETY"] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 
-export type FactorId = "visionmatch" | "value" | "power" | "plan";
+export type FactorId = "fit" | "value" | "power" | "plan";
 
 export type FieldMeta = {
   field: Field;
@@ -52,8 +52,8 @@ export const FIELD_META: FieldMeta[] = [
     empty: "We have not heard what a fix must do.",
   },
   {
-    field: "visionmatch",
-    title: "Differentiated VisionMatch",
+    field: "fit",
+    title: "Differentiated Fit",
     empty: "Nothing yet that matches their need to what only we bring.",
   },
   {
@@ -284,7 +284,7 @@ export type FactorScore = {
 };
 
 export type FactorCheck = {
-  visionmatch: FactorScore;
+  fit: FactorScore;
   value: FactorScore;
   power: FactorScore;
   plan: FactorScore;

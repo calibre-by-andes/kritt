@@ -335,14 +335,14 @@ test("qualification scores, weakest factor, stop conditions, verify flags and mu
   assert.deepEqual(a.stakeholders[0].powers, ["decision_maker", "sponsor", "champion"]);
   assert.ok(a.stop_conditions.some((s) => /mid-December/.test(s.text) && s.source === "Dossier.md"));
   assert.ok(a.verify_flags.some((v) => /Beckmann/.test(v.text) && v.source === "Dossier.md"));
-  assert.deepEqual(Object.keys(a.scores), ["visionmatch", "value", "power", "plan"]);
+  assert.deepEqual(Object.keys(a.scores), ["fit", "value", "power", "plan"]);
   assert.ok(Object.values(a.scores).every((f) => f.score === null || (f.score >= 0 && f.score <= 4)) && Object.values(a.scores).every((f) => f.reason));
   assert.equal(a.weakest, "power", "all tied at 1: power breaks the tie");
   // scores clamp to 0..4, blank is unscored, an invented source is dropped, the model's weakest pick stands only if tied for lowest
-  const n = normalizeModel({ scores: { visionmatch: { score: 9, reason: "r", source: "Dossier.md" }, value: { score: -3, reason: "low", source: "Made up.pdf" }, power: { score: "", reason: "" }, plan: { score: 2.4, reason: "p" } }, weakest: "plan" }, { sources: ["Dossier.md"] });
-  assert.deepEqual([n.scores.visionmatch.score, n.scores.value.score, n.scores.power.score, n.scores.plan.score], [4, 0, null, 2]);
+  const n = normalizeModel({ scores: { fit: { score: 9, reason: "r", source: "Dossier.md" }, value: { score: -3, reason: "low", source: "Made up.pdf" }, power: { score: "", reason: "" }, plan: { score: 2.4, reason: "p" } }, weakest: "plan" }, { sources: ["Dossier.md"] });
+  assert.deepEqual([n.scores.fit.score, n.scores.value.score, n.scores.power.score, n.scores.plan.score], [4, 0, null, 2]);
   assert.equal(n.scores.value.source, "");
-  assert.equal(n.scores.visionmatch.source, "Dossier.md");
+  assert.equal(n.scores.fit.source, "Dossier.md");
   assert.equal(n.weakest, "value", "plan is not the lowest, so the pick is ignored");
   assert.equal(normalizeModel({ scores: { power: { score: 1 }, plan: { score: 1 }, value: { score: 3 } }, weakest: "plan" }).weakest, "plan", "a tied pick stands");
   assert.equal(normalizeModel({}).weakest, "");

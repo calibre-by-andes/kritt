@@ -5,7 +5,7 @@ import { esc, api, requireSeller, pickWorkspace, topbar, dayText, amountText, cl
 import { startHtml, wireStart } from "/case-start.js";
 import { wirePicker } from "/offerings-picker.js";
 import { syncText } from "/deals-sync.js";
-import { TABS, TAB_GROUPS, tabFromHash, researchNeedsAttention } from "/case-tabs.js";
+import { TABS, TAB_GROUPS, tabFromHash } from "/case-tabs.js";
 import { businessHtml } from "/case-business.js";
 import { meetingsHtml, wireMeetings } from "/case-meetings.js";
 import { peopleTabHtml, wireAddPeople } from "/case-people.js";
@@ -27,7 +27,7 @@ import { nextDueOf, nextMeeting, toplineHtml } from "/case-topline-model.js";
 
 const app = document.querySelector("#app");
 /** The page now: set by renderCase, read by the tab switcher. `shown` holds the tabs already drawn. */
-const view = { ws: "", id: "", list: [], me: null, d: null, crm: null, prefer: "", shown: new Set(), listening: false, postit: null, work: null, research: null, seenResearch: new Set() };
+const view = { ws: "", id: "", list: [], me: null, d: null, crm: null, prefer: "", shown: new Set(), listening: false, postit: null, work: null };
 
 async function main() {
   const me = await requireSeller();
@@ -52,7 +52,6 @@ function headerHtml(d, crm, ws, id) {
     dl?.amount ? `<span class="chip neutral num">${esc(amountText(dl.amount))}</span>` : "",
     dl?.close_date ? `<span class="chip ${closeClass(dl.close_date, crm.today) ? "warn" : "neutral"}">Close ${esc(dayText(dl.close_date))}</span>` : "",
     crm?.point_of_contact ? `<span class="chip neutral">Contact ${esc(crm.point_of_contact.name)}</span>` : "",
-    `<a class="chip warn" id="research-approval-chip" href="#signals" hidden>${esc(accountWords().research.needsApproval)}</a>`,
   ].join("");
   const sub = [crm ? syncText(crm.meetings) : "", bc ? `Business case v${bc.version}, built ${dateText(bc.created_at)} by ${bc.created_by}` : "No business case yet"].filter(Boolean).join(" · ");
   const more = `<details data-menu class="more"><summary class="btn-q">More</summary><div class="menu" role="menu">
@@ -78,7 +77,7 @@ function tabsHtml(d) {
   const count = { meetings: d.meetings.length };
   const label = Object.fromEntries(TABS);
   const groupWords = accountWords().tabGroups || {};
-  const tab = (k) => `<a role="tab" id="tab-${k}" href="#${k}" aria-controls="panel-${k}" aria-selected="false" tabindex="-1">${esc(tabLabel(k, label[k]))}${count[k] ? ` <span class="hint num">${count[k]}</span>` : ""}${k === "workstreams" ? ' <span class="hint num" data-ws-count></span>' : ""}${k === "signals" ? ' <span class="chip warn" data-research-notice hidden></span>' : ""}</a>`;
+  const tab = (k) => `<a role="tab" id="tab-${k}" href="#${k}" aria-controls="panel-${k}" aria-selected="false" tabindex="-1">${esc(tabLabel(k, label[k]))}${count[k] ? ` <span class="hint num">${count[k]}</span>` : ""}${k === "workstreams" ? ' <span class="hint num" data-ws-count></span>' : ""}</a>`;
   // Groups follow the work on an account: Prepare, Meet, Deliver, Close. The group name is a label above its tabs, not a tab itself.
   const groups = TAB_GROUPS.map(([g, fallback, keys]) => `<div class="tgroup" role="presentation" data-group="${g}"><span class="tg-label" aria-hidden="true">${esc(groupWords[g] || fallback)}</span><div class="tg-tabs" role="presentation">${keys.map(tab).join("")}</div></div>`).join("");
   return `<div class="tabs"><nav role="tablist" aria-label="Case sections">${groups}</nav></div>
@@ -93,7 +92,7 @@ async function drawTab(tab) {
   const { d, crm, ws, id } = view;
   if (tab === "signals") {
     root.innerHTML = loading(".");
-    try { await mountSignals(root,{ws,id,company:d.deal?.company?.name || d.deal_case?.title || d.deal?.name,onResearchChange:data=>updateResearchStatus(data,ws,id)}); }
+    try { await mountSignals(root,{ws,id,company:d.deal?.company?.name || d.deal_case?.title || d.deal?.name}); }
     catch { root.textContent=accountWords().signals.error; }
     return;
   }
@@ -258,21 +257,6 @@ async function loadPostit(ws, id) {
   renderPostitHistory();
 }
 
-function updateResearchStatus(data,ws,id) {
-  if(view.ws!==ws||view.id!==id)return;
-  view.research=data;
-  const run=data?.available?data.run:null;
-  if(run?.state==="done"&&tabFromHash(location.hash)==="signals")view.seenResearch.add(run.id);
-  const chip=app.querySelector("#research-approval-chip");
-  if(chip)chip.hidden=run?.state!=="awaiting_approval";
-  const notice=app.querySelector("[data-research-notice]");
-  if(notice){
-    notice.hidden=!researchNeedsAttention(run,view.seenResearch.has(run?.id)?run.id:"");
-    notice.textContent="1";
-    notice.setAttribute("aria-label",accountWords().research.states?.[run?.state]??"");
-  }
-}
-
 function activate() {
   const tab = tabFromHash(location.hash);
   for (const [k] of TABS) {
@@ -285,7 +269,6 @@ function activate() {
     const p = app.querySelector(`#panel-${k}`);
     if (p) p.hidden = !on;
   }
-  updateResearchStatus(view.research,view.ws,view.id);
   // An answer shown beside a note box belongs to that note: moving to another tab, or doing anything else on the page, clears it.
   app.querySelectorAll(".nb-out").forEach((o) => (o.textContent = ""));
   return drawTab(tab).then(() => {
@@ -295,7 +278,7 @@ function activate() {
 }
 
 async function renderCase(ws, id, list) {
-  Object.assign(view, { ws, id, list, d: null, crm: null, shown: new Set(), research: null });
+  Object.assign(view, { ws, id, list, d: null, crm: null, shown: new Set() });
   app.innerHTML = shell(ws, list, loading("Loading the case…"));
   let d;
   let crm = null;
@@ -310,7 +293,6 @@ async function renderCase(ws, id, list) {
   document.title = `Kritt · ${d.deal?.name || d.deal_case?.title || "Case"}`;
   window.kritt?.setContext({ page: "deal", workspace: ws, deal_id: id });
   app.innerHTML = shell(ws, list, `${headerHtml(d, crm, ws, id)}${tabsHtml(d)}`);
-  void api(`/api/crm/${encodeURIComponent(ws)}/deals/${encodeURIComponent(id)}/research`).then(data=>updateResearchStatus(data,ws,id)).catch(()=>{});
   wireStart(app, ws, id);
   view.postit = null;
   view.work = null;

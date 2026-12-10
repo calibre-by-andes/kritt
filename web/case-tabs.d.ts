@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const TABS: [string, string][];
-export function researchNeedsAttention(run?:{id?:string;state?:string}|null,seenRunId?:string):boolean;
 export const TAB_GROUPS: [string, string, string[]][];
 export function groupOf(tab: string): string;
 export function tabFromHash(hash: string): string;

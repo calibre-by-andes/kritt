@@ -1,7 +1,6 @@
 // Pure helpers for the Case page: which tab a URL hash opens, the meeting records and the one merged people list. No DOM, no imports,
 // so tests import it in Node.
 export const TABS = [["business", "Business case"], ["meetings", "Meetings"], ["people", "People"], ["prep", "Prep"], ["workstreams", "Workstreams"], ["history", "History"],["signals","Signals"]];
-export const researchNeedsAttention = (run, seenRunId = "") => run?.state === "awaiting_approval" || (run?.state === "done" && run.id !== seenRunId);
 const TAB_KEYS = TABS.map(([k]) => k);
 /** The tabs in the order of the work on an account: prepare the meeting, meet, deliver what was agreed, close the case. Every tab sits in one group. */
 export const TAB_GROUPS = [["prepare", "Prepare", ["prep", "people","signals"]], ["meet", "Meet", ["meetings"]], ["deliver", "Deliver", ["workstreams", "history"]], ["close", "Close", ["business"]]];

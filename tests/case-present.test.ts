@@ -71,7 +71,7 @@ test("leak test: the projection reads only named fields, so a field added to the
 test("assertPresentSafe rejects a forbidden key, a method term and a price", () => {
   assert.throws(() => assertPresentSafe({ speaker: "Anna" }));
   assert.throws(() => assertPresentSafe({ a: [{ quote: "x" }] }));
-  assert.throws(() => assertPresentSafe({ text: "Our VisionMatch score" }));
+  assert.throws(() => assertPresentSafe({ text: "Our Fit score" }));
   assert.throws(() => assertPresentSafe({ text: "Costs NOK 5 000 000" }));
   assertPresentSafe({ text: "Grow revenue by 9%" });
 });
@@ -90,13 +90,13 @@ test("every label the room can read is free of method terms, in both languages",
 
 test("items and facts with a method term are dropped", () => {
   const bc = seeded();
-  bc.corporate_objective.text = "Improve the VisionMatch score";
+  bc.corporate_objective.text = "Improve the Fit score";
   bc.mission_critical_priorities[0].name = "Win the power struggle";
   bc.rows[0].initiative.owner = "Qualified unit";
   const v = projectCase(bc, { mode: "snapshot" });
   const texts = v.sections.flatMap((s) => s.groups.flatMap((g) => g.items.flatMap((i) => [i.text, ...i.facts.map((f) => f.value)])));
   assert.ok(!texts.some((t) => containsMethodTerm(t)));
-  assert.ok(!texts.includes("Improve the VisionMatch score"));
+  assert.ok(!texts.includes("Improve the Fit score"));
   assert.ok(!texts.includes("Win the power struggle"));
   assert.ok(!texts.includes("Qualified unit"), "a blocked owner drops the fact, the initiative stays");
   assert.ok(texts.includes("Migration to S/4"));

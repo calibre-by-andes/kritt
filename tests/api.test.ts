@@ -153,7 +153,7 @@ test("upload, bot token, live chunks, and the client link", async () => {
   await api("/api/items", {
     method: "POST",
     token: bearer,
-    body: { board_id: boardId, field: "internal_notes", text: "VisionMatch score is 4. Private.", label: "GUESS" },
+    body: { board_id: boardId, field: "internal_notes", text: "Fit score is 4. Private.", label: "GUESS" },
   });
   await api(`/api/boards/${boardId}/share-field`, {
     method: "POST",
@@ -166,7 +166,7 @@ test("upload, bot token, live chunks, and the client link", async () => {
   const clientView = await api(`/api/share/${clientPath.slice(3)}`);
   assert.equal(clientView.status, 200);
   const payload = JSON.stringify(clientView.json);
-  assert.equal(payload.includes("VisionMatch"), false);
+  assert.equal(payload.includes("Fit"), false);
   assert.equal(payload.includes("score_vault"), false);
   assert.equal(payload.includes("confidence"), false);
   assert.equal(payload.includes("internal_notes"), false);

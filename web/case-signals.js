@@ -1,19 +1,8 @@
 import { api } from "/deals-util.js";
 import { accountWords } from "/account-words.js";
 import { refreshFeedback,signalsHtml } from "/case-signals-model.js";
-import { mountResearch } from "/case-research.js";
-export async function mountSignals(root,{ws,id,company,onResearchChange}) {
+export async function mountSignals(root,{ws,id,company}) {
   const base=`/api/crm/${encodeURIComponent(ws)}/deals/${encodeURIComponent(id)}`;
-  const signalsRoot=document.createElement("div"), researchRoot=document.createElement("div");
-  const panel=root;
-  panel.replaceChildren(signalsRoot,researchRoot);
-  root=signalsRoot;
-  void mountResearch(researchRoot,{ws,id,onChange:data=>{
-    if(!researchRoot.isConnected)return;
-    const researchFirst=["awaiting_approval","running","done"].includes(data.run?.state);
-    if(panel.firstElementChild!==(researchFirst?researchRoot:signalsRoot))panel.replaceChildren(...(researchFirst?[researchRoot,signalsRoot]:[signalsRoot,researchRoot]));
-    onResearchChange?.(data);
-  }});
   const w=accountWords().signals;
   let data=await api(base+"/signals"),filter="all",message="",refreshing=false;
   const followRefresh=async()=>{

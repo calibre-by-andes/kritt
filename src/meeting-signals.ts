@@ -94,7 +94,7 @@ export type ObjectionKind = {
   raised: RegExp;
   /** A seller line that takes it on. */
   addressed: RegExp;
-  /** How to answer it, ValueSelling style: acknowledge, probe, then contrast with value. */
+  /** How to answer it, AndesSelling style: acknowledge, probe, then contrast with value. */
   how: string;
   /** When set, a probe is not the end: the buyer's answer that reveals a cost needs one more seller line that contrasts it with value. */
   cost?: RegExp;

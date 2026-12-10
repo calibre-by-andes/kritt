@@ -2,7 +2,7 @@
 // no imports, so tests import it in Node. `d` is GET /api/crm/:ws/deals/:id/history; `w` is the words (src/i18n-account-work.ts).
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fill = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (whole, key) => (key in vars ? String(vars[key]) : whole));
-export const FILTERS = ["all", "meeting", "event", "workstream", "signal","research"];
+export const FILTERS = ["all", "meeting", "event", "workstream", "signal"];
 
 /** A link only when it leads somewhere that belongs to this app or is https: a case path, an anchor on the page, or an https source. Anything else is plain text. */
 export const safeHref = (href) => (typeof href === "string" && (/^\/case\/[\w-]+\/[\w-]+(\/live\?[\w=&-]+)?$/.test(href) || /^#[a-z]+$/.test(href) || /^https:\/\/\S+$/.test(href)) ? href : "");
@@ -31,7 +31,7 @@ export function entryText(e, w) {
   return e.text || upper(e.label);
 }
 
-const kindLabel = (k, w) => (k === "meeting" ? w.histMeetings : k === "event" ? w.histEvents : k === "workstream" ? w.histWorkstreams : k === "signal" ? (w.signals?.history ?? "Signals") : k === "research" ? (w.research?.history ?? "Research") : w.histAll);
+const kindLabel = (k, w) => (k === "meeting" ? w.histMeetings : k === "event" ? w.histEvents : k === "workstream" ? w.histWorkstreams : k === "signal" ? (w.signals?.history ?? "Signals") : w.histAll);
 
 /** One line: the day, what kind it is, the words, who made it, and a link to its source when it has one. */
 export function entryHtml(e, w) {

@@ -226,7 +226,7 @@ test("a stored snapshot is checked again on the way out: a tampered row is close
   const made = (await call(seller, `/api/live/${meetingId}/present/snapshot`, "POST", {})).json;
   const row = store.database.prepare("SELECT snapshot_json FROM share_links WHERE id = ?").get(made.id) as { snapshot_json: string };
   const bad = JSON.parse(row.snapshot_json);
-  bad.sections[0].groups[0].items[0].text = "Our VisionMatch score is 3";
+  bad.sections[0].groups[0].items[0].text = "Our Fit score is 3";
   store.database.prepare("UPDATE share_links SET snapshot_json = ? WHERE id = ?").run(JSON.stringify(bad), made.id);
   assert.equal((await call("", `/api/case-share/${made.token}`)).status, 404);
 });

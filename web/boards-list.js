@@ -47,7 +47,7 @@ export function rowHtml(b, { crm, lang }) {
   return `<a class="board-row" role="listitem" href="#/b/${esc(b.id)}" aria-label="${esc(label)}">
     <div class="br-main"><strong>${esc(b.alias)}</strong>${link ? `<p class="br-link${b.link ? "" : " none"}">${esc(link)}</p>` : ""}</div>
     <div class="br-when"><span class="num">${esc(meetingText(b))}</span><span class="blang">${esc(lang || "")}</span></div>
-    <div class="br-bar" role="img" aria-label="ValueSelling coverage, ${b.coverage.covered} of ${b.coverage.total} topics">${segs}</div>
+    <div class="br-bar" role="img" aria-label="AndesSelling coverage, ${b.coverage.covered} of ${b.coverage.total} topics">${segs}</div>
     <div class="br-chips">${chip ? `<span class="pill ${chip.cls}">${esc(chip.text)}</span>` : ""}${b.coverage.gaps && b.held ? '<span class="pill gaps">Gaps</span>' : ""}</div>
     ${next}
   </a>`;

@@ -6,13 +6,6 @@ import type { Lang } from "./i18n.ts";
  * native-speaker pass, as the tree and note words did.
  */
 export type AccountUi = {
-  research:{heading:string;unavailable:string;demo:string;cap:string;review:string;decline:string;cancel:string;focus:string;competitors:string;
-    preview:string;outbound:string;approve:string;start:string;fresh:string;soWhat:string;pinned:string;pin:string;proposed:string;propose:string;
-    needsApproval:string;editQuestion:string;exactText:string;nothingElse:string;company:string;question:string;competitorsSummary:string;competitorsPlaceholder:string;
-    workstreams:string;businessCase:string;noneYet:string;objective:string;roles:string;priorities:string;problems:string;
-    cost:string;costOf:string;runningHint:string;failedCharge:string;retry:string;again:string;upTo:string;
-    failureFormat:string;failureTimeout:string;failureUpstream:string;failurePolicy:string;failureGeneric:string;
-    next:string;gaps:string;sources:string;sourceNote:string;cleanup:string;history:string;error:string;states:Record<string,string>;factors:Record<string,string>;confidence:Record<string,string>};
   signals:{eyebrow:string;heading:string;demo:string;all:string;refresh:string;refreshQueued:string;refreshDone:string;refreshBusy:string;refreshRecent:string;refreshNone:string;pin:string;pinned:string;dismiss:string;
     empty:string;history:string;configure:string;query:string;org:string;careers:string;save:string;error:string;
     feedLabels:Record<string,string>;feedStates:Record<string,string>;signalKinds:Record<string,string>};
@@ -29,18 +22,6 @@ export type AccountUi = {
 };
 
 const EN: AccountUi = {
-  research:{heading:"Research",unavailable:"Research is not available in this workspace.",demo:"Demo · synthetic research",cap:"Spend limit",
-    review:"Review the brief",decline:"Decline",cancel:"Cancel",focus:"What do you want to know? (optional)",competitors:"Competitors (optional)",
-    preview:"Preview brief",outbound:"What Kritt sends",approve:"Approve and start",start:"Start research",fresh:"Ignore the last result and research again",
-    needsApproval:"Research needs your approval",editQuestion:"Edit question",exactText:"Show the exact text",nothingElse:"Nothing else leaves Kritt.",company:"Company",question:"Your question",competitorsSummary:"Competitors",competitorsPlaceholder:"Gridline, Voltic",
-    workstreams:"Workstreams named",businessCase:"Business case detail",noneYet:"none yet",objective:"Objective",roles:"Roles",priorities:"Priorities",problems:"Problems",
-    cost:"Cost",costOf:"of",runningHint:"Research is running. It usually takes a few minutes. You can leave this page.",failedCharge:"Nothing was charged beyond USD {amount}.",retry:"Try again",again:"Research again",upTo:"up to",
-    failureFormat:"The answer didn’t fit the expected format ({fields}).",failureTimeout:"Research ran out of time.",failureUpstream:"The research service returned an error (HTTP {status}).",
-    failurePolicy:"Research stopped because this run was no longer allowed.",failureGeneric:"Research could not finish.",
-    soWhat:"What this changes",pinned:"Pinned",pin:"Pin",proposed:"Proposed",propose:"Propose",next:"Recommended next step",gaps:"Gaps",
-    sources:"Sources",sourceNote:"Sources as cited by the research. Check them before you quote.",cleanup:"Finishing up.",history:"Research",
-    error:"Research could not update. Try again.",states:{awaiting_approval:"Awaiting approval",queued:"Queued",running:"Running",done:"Done",failed:"Failed",capped:"Stopped at the spend limit",cancelled:"Cancelled",declined:"Declined"},
-    factors:{fit:"Fit",value:"Value",power:"Power",plan:"Plan"},confidence:{high:"High confidence",medium:"Medium confidence",low:"Low confidence"}},
   signals:{eyebrow:"Customer 360",heading:"Customer signals",demo:"Demo · synthetic data",all:"All signals",refresh:"Refresh",refreshQueued:"Refresh queued.",refreshDone:"Signals refreshed.",refreshBusy:"Another refresh is running.",refreshRecent:"This deal was refreshed recently.",refreshNone:"No source is configured for this deal.",pin:"Pin",pinned:"Pinned",
     dismiss:"Dismiss",empty:"No signals for this feed.",history:"Signals",configure:"Configure signals",query:"News query",org:"Organisation number",
     careers:"Careers link",save:"Save",error:"The customer view could not update. Try again.",
@@ -59,18 +40,6 @@ const EN: AccountUi = {
   err: "Something went wrong. Try again.",
 };
 const NB: AccountUi = {
-  research:{heading:"Undersøkelse",unavailable:"Undersøkelse er ikke tilgjengelig på dette arbeidsområdet.",demo:"Demo · syntetisk undersøkelse",cap:"Forbruksgrense",
-    review:"Se oppdraget",decline:"Avslå",cancel:"Avbryt",focus:"Hva vil du vite? (valgfritt)",competitors:"Konkurrenter (valgfritt)",
-    preview:"Forhåndsvis oppdrag",outbound:"Dette sender Kritt",approve:"Godkjenn og start",start:"Start undersøkelse",fresh:"Ignorer det siste resultatet og undersøk på nytt",
-    needsApproval:"Undersøkelsen trenger din godkjenning",editQuestion:"Endre spørsmålet",exactText:"Vis den nøyaktige teksten",nothingElse:"Ingenting annet forlater Kritt.",company:"Bedrift",question:"Spørsmålet ditt",competitorsSummary:"Konkurrenter",competitorsPlaceholder:"Gridline, Voltic",
-    workstreams:"Navngitte arbeidsstrømmer",businessCase:"Detaljer i forretningsgrunnlaget",noneYet:"ingen ennå",objective:"Mål",roles:"Roller",priorities:"Prioriteringer",problems:"Problemer",
-    cost:"Kostnad",costOf:"av",runningHint:"Undersøkelsen pågår. Det tar vanligvis noen minutter. Du kan forlate denne siden.",failedCharge:"Det ble ikke belastet mer enn USD {amount}.",retry:"Prøv igjen",again:"Undersøk på nytt",upTo:"opptil",
-    failureFormat:"Svaret passet ikke til forventet format ({fields}).",failureTimeout:"Undersøkelsen gikk tom for tid.",failureUpstream:"Undersøkelsestjenesten returnerte en feil (HTTP {status}).",
-    failurePolicy:"Undersøkelsen ble stoppet fordi kjøringen ikke lenger var tillatt.",failureGeneric:"Undersøkelsen kunne ikke fullføres.",
-    soWhat:"Hva dette endrer",pinned:"Festet",pin:"Fest",proposed:"Foreslått",propose:"Foreslå",next:"Anbefalt neste steg",gaps:"Kunnskapshull",
-    sources:"Kilder",sourceNote:"Kildene er sitert av undersøkelsen. Sjekk dem før du siterer.",cleanup:"Avslutter.",history:"Undersøkelse",
-    error:"Undersøkelsen kunne ikke oppdateres. Prøv igjen.",states:{awaiting_approval:"Venter på godkjenning",queued:"I kø",running:"Pågår",done:"Ferdig",failed:"Mislyktes",capped:"Stoppet ved forbruksgrensen",cancelled:"Avbrutt",declined:"Avslått"},
-    factors:{fit:"Samsvar",value:"Verdi",power:"Makt",plan:"Plan"},confidence:{high:"Høy sikkerhet",medium:"Middels sikkerhet",low:"Lav sikkerhet"}},
   signals:{eyebrow:"Kunde 360",heading:"Kundesignaler",demo:"Demo · syntetiske data",all:"Alle signaler",refresh:"Oppdater",refreshQueued:"Oppdatering lagt i kø.",refreshDone:"Signalene er oppdatert.",refreshBusy:"En annen oppdatering pågår.",refreshRecent:"Saken ble nylig oppdatert.",refreshNone:"Saken har ingen konfigurert kilde.",pin:"Fest",pinned:"Festet",
     dismiss:"Avvis",empty:"Ingen signaler for denne kilden.",history:"Signaler",configure:"Konfigurer signaler",query:"Nyhetssøk",org:"Organisasjonsnummer",
     careers:"Karrierelenke",save:"Lagre",error:"Kundevisningen kunne ikke oppdateres. Prøv igjen.",

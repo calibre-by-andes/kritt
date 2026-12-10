@@ -25,7 +25,7 @@ export type ScriptSegment = {
   kind: SegmentKind;
   title: string;
   minutes: number;
-  /** The ValueSelling topic this segment serves, or "". */
+  /** The AndesSelling topic this segment serves, or "". */
   topic: TopicId | "";
   /** Stakeholder id from the case model, or "". */
   stakeholder: string;
@@ -138,11 +138,11 @@ const TOOL = {
   },
 } as const;
 
-const SYSTEM = `You write the karaoke script for a seller's important B2B meeting, using ValueSelling. You get the case model (facts the seller already prepared) and the slot length. Call script once.
+const SYSTEM = `You write the karaoke script for a seller's important B2B meeting, using AndesSelling. You get the case model (facts the seller already prepared) and the slot length. Call script once.
 Rules:
 - Use only the case model. Invent no names, figures, systems or promises. Never break a hard line.
 - Segments in this order: opening (opening and agenda check), then discovery segments, then demo or explainer segments (only when the case has assets), then objection handling, then close (next step and mutual plan). Planned minutes add up to the slot length.
-- Discovery: one segment per ValueSelling topic that still has open checks, in the order given (most gaps first). Each lists the checks it should fill (use only the given check keys) and one to three questions: a primary question and a follow up. Aim the segment at the stakeholder who knows the answer (use the stakeholder id).
+- Discovery: one segment per AndesSelling topic that still has open checks, in the order given (most gaps first). Each lists the checks it should fill (use only the given check keys) and one to three questions: a primary question and a follow up. Aim the segment at the stakeholder who knows the answer (use the stakeholder id).
 - Demo or explainer: one segment per asset. Steps in order, each with the on-screen action, the line to say, the point to land, and the reaction to expect. Name which topic it serves.
 - Objection handling: one segment per stakeholder that has objections. Cue cards: if they say X, then you do Y, using the case objections only.
 - Close: ask for the next step, agree the mutual plan items, confirm who owns each.
@@ -154,7 +154,7 @@ Rules:
 export function buildScriptPrompt(i: { language: string; slot_min: number; title: string; company: string; model: CaseModel }): string {
   const m = i.model;
   const order = topicsByGap(m);
-  const person = (s: CaseModel["stakeholders"][number]) => ({ id: s.id, name: s.name, role: s.role, powers: s.powers, cares_about: s.cares_about, visionmatch: s.visionmatch, objections: s.objections, how_they_talk: s.how_they_talk, vp: s.vp });
+  const person = (s: CaseModel["stakeholders"][number]) => ({ id: s.id, name: s.name, role: s.role, powers: s.powers, cares_about: s.cares_about, fit: s.fit, objections: s.objections, how_they_talk: s.how_they_talk, vp: s.vp });
   const facts = {
     goal: m.goal,
     summary: m.summary,

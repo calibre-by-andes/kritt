@@ -32,7 +32,7 @@ const mock = {
   async create(body: Record<string, unknown>) {
     if ((body.tools as any[] | undefined)?.[0]?.name === "plan") {
       mock.plans.push(structuredClone(body));
-      return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Learn the problem and agree a next step.", arc: ["discovery", "VisionMatch", "power", "plan"], pov: "A hypothesis to confirm.", target_next_step: "Named people, a date, a reason." } }], usage: { input_tokens: 4000, output_tokens: 300 }, stop_reason: "tool_use" };
+      return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Learn the problem and agree a next step.", arc: ["discovery", "Fit", "power", "plan"], pov: "A hypothesis to confirm.", target_next_step: "Named people, a date, a reason." } }], usage: { input_tokens: 4000, output_tokens: 300 }, stop_reason: "tool_use" };
     }
     mock.calls.push(structuredClone(body));
     const r = mock.queue.shift();

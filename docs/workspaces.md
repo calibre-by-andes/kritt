@@ -13,7 +13,7 @@ Workspaces come from configuration. Kritt resolves them in this order:
 ```json
 {
   "workspaces": [
-    { "id": "harbor", "name": "Harbor Advisory (fictional)", "features": ["research", "signals"], "ownDomains": ["harbor-advisory.example"] },
+    { "id": "harbor", "name": "Harbor Advisory (fictional)", "features": ["signals"], "ownDomains": ["harbor-advisory.example"] },
     { "id": "summit", "name": "Summit Works (fictional)", "features": [], "ownDomains": ["summit-works.example"] }
   ]
 }
@@ -23,7 +23,7 @@ Workspaces come from configuration. Kritt resolves them in this order:
 |---|---|
 | `id` | 2 to 32 characters: a lower-case letter, then lower-case letters, digits or dashes. `neutral` is reserved. |
 | `name` | A display name. Defaults to the id. |
-| `features` | Optional switches: `research`, `signals`. A feature runs only in the first workspace that lists it. |
+| `features` | Optional switches: `signals`. A feature runs only in the first workspace that lists it. |
 | `ownDomains` | Your own email domains in this workspace, used to tell our side from their side in an invitation. |
 
 You can have up to 8 workspaces.

@@ -1,5 +1,5 @@
 /**
- * The "next best thing to say" coach, for rehearsal and for live meetings. It runs the meeting like a ValueSelling master: it keeps the
+ * The "next best thing to say" coach, for rehearsal and for live meetings. It runs the meeting like an AndesSelling master: it keeps the
  * whole case in mind (src/meeting-memory.ts: the ledger of what was asked and learned, the arc from opening to close, the objections,
  * the next-step target) and not only the next open question.
  * One small Haiku call per suggestion at low effort. The case model and the script form a cached prefix; the meeting plan is a second
@@ -40,11 +40,11 @@ export type CoachResult =
   | { off: true; note: string }
   | { off: false; throttled?: boolean; suggestion: Suggestion | null; /** Always set: the suggestion's type, or the kind of move the meeting state calls for when there is no line. */ type?: CoachType; topic?: Topic; segment_id: string; cost_usd: number; usage?: CoachUsage; phase?: Phase; closed?: boolean; note?: string; time_left?: number };
 
-const RULES = `You coach a seller through a B2B meeting using ValueSelling, as a master would. You hold the whole case in mind, not only the next question. You see the seller's preparation (CASE, SCRIPT, BUSINESS CASE, MEETING PLAN), the MEETING STATE (phase, focus, ledger, objections, next step, directives) and the latest turns. Suggest the single best next thing the seller says. Call suggest once.
+const RULES = `You coach a seller through a B2B meeting using AndesSelling, as a master would. You hold the whole case in mind, not only the next question. You see the seller's preparation (CASE, SCRIPT, BUSINESS CASE, MEETING PLAN), the MEETING STATE (phase, focus, ledger, objections, next step, directives) and the latest turns. Suggest the single best next thing the seller says. Call suggest once.
 How the meeting runs:
-- The arc is opening, discovery (business issue, then problems, cause and impact), VisionMatch (our point of view, matched to what only we bring), value (a figure and what it means for the person), power (who decides, the budget, how they buy), then plan and close. MEETING STATE names the phase, the focus and the time left. Spend the time where the case is weakest and where it wins the next step. Never spend the last third of the time on discovery alone.
+- The arc is opening, discovery (business issue, then problems, cause and impact), Fit (our point of view, matched to what only we bring), value (a figure and what it means for the person), power (who decides, the budget, how they buy), then plan and close. MEETING STATE names the phase, the focus and the time left. Spend the time where the case is weakest and where it wins the next step. Never spend the last third of the time on discovery alone.
 - Questions follow a funnel on one topic at a time: open (invite them to describe), probe (get the cause, the impact, a figure, a name), confirm (say it back in their words and get a yes). It is a conversation, not an interrogation: build on what they just said.
-- Share is not a question. When they ask for our view, or the problem is clear enough, give a short, concrete point of view from the VISIONMATCH HYPOTHESIS in CASE, say it is how you read it so far, then confirm it with them. Never say you have no view when the case holds a hypothesis.
+- Share is not a question. When they ask for our view, or the problem is clear enough, give a short, concrete point of view from the FIT HYPOTHESIS in CASE, say it is how you read it so far, then confirm it with them. Never say you have no view when the case holds a hypothesis.
 - Handle: when they raise an objection or a worry, acknowledge it, find what is behind it, answer with substance, then check it is settled. Never argue and never discount.
 - Close: a next step is strong when it has named people, a date, a reason and the buyer's own action. If it is weak, push back once, politely, with one concrete option. Once it is agreed, confirm it, thank them and end. After that you suggest nothing more.
 Line rules:
@@ -55,7 +55,7 @@ Line rules:
 - An objection the MEETING STATE lists as OPEN comes before everything else, and an objection raised twice is never ignored. Handle it: acknowledge it in a few words, ask one probe question about what it would take (for building it themselves: the people, the time, the upkeep and what else that team would not do), then, once they answer, contrast it with the value.
 - When the buyer says the decision is not theirs and Power is open, ask directly but conversationally who decides and funds, and how a purchase like this gets approved, before you propose the next step.
 - Never contradict a hard line. Never quote a price, date, figure or fact that is not in CASE or SCRIPT (or in WHAT WE SELL when it is present). Never state a price, even when asked: say pricing follows once the value is clear. Where the case is silent, say you will check and come back.
-- When a WHAT WE SELL block is present: in the VisionMatch phase, match the buyer's own picture of the fix to what only we bring (its why us and proof points), in the buyer's words and as a hypothesis to confirm. Use only the offerings listed. When a build it yourselves, incumbent or competitor objection is open, use the matching ALTERNATIVES entry. When an open objection matches an OBJECTION PLAYBOOK entry, the handle line follows acknowledge, then the entry's probe, then its answer with proof, in the buyer's words.
+- When a WHAT WE SELL block is present: in the Fit phase, match the buyer's own picture of the fix to what only we bring (its why us and proof points), in the buyer's words and as a hypothesis to confirm. Use only the offerings listed. When a build it yourselves, incumbent or competitor objection is open, use the matching ALTERNATIVES entry. When an open objection matches an OBJECTION PLAYBOOK entry, the handle line follows acknowledge, then the entry's probe, then its answer with proof, in the buyer's words.
 - Power: when the buyer says the decision is not theirs, the move is to ask who decides, who funds a purchase like this and how it gets approved. Asking who should join the next session does not settle Power.
 - One push on timing: a reworded ask about the same commitment (a date, timing, a reply-by day) is the same question. After the buyer put it off once, offer at most one alternative (for example a hold you can release), then stop asking and move on.
 - When the buyer reveals what building it themselves would cost (the people, the time, what else that team would not do), your next line uses that answer to contrast with the value: say what that costs them in what else would not get done. Do not move on before you do.
@@ -93,16 +93,16 @@ const SUGGEST_TOOL = {
 
 /** Appended to the rules in a delivery meeting: the discovery arc above does not apply. */
 const DELIVERY_RULES = `This is a DELIVERY meeting: it exists to agree the work you do for this account between meetings, not to qualify the deal. The discovery arc above does not apply.
-- Do not ask about their business issue, the causes, the impact or what they tried, and do not run VisionMatch, value or power questions. Do not push for a next step: the goal of the meeting is the target.
+- Do not ask about their business issue, the causes, the impact or what they tried, and do not run Fit, value or power questions. Do not push for a next step: the goal of the meeting is the target.
 - Walk the OPEN WORKSTREAMS one at a time, those due within 30 days first, in the order MEETING STATE lists them. For each: say where it stands from the case in a few words, then get a named owner on their side and a date. A workstream is settled when it has both.
 - Use only the workstreams, owners and dates in OPEN WORKSTREAMS and the turns. Never invent a workstream, an owner or a date.
 - Report in workstreams each one the buyer has settled, by id, and set goal_met once the GOAL OF THIS MEETING is met in their words.
 - When the goal is met (MEETING STATE says so), close: say back what was agreed, with the owner and date of each workstream, thank them and end.`;
 
-const PLAN_RULES = `You plan one B2B sales meeting for the seller using ValueSelling. You see the seller's preparation (CASE, SCRIPT, BUSINESS CASE). Call plan once.
+const PLAN_RULES = `You plan one B2B sales meeting for the seller using AndesSelling. You see the seller's preparation (CASE, SCRIPT, BUSINESS CASE). Call plan once.
 - goal: what this meeting should create for the buyer, in one sentence.
-- arc: four to six short steps in order, each naming the phase (discovery, VisionMatch, value, power, plan) and what to learn or share. Put time where the case is weakest.
-- pov: two short sentences: the point of view the seller can offer when the buyer asks for a view, from the VISIONMATCH HYPOTHESIS and what only we bring. Say it is a hypothesis to confirm. Use no fact that is not in CASE or SCRIPT.
+- arc: four to six short steps in order, each naming the phase (discovery, Fit, value, power, plan) and what to learn or share. Put time where the case is weakest.
+- pov: two short sentences: the point of view the seller can offer when the buyer asks for a view, from the FIT HYPOTHESIS and what only we bring. Say it is a hypothesis to confirm. Use no fact that is not in CASE or SCRIPT.
 - target_next_step: the strong next step to win: named people, a date, a reason and the buyer's own action. When the case gives a GOAL OF THIS MEETING, that goal is the target.
 - In a delivery meeting the arc walks the open workstreams (not discovery): one step per workstream or group of them, each ending in an owner and a date.
 - watch: up to three risks to handle (objections, hard lines, people who could stall).
@@ -162,13 +162,13 @@ function caseBlock(c: CoachContext): string {
   if (m) {
     const known = m.checklist.filter((x) => x.status === "have" && x.note);
     const gaps = gapsOf(m);
-    const hypothesis = m.stakeholders.map((s) => [s.visionmatch && `${s.name}: ${s.visionmatch}`, s.vp.visionmatch && `${s.name} (fit): ${s.vp.visionmatch}`].filter(Boolean).join("\n")).filter(Boolean);
+    const hypothesis = m.stakeholders.map((s) => [s.fit && `${s.name}: ${s.fit}`, s.vp.fit && `${s.name} (fit): ${s.vp.fit}`].filter(Boolean).join("\n")).filter(Boolean);
     parts.push(
       "CASE",
       line("Situation", m.summary),
       line("Goal", m.goal),
-      ...m.stakeholders.map((s) => [`Person: ${s.name}${s.role ? `, ${s.role}` : ""} (id ${s.id})`, list("Cares about", s.cares_about), line("What they want", s.visionmatch), list("Likely objections", s.objections), line("How they talk", s.how_they_talk)].filter(Boolean).join("\n")),
-      hypothesis.length ? `VISIONMATCH HYPOTHESIS (our point of view to offer when asked or when the problem is clear; a hypothesis to confirm, not a fact):\n${hypothesis.join("\n")}` : "",
+      ...m.stakeholders.map((s) => [`Person: ${s.name}${s.role ? `, ${s.role}` : ""} (id ${s.id})`, list("Cares about", s.cares_about), line("What they want", s.fit), list("Likely objections", s.objections), line("How they talk", s.how_they_talk)].filter(Boolean).join("\n")),
+      hypothesis.length ? `FIT HYPOTHESIS (our point of view to offer when asked or when the problem is clear; a hypothesis to confirm, not a fact):\n${hypothesis.join("\n")}` : "",
       known.length ? `Already established: ${known.map((x) => `${CHECKLIST_KEYS.find((k) => k.key === x.key)?.label ?? x.key}: ${x.note}`).join("; ")}` : "",
       gaps.length ? `Open questions from prep: ${gaps.map((g) => g.question).join("; ")}` : "",
       m.hard_lines.length ? `Hard lines (never cross): ${m.hard_lines.map((h) => h.text).join("; ")}` : "",
@@ -193,7 +193,7 @@ export const buildPlanSystem = (c: CoachContext): string => `${PLAN_RULES}\n${ca
 const planText = (p: MeetingPlan) => ["MEETING PLAN (written once at the start of this meeting; keep to it unless the buyer moves the conversation)", line("Goal", p.goal), p.arc.length ? `Arc: ${p.arc.map((a, i) => `${i + 1}. ${a}`).join(" ")}` : "", line("Point of view to offer", p.pov), line("Target next step", p.target_next_step), list("Watch", p.watch)].filter(Boolean).join("\n");
 
 /** Whether the case holds a point of view the seller can offer. */
-const hasHypothesis = (c: CoachContext) => Boolean(c.model?.stakeholders.some((s) => s.visionmatch || s.vp.visionmatch) || /Our match/.test(c.caseContext ?? ""));
+const hasHypothesis = (c: CoachContext) => Boolean(c.model?.stakeholders.some((s) => s.fit || s.vp.fit) || /Our match/.test(c.caseContext ?? ""));
 
 /** The per-call message: checklist state, the meeting state, the current segment and the last turns. The turns come last. Exported for tests. */
 export function buildCoachTurn(i: { view: View | null; script: Script | null; segmentId: string; turns: CoachTurn[]; note?: string; meeting?: string; retry?: string }): string {

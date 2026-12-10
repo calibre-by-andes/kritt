@@ -38,7 +38,7 @@ const mock = {
   async create(body: Record<string, unknown>) {
     if ((body.tools as any[] | undefined)?.[0]?.name === "plan") {
       mock.plans.push(structuredClone(body));
-      return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot with the quality team.", arc: ["Discovery of the repeat findings", "VisionMatch: one place for review evidence", "Power: who signs", "Plan: a dated pilot"], pov: "One place for review evidence may calm the audit cycle. A hypothesis to confirm.", target_next_step: "Simon and the QA lead meet us on a named date to scope the pilot." } }], usage: { input_tokens: 4500, output_tokens: 320 } };
+      return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot with the quality team.", arc: ["Discovery of the repeat findings", "Fit: one place for review evidence", "Power: who signs", "Plan: a dated pilot"], pov: "One place for review evidence may calm the audit cycle. A hypothesis to confirm.", target_next_step: "Simon and the QA lead meet us on a named date to scope the pilot." } }], usage: { input_tokens: 4500, output_tokens: 320 } };
     }
     mock.calls.push(structuredClone(body));
     const r = mock.queue.shift();
@@ -75,7 +75,7 @@ async function call(cookie: string, p: string, method = "GET", body?: unknown) {
 }
 const seller = await signUp("seller@example.com");
 
-const empty = { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" };
+const empty = { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" };
 const model = {
   summary: "Orchard wants a calmer way to run its quality reviews.",
   goal: "Agree a pilot with the quality team.",
@@ -83,7 +83,7 @@ const model = {
   our_attendees: [{ name: "Anna Seller", role: "Account lead" }],
   their_attendees: [{ name: "Simon Larch", role: "Head of Quality" }],
   stakeholders: [
-    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], visionmatch: "One place for review evidence", value_business: [], value_personal: [], objections: ["We already have a validated system"], how_they_talk: "Dry, precise", relationships: [], vp: { ...empty, business_issue: "Audit findings keep recurring" } },
+    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], fit: "One place for review evidence", value_business: [], value_personal: [], objections: ["We already have a validated system"], how_they_talk: "Dry, precise", relationships: [], vp: { ...empty, business_issue: "Audit findings keep recurring" } },
   ],
   checklist: [
     { key: "objective.goal", status: "have", note: "Calmer quality reviews before the 2027 audit", source: "x" },
@@ -177,7 +177,7 @@ test("a buyer who asks 'where do you see the gap' gets a Share built from the ca
   // A model that keeps asking is sent back once, and the retry shares the hypothesis.
   feed(
     sug("Of the uses outside the hub, which would you most want covered?", { type: "probe", topic: "impact" }),
-    sug("Here is how I read it so far: review evidence sits in too many places, and one place for it would calm the audit cycle. Does that match what you see?", { type: "share", topic: "visionmatch" }),
+    sug("Here is how I read it so far: review evidence sits in too many places, and one place for it would calm the audit cycle. Does that match what you see?", { type: "share", topic: "fit" }),
   );
   const out = await ask(k, turns);
   assert.equal(mock.calls.length, 2);
@@ -186,13 +186,13 @@ test("a buyer who asks 'where do you see the gap' gets a Share built from the ca
   assert.match(userMsg(0), /THE BUYER JUST ASKED FOR OUR VIEW/);
   assert.match(userMsg(0), /Never say you have no view/);
   const system = mock.calls[0].system[0].text as string;
-  assert.match(system, /VISIONMATCH HYPOTHESIS[\s\S]*One place for review evidence/, "the hypothesis is in the cached case block");
+  assert.match(system, /FIT HYPOTHESIS[\s\S]*One place for review evidence/, "the hypothesis is in the cached case block");
   assert.match(userMsg(1), /RETRY: .*must be a share/);
   // A model that shares at once costs one call.
   const k2 = "share-direct";
   feed(sug("What would make this hour worth it?", { type: "open", topic: "issue" }));
   await ask(k2, []);
-  feed(sug("From what I see, one place for review evidence would help. Is that how it looks to you?", { type: "share", topic: "visionmatch" }));
+  feed(sug("From what I see, one place for review evidence would help. Is that how it looks to you?", { type: "share", topic: "fit" }));
   const direct = await ask(k2, turns);
   assert.equal(mock.calls.length, 1);
   assert.equal(direct.suggestion.type, "share");
@@ -260,7 +260,7 @@ test("the arc weighs gaps against the time left: power and the next step come be
   mem.reported = { objective: { gist: "calmer reviews", outcome: "confirmed" }, issue: { gist: "recurring findings", outcome: "confirmed" }, cause: { gist: "tools", outcome: "confirmed" }, impact: { gist: "two weeks", outcome: "confirmed" } };
   const sellerTurns = (n: number) => Array.from({ length: n * 2 }, (_, i) => (i % 2 ? T(`Answer ${i}`) : S(`Question number ${i} about something`)));
   const early = analyse(mem, { turns: sellerTurns(5), now: 0, clock: { mode: "turns", slotMin: 40 } });
-  assert.equal(early.phase, "visionmatch", "discovery is done and there is time: our point of view next");
+  assert.equal(early.phase, "fit", "discovery is done and there is time: our point of view next");
   const weakValue = analyse(mem, { turns: sellerTurns(5), now: 0, clock: { mode: "turns", slotMin: 40 }, weakest: "value" });
   assert.equal(weakValue.phase, "value", "the weakest area of the case goes first");
   const late = analyse(mem, { turns: sellerTurns(14), now: 0, clock: { mode: "turns", slotMin: 40 } });
@@ -343,8 +343,8 @@ test("scripted autoplay shows the arc: confirm, discover, share on request, valu
     { coach: [sug("Good. Where do the repeat findings come from, in your experience?", { type: "open", topic: "cause", learned: [{ topic: "objective", gist: "calmer reviews before the 2027 audit", outcome: "confirmed" }] })], buyer: "I don't have a clear view on the cause yet. Evidence sits in three places." },
     { coach: [sug("Three places is a lot. What does a repeat finding cost you in time before an audit?", { type: "probe", topic: "impact", learned: [{ topic: "cause", gist: "evidence in three places, no clear view yet", outcome: "deflected" }] })], buyer: "Roughly two weeks of rework each cycle." },
     { coach: [sug("Two weeks of rework per cycle. Did I get that right?", { type: "confirm", topic: "impact", learned: [{ topic: "impact", gist: "two weeks of rework each cycle", outcome: "confirmed" }] })], buyer: "Yes. So where do you see the gap?" },
-    { coach: [sug("When did the last audit finish?", { type: "probe", topic: "other" }), sug("Here is how I read it so far: the evidence sits in three places, and one place for it would cut the rework. Does that match what you live with?", { type: "share", topic: "visionmatch" })], buyer: "That is close. One place would help, as long as it is not another gate." },
-    { coach: [sug("Understood, no extra gate. If the rework halved, what would that be worth to you in a year?", { type: "probe", topic: "value_figure", learned: [{ topic: "visionmatch", gist: "one place helps if it is not another gate", outcome: "confirmed" }] })], buyer: "About one FTE, so around 100k a year." },
+    { coach: [sug("When did the last audit finish?", { type: "probe", topic: "other" }), sug("Here is how I read it so far: the evidence sits in three places, and one place for it would cut the rework. Does that match what you live with?", { type: "share", topic: "fit" })], buyer: "That is close. One place would help, as long as it is not another gate." },
+    { coach: [sug("Understood, no extra gate. If the rework halved, what would that be worth to you in a year?", { type: "probe", topic: "value_figure", learned: [{ topic: "fit", gist: "one place helps if it is not another gate", outcome: "confirmed" }] })], buyer: "About one FTE, so around 100k a year." },
     { coach: [sug("About 100k a year, that is clear. Who would sign off on a pilot like this?", { type: "probe", topic: "decider", learned: [{ topic: "value_figure", gist: "about one FTE, 100k a year", outcome: "confirmed" }] })], buyer: "I sign it, with finance for the budget." },
     { coach: [sug("Thank you. Could we hold 45 minutes on 12 January to scope a pilot?", { type: "probe", topic: "next_step", learned: [{ topic: "decider", gist: "Simon signs, finance for budget", outcome: "confirmed" }], next_step: { state: "proposed", who: false, when: true, why: true, action: false, text: "45 minutes on 12 January to scope a pilot" } })], buyer: "Possibly. Send me a note and I will check." },
     { coach: [sug("Thank you. Who from your side should join, and can we pencil in 12 January?", { type: "close", topic: "next_step", next_step: { state: "agreed", who: false, when: false, why: true, action: true, text: "A note, then a scoping session" } })], buyer: "Eva from QA and me. 12 January works." },
@@ -365,7 +365,7 @@ test("scripted autoplay shows the arc: confirm, discover, share on request, valu
   }
   assert.deepEqual(arc.map((a) => a.type), ["confirm", "open", "probe", "confirm", "share", "probe", "probe", "probe", "close", "close"]);
   // The phase is where the meeting stands after each line: it moves on when a group is covered, not when the script says so.
-  assert.deepEqual(arc.map((a) => a.phase), ["opening", "discovery", "discovery", "visionmatch", "visionmatch", "value", "power", "power", "plan", "plan"]);
+  assert.deepEqual(arc.map((a) => a.phase), ["opening", "discovery", "discovery", "fit", "fit", "value", "power", "power", "plan", "plan"]);
   assert.equal(new Set(arc.map((a) => a.say)).size, arc.length, "no line is used twice");
   // The meeting is over: autoplay is told to stop, and it costs no model call.
   feed();

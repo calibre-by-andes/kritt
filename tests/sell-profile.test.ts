@@ -36,7 +36,7 @@ const env = (db: string, both = true) => ({
 const calls: any[] = [];
 const mock = {
   async create(body: Record<string, unknown>) {
-    if ((body.tools as any[] | undefined)?.[0]?.name === "plan") return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot.", arc: ["Discovery", "VisionMatch", "Power"], pov: "A hypothesis.", target_next_step: "A dated pilot." } }], usage: { input_tokens: 10, output_tokens: 10 } };
+    if ((body.tools as any[] | undefined)?.[0]?.name === "plan") return { content: [{ type: "tool_use", id: "tu_plan", name: "plan", input: { goal: "Agree a pilot.", arc: ["Discovery", "Fit", "Power"], pov: "A hypothesis.", target_next_step: "A dated pilot." } }], usage: { input_tokens: 10, output_tokens: 10 } };
     calls.push(structuredClone(body));
     return { content: [{ type: "tool_use", id: "tu_s", name: "suggest", input: { say: "What would a good result look like?", why: "Opens.", type: "open", topic: "objective", alternatives: ["Who else is involved?", "When does this need to land?"], segment_hint: "stay" } }], usage: { input_tokens: 10, output_tokens: 10 } };
   },
@@ -209,10 +209,10 @@ test("case link: a case picks the offerings in play; empty means all; an unknown
 
 // ---------- the coach reads it, the prospect does not ----------
 
-const empty = { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" };
+const empty = { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" };
 const caseModel = normalizeModel({
   summary: "Bayer wants calmer audits.", goal: "Agree a pilot.", slot_min: 40, our_attendees: [], their_attendees: [],
-  stakeholders: [{ id: "s1", name: "Jan Berg", role: "Head of Quality", powers: ["influencer"], cares_about: [], visionmatch: "One place for evidence", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: { ...empty } }],
+  stakeholders: [{ id: "s1", name: "Jan Berg", role: "Head of Quality", powers: ["influencer"], cares_about: [], fit: "One place for evidence", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], vp: { ...empty } }],
   checklist: [], hard_lines: [], verify_flags: [], assets: [],
 }, { trust: true });
 

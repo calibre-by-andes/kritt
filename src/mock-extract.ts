@@ -27,13 +27,13 @@ export function mockExtract(segments: Segment[]): ModelOp[] {
       if (special === "confirm_vision") {
         ops.push({
           op: "raise_matching",
-          fields: ["visionmatch"],
+          fields: ["fit"],
           to: "CONFIRMED",
           quote: sentence,
           quote_ids: [segment.id],
           reason: "They confirmed the match",
         });
-        const extra = fieldsFor(sentence, "client").filter((field) => field !== "visionmatch");
+        const extra = fieldsFor(sentence, "client").filter((field) => field !== "fit");
         for (const field of extra) ops.push(add(field, sentence, segment));
         continue;
       }
@@ -82,7 +82,7 @@ function fieldsFor(sentence: string, side: "seller" | "client"): Field[] {
   if (side === "seller") {
     if (sentence.includes("?")) return [];
     if (/annerledes|differently|det vi gjør|what we do differently|own name|eget navn|kundelisten|customer list/.test(text)) {
-      return ["differentiation", "visionmatch"];
+      return ["differentiation", "fit"];
     }
     return [];
   }

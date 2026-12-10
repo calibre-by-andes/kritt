@@ -78,9 +78,9 @@ const model = {
   our_attendees: [{ name: "Anna Seller", role: "Account lead" }],
   their_attendees: [{ name: "Simon Larch", role: "Head of Quality" }, { name: "Dora Vance", role: "Procurement lead" }],
   stakeholders: [
-    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], visionmatch: "One place for review evidence", value_business: ["fewer audit findings"], value_personal: ["a calm inspection week"], objections: ["We already have a validated system", "Who maintains this after the pilot?"], how_they_talk: "Dry, precise, short sentences", relationships: ["Distrusts IT"], vp: { business_issue: "Audit findings keep recurring", problems: ["Evidence scattered across tools"], visionmatch: "A single evidence trail", value: "Fewer repeat findings", power: "Signs off quality tooling", plan: "Pilot in Q1" } },
-    { id: "s2", name: "Dora Vance", role: "Procurement lead", powers: ["blocker"], cares_about: ["contract risk"], visionmatch: "", value_business: [], value_personal: [], objections: ["Our standard terms apply"], how_they_talk: "Formal", relationships: [], vp: { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" } },
-    { id: "s3", name: "Pia Hidden", role: "Not in the room", powers: ["user"], cares_about: ["PRIVATE-PIA-CONCERN"], visionmatch: "", value_business: [], value_personal: [], objections: ["PIA-OBJECTION-TEXT"], how_they_talk: "", relationships: [], vp: { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" } },
+    { id: "s1", name: "Simon Larch", role: "Head of Quality", powers: ["decision_maker"], cares_about: ["audit readiness"], fit: "One place for review evidence", value_business: ["fewer audit findings"], value_personal: ["a calm inspection week"], objections: ["We already have a validated system", "Who maintains this after the pilot?"], how_they_talk: "Dry, precise, short sentences", relationships: ["Distrusts IT"], vp: { business_issue: "Audit findings keep recurring", problems: ["Evidence scattered across tools"], fit: "A single evidence trail", value: "Fewer repeat findings", power: "Signs off quality tooling", plan: "Pilot in Q1" } },
+    { id: "s2", name: "Dora Vance", role: "Procurement lead", powers: ["blocker"], cares_about: ["contract risk"], fit: "", value_business: [], value_personal: [], objections: ["Our standard terms apply"], how_they_talk: "Formal", relationships: [], vp: { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" } },
+    { id: "s3", name: "Pia Hidden", role: "Not in the room", powers: ["user"], cares_about: ["PRIVATE-PIA-CONCERN"], fit: "", value_business: [], value_personal: [], objections: ["PIA-OBJECTION-TEXT"], how_they_talk: "", relationships: [], vp: { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" } },
   ],
   checklist: [
     { key: "objective.goal", status: "have", note: "Calmer quality reviews before the 2027 audit", source: "x" },
@@ -113,7 +113,7 @@ test("persona prompt holds only case facts: the selected stakeholders, unsettled
   assert.ok(!system.includes(FILE_MARKER), "uploaded file text never reaches the persona");
   assert.ok(!system.includes("PRIVATE-PIA-CONCERN") && !system.includes("PIA-OBJECTION-TEXT"), "a stakeholder who is not played shows no profile");
   assert.match(system, /Pia Hidden, Not in the room/, "only name and role of the others");
-  assert.match(system, /Not settled on your side[^\n]*Cause/i, "open gaps are things the persona does not know yet");
+  assert.match(system, /Not settled on your side[^\n]*What is going wrong/i, "open gaps are things the persona does not know yet");
   assert.match(system, /do not know or would have to check/);
   assert.match(system, /Never invent private facts about a real person/);
   assert.match(system, /realistic|busy, polite buyer/);
@@ -359,7 +359,7 @@ const SCRIPT = {
   segments: [
     { kind: "opening", title: "Open and agenda check", minutes: 4, lines: ["Thanks for making time — let me check the agenda.", "We have forty minutes - is that right?"], questions: [{ primary: "What would make this hour worth it?", follow_up: "Anything we should drop?" }], checks: ["objective.goal", "objective.nope"], stakeholder: "s1", topic: "objective" },
     { kind: "discovery", title: "Problems behind the findings", minutes: 10, topic: "problems", stakeholder: "s1", lines: ["Walk me through the last audit."], questions: [{ primary: "What causes the repeat findings?", follow_up: "Who feels it most?" }], checks: ["problems.cause", "problems.impact"], cue_cards: [{ if_they_say: "It is the tools", then_you: "Ask which tools" }] },
-    { kind: "demo", title: "Review workflow demo", minutes: 12, topic: "visionmatch", stakeholder: "zzz", lines: ["Here is the review."], questions: [], checks: ["visionmatch.fix_view"], steps: [{ action: "Open the review board", line: "This is one review.", point: "Evidence lives in one place", reaction: "Simon nods at the trail" }, { action: "", line: "dropped step" }] },
+    { kind: "demo", title: "Review workflow demo", minutes: 12, topic: "fit", stakeholder: "zzz", lines: ["Here is the review."], questions: [], checks: ["fit.fix_view"], steps: [{ action: "Open the review board", line: "This is one review.", point: "Evidence lives in one place", reaction: "Simon nods at the trail" }, { action: "", line: "dropped step" }] },
     { kind: "objection", title: "Validated system", minutes: 5, stakeholder: "s1", lines: ["We keep your system."], questions: [], checks: [], cue_cards: [{ if_they_say: "We already have a validated system", then_you: "Position as a layer on top" }] },
     { kind: "close", title: "Next step and plan", minutes: 5, topic: "plan", lines: ["Can we agree a pilot start?"], questions: [{ primary: "Who signs the pilot?" }], checks: ["plan.next_step", "power.decider"] },
   ],

@@ -276,7 +276,7 @@ export async function ensureFindings(ai: PrepAi, userId: string, boardId: string
 
 // ---------- offline stand-in (mock mode) ----------
 
-const FIELD_KIND: Record<string, FindingKind> = { objective: "objective", business_issue: "challenge", problems: "challenge", fix_view: "fix_must_do", visionmatch: "fix_our_match", differentiation: "fix_why_us", business_value: "value_figure", personal_value: "personal_value", power: "decision_maker", objections: "blocker", plan: "mutual_plan", next_advance: "next_step" };
+const FIELD_KIND: Record<string, FindingKind> = { objective: "objective", business_issue: "challenge", problems: "challenge", fix_view: "fix_must_do", fit: "fix_our_match", differentiation: "fix_why_us", business_value: "value_figure", personal_value: "personal_value", power: "decision_maker", objections: "blocker", plan: "mutual_plan", next_advance: "next_step" };
 const CONFIRMING = new Set(["CONFIRMED", "EVIDENCED", "CO_OWNED"]);
 
 /** Findings from the board's extracted items, using each item's client quote. Deterministic, and it never invents a fact. */

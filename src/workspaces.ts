@@ -8,7 +8,7 @@
  * Per workspace, environment variables carry the secrets and addresses, suffixed with the upper-case id:
  *   KRITT_TWENTY_URL_<ID>, KRITT_TWENTY_KEY_<ID>, KRITT_OWN_DOMAINS_<ID>.
  *
- * Features are opt-in switches on a workspace ("research", "signals"). A feature runs only in the first workspace that lists it.
+ * Features are opt-in switches on a workspace ("signals"). A feature runs only in the first workspace that lists it.
  */
 import { readFileSync } from "node:fs";
 
@@ -18,10 +18,10 @@ export const WORKSPACE_ID = /^[a-z][a-z0-9-]{1,31}$/;
 export const MAX_WORKSPACES = 8;
 /** A brand shared by every workspace. A space may carry its own workspace's brand or this one. */
 export const SHARED_BRAND = "neutral";
-export const FEATURES = ["research", "signals"] as const;
+export const FEATURES = ["signals"] as const;
 
 export const DEFAULT_WORKSPACES: WorkspaceDef[] = [
-  { id: "harbor", name: "Harbor", features: ["research", "signals"], ownDomains: [] },
+  { id: "harbor", name: "Harbor", features: ["signals"], ownDomains: [] },
   { id: "summit", name: "Summit", features: [], ownDomains: [] },
 ];
 

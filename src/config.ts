@@ -112,11 +112,6 @@ export type AppConfig = {
   pagesMaxAgeHours: number;
   pagesRebuildHour: number;
   signalsReal?: string;
-  researchLive?: boolean; researchTestDeals?:string;
-  researchKey?: string;
-  researchWebhookKey?: string;
-  researchRunCents?: number;
-  researchDailyCents?: number;
   /**
    * Daily reconciliation (src/reconcile.ts). KRITT_RECONCILE_STALE_DAYS: an open deal or prep case with no visible event for this many days is stale (default 14, 1 to 365).
    * KRITT_RECONCILE_RENUDGE_DAYS: an unchanged group of gaps is posted again after this many days (default 7, 1 to 365).
@@ -152,13 +147,6 @@ const clampDays = (value: string | undefined, fallback: number): number => {
   return Number.isFinite(n) ? Math.min(365, Math.max(1, n)) : fallback;
 };
 
-function researchMoney(value:string|undefined,fallback:number) {
-  if(value===undefined)return fallback;
-  if(!/^\d{1,3}(?:\.\d{1,2})?$/.test(value))throw new Error("Invalid research budget.");
-  const cents=Math.round(Number(value)*100);
-  if(cents<1||cents>10000)throw new Error("Invalid research budget.");
-  return cents;
-}
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   configureWorkspaces(loadWorkspaceDefs(env));
   const forceMock = env.KRITT_FORCE_MOCK === "1";
@@ -221,12 +209,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     pagesMaxAgeHours: Number(env.KRITT_PAGES_MAX_AGE_HOURS) > 0 ? Number(env.KRITT_PAGES_MAX_AGE_HOURS) : 36,
     pagesRebuildHour: env.KRITT_PAGES_REBUILD_HOUR !== undefined && /^-?\d+$/.test(env.KRITT_PAGES_REBUILD_HOUR.trim()) && Number(env.KRITT_PAGES_REBUILD_HOUR) >= -1 && Number(env.KRITT_PAGES_REBUILD_HOUR) <= 23 ? Number(env.KRITT_PAGES_REBUILD_HOUR) : 3,
     signalsReal: env.KRITT_SIGNALS_REAL,
-    researchLive: env.KRITT_RESEARCH_LIVE==="1",
-    researchKey: env.KRITT_RESEARCH_LIVE==="1"?(env.KRITT_RESEARCH_API_KEY||env.S2_ANTHROPIC_API_KEY||undefined):undefined,
-    researchTestDeals: env.KRITT_RESEARCH_TEST_DEALS,
-    researchWebhookKey: env.ANTHROPIC_WEBHOOK_SIGNING_KEY || undefined,
-    researchRunCents: researchMoney(env.KRITT_RESEARCH_RUN_CAP_USD,300),
-    researchDailyCents: researchMoney(env.KRITT_RESEARCH_DAILY_CAP_USD,1500),
     reconcileStaleDays: clampDays(env.KRITT_RECONCILE_STALE_DAYS, 14),
     reconcileRenudgeDays: clampDays(env.KRITT_RECONCILE_RENUDGE_DAYS, 7),
     reconcileLapsedDays: clampDays(env.KRITT_RECONCILE_LAPSED_DAYS, 30),

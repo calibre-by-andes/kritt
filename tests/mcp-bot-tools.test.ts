@@ -57,7 +57,7 @@ const today = () => osloDay(Date.now());
 test("a bot token reaches /mcp and sees only its tool allowlist; a person token gets whoami alone of them; no token is refused", async () => {
   assert.equal((await rpc(null, "tools/list")).status, 401);
   const botTools = ((await rpc(harborBot.token, "tools/list")).json!.result.tools as Json[]).map((x) => x.name).sort();
-  assert.deepEqual(botTools, ["add_case_note", "case_page", "check_opportunity", "customer_signals", "lookup_person", "propose_workstream", "report_activity", "request_deal_research", "rerun_ingestion", "whoami"], "a bot is offered no board, transcript or CRM note tool: add_case_note adds to the case and propose_workstream only proposes, both through the lane");
+  assert.deepEqual(botTools, ["add_case_note", "case_page", "check_opportunity", "customer_signals", "lookup_person", "propose_workstream", "report_activity", "rerun_ingestion", "whoami"], "a bot is offered no board, transcript or CRM note tool: add_case_note adds to the case and propose_workstream only proposes, both through the lane");
   const personTools = ((await rpc(person, "tools/list")).json!.result.tools as Json[]).map((x) => x.name);
   assert.ok(personTools.includes("whoami") && personTools.includes("list_boards"));
   assert.ok(!personTools.includes("check_opportunity") && !personTools.includes("report_activity") && !personTools.includes("lookup_person") && !personTools.includes("case_page") && !personTools.includes("customer_signals"));

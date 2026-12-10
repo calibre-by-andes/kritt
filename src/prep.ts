@@ -177,7 +177,7 @@ export function zipEntry(zip: Buffer, wanted: string): Buffer | null {
 
 // ---------- plan ----------
 
-const SYSTEM = `You prepare a seller for a sales meeting using value selling. You get a prep document written by or for the seller.
+const SYSTEM = `You prepare a seller for a sales meeting using AndesSelling. You get a prep document written by or for the seller.
 Call prep_plan once. Rules:
 - Use only what is in the document. Invent no figures, names, dates or systems.
 - Write in the language given in the request. If it says to use the document's language, do that.
@@ -281,7 +281,7 @@ export function mockPlan(language: string, text: string, earlier?: string | null
   const t = NOTES[resolveLang(language)];
   const first = (text.split(/\r?\n/).map((l) => l.replace(/^#+\s*/, "").trim()).find(Boolean) ?? "").slice(0, 60);
   const intro = [fill(t.m_intro1, { first }), t.m_intro2];
-  const minutes: Record<TopicId, number> = { objective: 6, problems: 8, visionmatch: 7, value: 8, power: 5, plan: 4 };
+  const minutes: Record<TopicId, number> = { objective: 6, problems: 8, fit: 7, value: 8, power: 5, plan: 4 };
   const points = Object.fromEntries(
     IDS.map((id) => [id, [fill(t.m_point1, { topic: TOPICS.find((x) => x.id === id)!.title[resolveLang(language)], first }), t.m_point2]]),
   ) as Record<TopicId, string[]>;

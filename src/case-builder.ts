@@ -19,7 +19,7 @@ export type CaseBuilder = (input: BuildInput) => Promise<{ model: CaseModel; by:
 
 const KEYS = CHECKLIST_KEYS.map((c) => c.key);
 
-const SYSTEM = `You prepare a seller for an important B2B meeting using ValueSelling. You get the case files (documents, slides, notes) and optionally CRM context. Call case_model once.
+const SYSTEM = `You prepare a seller for an important B2B meeting using AndesSelling. You get the case files (documents, slides, notes) and optionally CRM context. Call case_model once.
 Rules:
 - Use only what the files and context say. Invent no names, figures, dates, systems or relationships. Leave a field empty when the material does not say.
 - Cite sources. Every stakeholder, attendee, checklist entry, hard line and asset names the file it comes from, exactly as in the document tag name. For CRM context use exactly "Twenty notes", "Twenty people" or "Earlier boards". A fact you cannot cite does not belong in the model.
@@ -27,9 +27,9 @@ Rules:
 - goal: what the seller wants out of this meeting, in one or two sentences. slot_min: the meeting length in minutes if stated, else 0.
 - our_attendees and their_attendees: who is in the room on each side, with role.
 - stakeholders: every person on the buyer side who matters (up to 12). powers is a list of one or more roles from: ${POWERS.join(", ")} (a person can be sponsor and influencer at once). cares_about, value_business, value_personal, objections: short phrases the material supports. how_they_talk: tone and technical depth. relationships: who they report to, who they work with, who they distrust.
-- vp (ValuePrompter) per stakeholder: business_issue, problems (list), visionmatch (what they picture as the fix), value (what it is worth to them), power (their role in the decision), plan (how they would move forward).
-- checklist: all ${KEYS.length} Qualified Prospect checks, one entry per key (${KEYS.join(", ")}). status is "have" only when a file states it, with a note and source. Otherwise "ask" if partly known or "missing". For every check that is not "have", write one open question the seller can ask to close the gap.
-- scores: score the four Qualified Prospect factors (${FACTORS.map((f) => f.key).join(", ")}) from 0 to 4: 0 nothing, 1 guess, 2 mentioned by the buyer, 3 confirmed by the buyer, 4 evidenced or co-owned. Score only on what the files show, never average, and give one line of reason and the source. If a file already carries scores, use them. weakest is the lowest-scoring factor (on a tie, the one that most needs repair); verdict is one sentence on how qualified the prospect is.
+- vp (question guide) per stakeholder: business_issue, problems (list), fit (what they picture as the fix), value (what it is worth to them), power (their role in the decision), plan (how they would move forward).
+- checklist: all ${KEYS.length} Qualified buyer checks, one entry per key (${KEYS.join(", ")}). status is "have" only when a file states it, with a note and source. Otherwise "ask" if partly known or "missing". For every check that is not "have", write one open question the seller can ask to close the gap.
+- scores: score the four Qualified buyer factors (${FACTORS.map((f) => f.key).join(", ")}) from 0 to 4: 0 nothing, 1 guess, 2 mentioned by the buyer, 3 confirmed by the buyer, 4 evidenced or co-owned. Score only on what the files show, never average, and give one line of reason and the source. If a file already carries scores, use them. weakest is the lowest-scoring factor (on a tie, the one that most needs repair); verdict is one sentence on how qualified the prospect is.
 - stop_conditions: walk-away or stop criteria stated in the files (for example "no sponsor by mid-December"), with source. Do not invent any.
 - verify_flags: facts the files disagree on or mark as unconfirmed. text is what must be checked before the seller quotes it; conflict says which sources disagree and how; source names a file. Also list such facts as hard lines when saying them wrongly would hurt.
 - hard_lines: things the seller must never say or do (names, prices, claims, words to avoid), with source.
@@ -59,7 +59,7 @@ const TOOL = {
             role: { type: "string" },
             powers: { type: "array", items: { type: "string", enum: [...POWERS] } },
             cares_about: strArr,
-            visionmatch: { type: "string" },
+            fit: { type: "string" },
             value_business: strArr,
             value_personal: strArr,
             objections: strArr,
@@ -68,8 +68,8 @@ const TOOL = {
             sources: strArr,
             vp: {
               type: "object",
-              properties: { business_issue: { type: "string" }, problems: strArr, visionmatch: { type: "string" }, value: { type: "string" }, power: { type: "string" }, plan: { type: "string" } },
-              required: ["business_issue", "problems", "visionmatch", "value", "power", "plan"],
+              properties: { business_issue: { type: "string" }, problems: strArr, fit: { type: "string" }, value: { type: "string" }, power: { type: "string" }, plan: { type: "string" } },
+              required: ["business_issue", "problems", "fit", "value", "power", "plan"],
             },
           },
           required: ["name", "role", "powers", "sources", "vp"],
@@ -198,14 +198,14 @@ export function mockCaseModel(input: BuildInput): CaseModel {
       role: s.role,
       powers: powersFor(s.name, s.role, files.flatMap((f) => f.lines)),
       cares_about: mentions,
-      visionmatch: "",
+      fit: "",
       value_business: [],
       value_personal: [],
       objections: [],
       how_they_talk: "",
       relationships: [],
       sources: [s.src],
-      vp: { business_issue: goal.slice(0, 200), problems: [], visionmatch: "", value: "", power: s.role, plan: "" },
+      vp: { business_issue: goal.slice(0, 200), problems: [], fit: "", value: "", power: s.role, plan: "" },
     };
   });
   const assets = input.files.flatMap((f) => {

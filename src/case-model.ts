@@ -1,6 +1,6 @@
 /**
- * The case model of a meeting prep case: goal, attendees, stakeholders (with a ValueSelling ValuePrompter each), the
- * Qualified Prospect checklist, hard lines and assets. Pure functions: normalise whatever the model or the editor sends
+ * The case model of a meeting prep case: goal, attendees, stakeholders (with an AndesSelling question guide each), the
+ * Qualified buyer checklist, hard lines and assets. Pure functions: normalise whatever the model or the editor sends
  * into a valid, size-capped model. No network, no database, no logging of text.
  */
 import { TOPICS, type CheckStatus } from "./station.ts";
@@ -13,10 +13,10 @@ export type AssetKind = (typeof ASSET_KINDS)[number];
 export const CONTEXT_SOURCES = ["Twenty notes", "Twenty people", "Earlier boards"] as const;
 
 export type Attendee = { name: string; role: string; source: string };
-export type ValuePrompter = { business_issue: string; problems: string[]; visionmatch: string; value: string; power: string; plan: string };
-/** The four ValueSelling factors of the Qualified Prospect formula, in order. Each is scored 0 to 4 (0 nothing, 1 guess, 2 mentioned, 3 confirmed, 4 evidenced or co-owned). */
+export type QuestionGuide = { business_issue: string; problems: string[]; fit: string; value: string; power: string; plan: string };
+/** The four AndesSelling factors of the Qualified buyer formula, in order. Each is scored 0 to 4 (0 nothing, 1 guess, 2 mentioned, 3 confirmed, 4 evidenced or co-owned). */
 export const FACTORS = [
-  { key: "visionmatch", label: "VisionMatch (fit)" },
+  { key: "fit", label: "Fit (fit)" },
   { key: "value", label: "Value" },
   { key: "power", label: "Power" },
   { key: "plan", label: "Plan" },
@@ -24,7 +24,7 @@ export const FACTORS = [
 export type FactorKey = (typeof FACTORS)[number]["key"];
 export type FactorScore = { score: number | null; reason: string; source: string };
 /** Order that breaks a tie for "weakest": the factor that is hardest to repair first. */
-const TIE_ORDER: FactorKey[] = ["power", "plan", "value", "visionmatch"];
+const TIE_ORDER: FactorKey[] = ["power", "plan", "value", "fit"];
 export type Stakeholder = {
   id: string;
   name: string;
@@ -32,14 +32,14 @@ export type Stakeholder = {
   /** One or more roles, e.g. sponsor and influencer. */
   powers: Power[];
   cares_about: string[];
-  visionmatch: string;
+  fit: string;
   value_business: string[];
   value_personal: string[];
   objections: string[];
   how_they_talk: string;
   relationships: string[];
   sources: string[];
-  vp: ValuePrompter;
+  vp: QuestionGuide;
 };
 export type QCheck = { key: string; status: CheckStatus; note: string; question: string; source: string };
 export type HardLine = { text: string; source: string };
@@ -64,7 +64,7 @@ export type CaseModel = {
   assets: Asset[];
 };
 
-/** The 18 Qualified Prospect checks, in station order, as "topic.check" keys with their English labels. */
+/** The 18 Qualified buyer checks, in station order, as "topic.check" keys with their English labels. */
 export const CHECKLIST_KEYS: { key: string; topic: string; label: string }[] = TOPICS.flatMap((t) => t.checks.map((c) => ({ key: `${t.id}.${c.id}`, topic: t.title.en, label: c.label.en })));
 
 export const LIMITS = { stakeholders: 12, attendees: 12, list: 8, assets: 20, hardLines: 20, short: 160, text: 600, long: 1200 };
@@ -110,7 +110,7 @@ export function emptyModel(): CaseModel {
 }
 
 export function emptyStakeholder(id: string): Stakeholder {
-  return { id, name: "", role: "", powers: ["influencer"], cares_about: [], visionmatch: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], sources: [], vp: { business_issue: "", problems: [], visionmatch: "", value: "", power: "", plan: "" } };
+  return { id, name: "", role: "", powers: ["influencer"], cares_about: [], fit: "", value_business: [], value_personal: [], objections: [], how_they_talk: "", relationships: [], sources: [], vp: { business_issue: "", problems: [], fit: "", value: "", power: "", plan: "" } };
 }
 
 /** Roles from `powers` (a list) or, in versions saved before multi-select, from `power` (one value). Never empty. */
@@ -154,7 +154,7 @@ export function normalizeModel(raw: unknown, opts: NormalizeOptions = {}): CaseM
       role: str(o.role, LIMITS.short),
       powers: powersOf(o),
       cares_about: list(o.cares_about, LIMITS.list, LIMITS.text),
-      visionmatch: str(o.visionmatch, LIMITS.text),
+      fit: str(o.fit, LIMITS.text),
       value_business: list(o.value_business, LIMITS.list, LIMITS.text),
       value_personal: list(o.value_personal, LIMITS.list, LIMITS.text),
       objections: list(o.objections, LIMITS.list, LIMITS.text),
@@ -164,7 +164,7 @@ export function normalizeModel(raw: unknown, opts: NormalizeOptions = {}): CaseM
       vp: {
         business_issue: str(vp.business_issue, LIMITS.text),
         problems: list(vp.problems, LIMITS.list, LIMITS.text),
-        visionmatch: str(vp.visionmatch, LIMITS.text),
+        fit: str(vp.fit, LIMITS.text),
         value: str(vp.value, LIMITS.text),
         power: str(vp.power, LIMITS.text),
         plan: str(vp.plan, LIMITS.text),

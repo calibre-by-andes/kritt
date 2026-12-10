@@ -35,7 +35,7 @@ const clipRaw = (v: string, n: number) => v.replace(/\u0000/g, "").replace(/\s+/
 
 // ---------- the model call ----------
 
-const SYSTEM = `You write the business case of one B2B deal for a seller, using ValueSelling. You get every meeting held on the deal as findings extracted from its full transcript (each with a verbatim client quote, who said it and a suggested status), the deal's Twenty notes, the prep case models, the people in Twenty and, when there is one, the earlier business case. Call business_case once.
+const SYSTEM = `You write the business case of one B2B deal for a seller, using AndesSelling. You get every meeting held on the deal as findings extracted from its full transcript (each with a verbatim client quote, who said it and a suggested status), the deal's Twenty notes, the prep case models, the people in Twenty and, when there is one, the earlier business case. Call business_case once.
 The case is a tree, each level with a KPI:
 - corporate_objective: owned by the CEO, the top metric the company reports to investors. flavour is one of ${FLAVOURS.join(", ")}. kpi has metric, baseline (when known), target and by_when. Example: "Grow revenues by 9% in 2023 and maintain profit margin at 6%".
 - mission_critical_priorities (MCP): programme-like (a series of projects), owned by a line of business (owner_lob), measurable (kpi).

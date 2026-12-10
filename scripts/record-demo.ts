@@ -100,7 +100,7 @@ function compactBoard(bundle: Json): Json {
     .filter((i) => i.status === "active")
     .map((i) => ({ field: i.field, label: i.label, text: String(i.text).slice(0, 240) }));
   const f = bundle.factors as Json;
-  return { items, factors: { visionmatch: f.visionmatch.score_vault, value: f.value.score_vault, power: f.power.score_vault, plan: f.plan.score_vault }, qualified: Boolean(f.qualified) };
+  return { items, factors: { fit: f.fit.score_vault, value: f.value.score_vault, power: f.power.score_vault, plan: f.plan.score_vault }, qualified: Boolean(f.qualified) };
 }
 
 /** Record one demo. Returns the timeline and the captions draft. Writes nothing. */

@@ -2,9 +2,9 @@
 
 Kritt checks a conversation against a methodology. A methodology is plain data. It says which topics a seller wants covered, which questions belong to each topic, and which topics are scored as factors.
 
-## The default: the four-factor check
+## The default: AndesSelling
 
-After a short opening on the **goal** and the **problems**, the default methodology (`four-factor`) checks four factors, three questions each:
+After a short opening on the **goal** and the **problems**, the default methodology (`andesselling`) checks four factors, three questions each:
 
 | Factor | Topic | Questions (checks) |
 |---|---|---|
@@ -17,7 +17,7 @@ The opening topics are **Goal and issue** (the result they want; by when and why
 
 Each factor is scored 0 to 4: 0 nothing, 1 a guess, 2 mentioned by the buyer, 3 confirmed by the buyer, 4 evidenced or co-owned. The factor with the lowest score is marked **weakest**. When factors tie, the one with the lowest `tieRank` wins: Power first, then Plan, Value and Fit.
 
-The structure is in `src/methodology/four-factor.ts`. The wording of every question in every supported language is in `src/i18n-station.ts`.
+The structure is in `src/methodology/andesselling.ts`. The wording of every question in every supported language is in `src/i18n-station.ts`.
 
 ## Choose a methodology
 
@@ -25,7 +25,7 @@ Kritt reads the methodology once, at start-up. Restart to change it.
 
 | Setting | Effect |
 |---|---|
-| `KRITT_METHODOLOGY=four-factor` | The default. |
+| `KRITT_METHODOLOGY=andesselling` | The default. |
 | `KRITT_METHODOLOGY=three-questions` | A deliberately tiny example: need, owner, next step. |
 | `KRITT_METHODOLOGY_FILE=/path/to/file.json` | Your own methodology. Wins over `KRITT_METHODOLOGY`. |
 
@@ -77,13 +77,13 @@ Wired to the active methodology:
 - The conversation station: topics, checks and openers on the live screen, and the check keys the model fills (`topic.check`).
 - The case checklist and the list of scored factors, with their labels and tie order.
 
-Still written for the four-factor check, and a different methodology does not change them yet:
+Still written for AndesSelling, and a different methodology does not change them yet:
 
-- The score heuristics on the board (`src/domain.ts`) and the business case (`src/business-case-model.ts`), which use the factor keys `visionmatch`, `value`, `power` and `plan`.
+- The score heuristics on the board (`src/domain.ts`) and the business case (`src/business-case-model.ts`), which use the factor keys `fit`, `value`, `power` and `plan`.
 - Rules that look for specific check keys, such as an accepted dated next step filling `plan.next_step` (`src/scorecard-checks.ts`).
 - The wording of prompts to the model.
 
-If you write a methodology with other keys, the station and the case checklist follow it, and the board scores and the business case keep reading the four-factor keys. Treat a full swap as work in progress, and open an issue or a pull request.
+If you write a methodology with other keys, the station and the case checklist follow it, and the board scores and the business case keep reading the andesselling keys. Treat a full swap as work in progress, and open an issue or a pull request.
 
 ## Use a licensed methodology
 

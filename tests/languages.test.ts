@@ -123,20 +123,20 @@ test("station view: titles, checks and openers follow the language, Arabic is ri
   const de = stationView(emptyStation("b", "de"));
   assert.equal(de.language, "de");
   assert.equal(de.rtl, false);
-  assert.equal(de.topics[0].title, "Ziel und Anliegen");
-  assert.equal(de.topics[0].checks[0].label, "Das Ergebnis, das sie wollen");
-  assert.equal(de.topics[0].questions[0], "Was möchten Sie erreichen, und bis wann?");
+  assert.equal(de.topics[0].title, "Ziel");
+  assert.equal(de.topics[0].checks[0].label, "Was sie erreichen wollen");
+  assert.equal(de.topics[0].questions[0], "Welches Ergebnis wollen Sie erreichen, und bis wann?");
   const ar = stationView(emptyStation("b", "ar"));
   assert.equal(ar.language, "ar");
   assert.equal(ar.rtl, true);
-  assert.equal(ar.topics[0].title, "الهدف والتحدي");
+  assert.equal(ar.topics[0].title, "Goal");
   // Unknown values read as Norwegian, as before.
-  assert.equal(stationView(emptyStation("b", "mixed")).topics[0].title, "Mål og utfordring");
+  assert.equal(stationView(emptyStation("b", "mixed")).topics[0].title, "Mål");
 });
 
 test("notes and client headings follow the language; the client view stays free of seller-only fields", () => {
   const fr = factorCheck([item("objective", "Réduire les délais")], "fr");
-  assert.equal(fr.visionmatch.lines[0].check, "Un objectif est énoncé");
+  assert.equal(fr.fit.lines[0].check, "Un objectif est énoncé");
   assert.equal(fr.suggestion, "Qui doit être d'accord avant que vous puissiez avancer ?");
   const questions = suggestFromGaps([], "ar", false, "2026-11-15T00:00:00Z", "b", (p) => `${p}1`);
   assert.equal(questions[0].text, "ما الذي تريدون تحقيقه، وبحلول متى؟");
@@ -179,7 +179,7 @@ test("prep: the language instruction names the language, Arabic adds the written
   assert.match(sent[0], /Write in Arabic\. Modern Standard Arabic/);
   const plan = mockPlan("de", "# Dachdecker\nText");
   assert.match(plan.intro[0], /Dachdecker/);
-  assert.match(plan.points.objective[0], /Ziel und Anliegen/);
+  assert.match(plan.points.objective[0], /„Ziel“/);
 });
 
 test("boards: unknown language is a 400, languages and a second language are stored, Auto is the default", async () => {
@@ -211,7 +211,7 @@ test("Auto: a prep document sets the display language, and later lines never fli
   const up = await call(owner, `/api/boards/${board.id}/prep`, "POST", text, { "content-type": "text/plain; charset=utf-8" });
   assert.equal(up.status, 200);
   assert.equal(up.json.view.language, "de");
-  assert.equal(up.json.view.topics[0].title, "Ziel und Anliegen");
+  assert.equal(up.json.view.topics[0].title, "Ziel");
   const after = (await call(owner, `/api/boards/${board.id}`)).json;
   assert.equal(after.board.language, "auto");
   assert.equal(after.board.detected_language, "de");
@@ -243,12 +243,12 @@ test("Auto: the first confident line sets the display language; a mixed nb, en a
   assert.deepEqual(bundle.segments.map((s: { lang: string }) => s.lang), ["sv", "nb", "nb", "en", "de"]);
   // Notes, questions and station labels are written in the display language whatever each line was spoken in.
   assert.equal(displayLang(bundle.board), "nb");
-  assert.equal(bundle.factors.visionmatch.lines[0].check, "Et mål er sagt");
-  assert.equal((await call(owner, `/api/boards/${board.id}/station`)).json.topics[0].title, "Mål og utfordring");
+  assert.equal(bundle.factors.fit.lines[0].check, "Et mål er sagt");
+  assert.equal((await call(owner, `/api/boards/${board.id}/station`)).json.topics[0].title, "Mål");
   // The seller can override at any time; Auto again starts detection over.
   const forced = (await call(owner, `/api/boards/${board.id}`, "PATCH", { language: "de" })).json;
   assert.equal(displayLang(forced.board), "de");
-  assert.equal(forced.factors.visionmatch.lines[0].check, "Ein Ziel ist genannt");
+  assert.equal(forced.factors.fit.lines[0].check, "Ein Ziel ist genannt");
   const again = (await call(owner, `/api/boards/${board.id}`, "PATCH", { language: "auto" })).json;
   assert.equal(again.board.detected_language, null);
 });
@@ -454,7 +454,7 @@ test("Auto: the seller can set the display language and detection stays on", asy
   assert.equal(set.status, 200);
   assert.equal(set.json.board.language, "auto");
   assert.equal(set.json.board.detected_language, "fr");
-  assert.equal(set.json.factors.visionmatch.lines[0].check, "Un objectif est énoncé");
+  assert.equal(set.json.factors.fit.lines[0].check, "Un objectif est énoncé");
   const again = await call(owner, `/api/boards/${board.id}`, "PATCH", { detected_language: "es" });
   assert.equal(again.json.board.detected_language, "es");
   assert.equal(again.json.board.language, "auto");

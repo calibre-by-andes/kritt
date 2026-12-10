@@ -25,7 +25,7 @@ The gateway lets AI agents (bots) work on deals and meeting prep through a REST 
 
 - **Route allowlist.** A bot token may write only through the routes listed in `src/lane-guard.ts` (`BOT_WRITE_ROUTES`). Each of those routes asks the lane before it writes. Every other write is refused.
 - **Workspace binding.** Only a locked lane binds a bot, and only to the workspaces it names that are switched on. A request for any other workspace is refused, for reads too.
-- **Reserved decisions.** These always need the owner: submitting a tender, closing a deal as won or lost, prices, commitments, lifting a decline, and spending research money. A floor can add kinds, never remove the always-on ones.
+- **Reserved decisions.** These always need the owner: submitting a tender, closing a deal as won or lost, prices, commitments, lifting a decline. A floor can add kinds, never remove the always-on ones.
 - **No deletes.** A bot may not delete anything through the mandate check.
 - **Caps and routines.** Daily caps (for example deals per day) and routines (for example "five first touches a day") are counted by Kritt where it can see the work, and by report where it cannot.
 

@@ -2,19 +2,19 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { STATION } from "../src/i18n-station.ts";
 import { LANG_CODES } from "../src/i18n.ts";
-import { FOUR_FACTOR } from "../src/methodology/four-factor.ts";
+import { FOUR_FACTOR } from "../src/methodology/andesselling.ts";
 import { loadMethodologyFile, resolveMethodology } from "../src/methodology/registry.ts";
 import { validateMethodology } from "../src/methodology/validate.ts";
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
-test("the default is the four-factor check: 6 topics, 18 checks, 4 scored factors", () => {
-  assert.equal(resolveMethodology({}).id, "four-factor");
-  assert.deepEqual(FOUR_FACTOR.topics.map((t) => t.id), ["objective", "problems", "visionmatch", "value", "power", "plan"]);
+test("the default is AndesSelling: 6 topics, 18 checks, 4 scored factors", () => {
+  assert.equal(resolveMethodology({}).id, "andesselling");
+  assert.deepEqual(FOUR_FACTOR.topics.map((t) => t.id), ["objective", "problems", "fit", "value", "power", "plan"]);
   assert.equal(FOUR_FACTOR.topics.reduce((n, t) => n + t.checks.length, 0), 18);
-  assert.deepEqual(FOUR_FACTOR.factors.map((f) => f.key).sort(), ["plan", "power", "value", "visionmatch"]);
+  assert.deepEqual(FOUR_FACTOR.factors.map((f) => f.key).sort(), ["fit", "plan", "power", "value"]);
   const byRank = [...FOUR_FACTOR.factors].sort((a, b) => a.tieRank - b.tieRank).map((f) => f.key);
-  assert.deepEqual(byRank, ["power", "plan", "value", "visionmatch"]);
+  assert.deepEqual(byRank, ["power", "plan", "value", "fit"]);
 });
 
 test("the default carries every question in every language, taken from the station strings", () => {
@@ -26,7 +26,7 @@ test("the default carries every question in every language, taken from the stati
 });
 
 test("the default passes its own validator", () => {
-  assert.deepEqual(validateMethodology(clone(FOUR_FACTOR)).id, "four-factor");
+  assert.deepEqual(validateMethodology(clone(FOUR_FACTOR)).id, "andesselling");
 });
 
 test("the example alternative loads from its file and by id", () => {
@@ -38,7 +38,7 @@ test("the example alternative loads from its file and by id", () => {
 });
 
 test("KRITT_METHODOLOGY_FILE wins over KRITT_METHODOLOGY, and an unknown id stops start-up", () => {
-  assert.equal(resolveMethodology({ KRITT_METHODOLOGY: "four-factor", KRITT_METHODOLOGY_FILE: "config/methodologies/three-questions.example.json" }).id, "three-questions");
+  assert.equal(resolveMethodology({ KRITT_METHODOLOGY: "andesselling", KRITT_METHODOLOGY_FILE: "config/methodologies/three-questions.example.json" }).id, "three-questions");
   assert.throws(() => resolveMethodology({ KRITT_METHODOLOGY: "nope" }), /Unknown methodology "nope"/);
   assert.throws(() => resolveMethodology({ KRITT_METHODOLOGY_FILE: "config/methodologies/missing.json" }), /cannot be read as JSON/);
 });

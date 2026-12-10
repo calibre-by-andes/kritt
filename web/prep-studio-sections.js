@@ -26,7 +26,7 @@ export function renderMeeting(m) {
 
 function stakeholder(s, i, open) {
   const power = `<div class="sg" role="group" aria-label="Roles of ${esc(s.name || "this stakeholder")}">${POWERS.map(([v, l]) => `<button type="button" data-toggle="stakeholders.${i}.powers" data-v="${v}" aria-pressed="${s.powers.includes(v)}">${esc(l)}</button>`).join("")}</div>`;
-  const vp = `<div class="vp"><h3>ValuePrompter</h3><div class="vpg">${VP_BOXES.map(([k, label, isList]) =>
+  const vp = `<div class="vp"><h3>Question guide</h3><div class="vpg">${VP_BOXES.map(([k, label, isList]) =>
     isList ? lines(label, `stakeholders.${i}.vp.${k}`, s.vp[k], 3) : area(label, `stakeholders.${i}.vp.${k}`, s.vp[k], 3)).join("")}</div></div>`;
   return `<details class="sh" data-id="${esc(s.id)}" data-power="${esc(s.powers[0] || "")}" ${open ? "open" : ""}>
     <summary><b>${esc(s.name || "New stakeholder")}</b><span class="role">${esc(s.role)}</span>${s.powers.map((p) => `<span class="chip">${esc(POWERS.find((x) => x[0] === p)?.[1] || p)}</span>`).join("")}</summary>
@@ -34,7 +34,7 @@ function stakeholder(s, i, open) {
       <div class="cols">${field("Name", `stakeholders.${i}.name`, s.name)}${field("Role", `stakeholders.${i}.role`, s.role)}</div>
       <p class="lbl">Roles <small>pick all that apply</small></p>${power}
       <div class="cols" style="margin-top:10px">
-        ${lines("Cares about", `stakeholders.${i}.cares_about`, s.cares_about)}${area("Likely VisionMatch", `stakeholders.${i}.visionmatch`, s.visionmatch)}
+        ${lines("Cares about", `stakeholders.${i}.cares_about`, s.cares_about)}${area("Likely Fit", `stakeholders.${i}.fit`, s.fit)}
         ${lines("Value drivers: business", `stakeholders.${i}.value_business`, s.value_business)}${lines("Value drivers: personal", `stakeholders.${i}.value_personal`, s.value_personal)}
         ${lines("Likely objections", `stakeholders.${i}.objections`, s.objections)}${area("How they talk (tone, technical depth)", `stakeholders.${i}.how_they_talk`, s.how_they_talk)}
         ${lines("Relationships to others", `stakeholders.${i}.relationships`, s.relationships)}
@@ -62,7 +62,7 @@ export function renderChecklist(m, meta, next = []) {
       <input class="q" data-f="checklist.${r.index}.question" value="${esc(c.question)}" placeholder="Question to close the gap" aria-label="Question for ${esc(r.label)}" dir="auto" ${c.status === "have" ? "hidden" : ""} />
       <div>${c.source ? chips([c.source]) : c.note ? chips([]) : ""}</div></div></div>`;
   }).join("")}</div>`).join("");
-  return `<section class="sec" id="checklist"><header><h2>Qualified Prospect checklist</h2><span class="hint" id="gapcount">${open} gap${open === 1 ? "" : "s"} to close</span></header><p class="row">${counts}</p>${tackle}${groups}</section>`;
+  return `<section class="sec" id="checklist"><header><h2>Qualified buyer checklist</h2><span class="hint" id="gapcount">${open} gap${open === 1 ? "" : "s"} to close</span></header><p class="row">${counts}</p>${tackle}${groups}</section>`;
 }
 
 export function renderHardLines(m) {
@@ -78,10 +78,10 @@ export function renderAssets(m) {
     <div class="pairs assets">${rows || '<p class="hint">None yet.</p>'}</div></section>`;
 }
 
-/** The shared score strip, read from the model's scores (VisionMatch is the fit score). */
-const stripOf = (m) => scoreStrip({ fit: m.scores.visionmatch.score, value: m.scores.value.score, power: m.scores.power.score, plan: m.scores.plan.score, weakest: m.weakest === "visionmatch" ? "fit" : m.weakest || "" });
+/** The shared score strip, read from the model's scores (Fit is the fit score). */
+const stripOf = (m) => scoreStrip({ fit: m.scores.fit.score, value: m.scores.value.score, power: m.scores.power.score, plan: m.scores.plan.score, weakest: m.weakest === "fit" ? "fit" : m.weakest || "" });
 
-/** The four Qualified Prospect factors scored 0 to 4, the weakest factor, the verdict, stop conditions and "verify before quoting" flags. */
+/** The four Qualified buyer factors scored 0 to 4, the weakest factor, the verdict, stop conditions and "verify before quoting" flags. */
 export function renderQualification(m) {
   const weakest = FACTORS.find(([k]) => k === m.weakest);
   const rows = FACTORS.map(([k, label]) => {

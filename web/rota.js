@@ -76,12 +76,10 @@ function botBlock(bot, d) {
 function attention(d) {
   const groups = d.bots.filter((b) => b.escalations.length || b.overdue.length);
   const props = d.proposals || [];
-  const research = d.research_requests || [];
   const item = (e) => `<li><span class="t">${esc(e.text)}</span>${e.due ? `<span class="chip ${e.overdue ? "contradicted" : "neutral"} num">${e.overdue ? "overdue " : "due "}${esc(dayLabel(e.due))}</span>` : ""}<a href="${esc(e.href)}">Open the deal</a></li>`;
-  if (!groups.length && !props.length && !research.length) return `<section class="attn"><h2>Needs a person</h2><p class="hint">No proposals waiting, no open [Owner] escalations and no overdue post-its.</p></section>`;
+  if (!groups.length && !props.length) return `<section class="attn"><h2>Needs a person</h2><p class="hint">No proposals waiting, no open [Owner] escalations and no overdue post-its.</p></section>`;
   const waiting = props.length ? `<div><h3>Proposals waiting for you <span class="chip neutral num">${props.length}</span></h3><ul>${props.map((p) => `<li><span class="t">${esc(p.bot.name)}: ${p.kind === "lane" ? "lane" : `floor suggestion${p.workspace ? ` for ${esc(p.workspace)}` : ""}`}${p.reason ? ` · ${esc(p.reason)}` : ""}</span><a href="${esc(p.href)}">Review and lock</a></li>`).join("")}</ul></div>` : "";
-  const pendingResearch=research.length?`<div><h3>Research requests</h3><ul>${research.map(r=>`<li><span class="t">A research request awaits approval</span><a href="/case/${encodeURIComponent(r.workspace)}/${encodeURIComponent(r.deal_id)}#signals">Review the request</a></li>`).join("")}</ul></div>`:"";
-  return `<section class="attn"><h2>Needs a person</h2>${waiting}${pendingResearch}${groups.map((b) => `<div><h3>${esc(b.bot.name)}</h3>${b.escalations.length ? `<p class="hint">Open [Owner] escalations</p><ul>${b.escalations.map(item).join("")}</ul>` : ""}${b.overdue.length ? `<p class="hint">Overdue post-its</p><ul>${b.overdue.map(item).join("")}</ul>` : ""}</div>`).join("")}</section>`;
+  return `<section class="attn"><h2>Needs a person</h2>${waiting}${groups.map((b) => `<div><h3>${esc(b.bot.name)}</h3>${b.escalations.length ? `<p class="hint">Open [Owner] escalations</p><ul>${b.escalations.map(item).join("")}</ul>` : ""}${b.overdue.length ? `<p class="hint">Overdue post-its</p><ul>${b.overdue.map(item).join("")}</ul>` : ""}</div>`).join("")}</section>`;
 }
 
 function draw() {

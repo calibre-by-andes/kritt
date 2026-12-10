@@ -9,7 +9,7 @@ import type { createDeals } from "./deals-routes.ts";
 import { HttpError, type Store, type User } from "./store.ts";
 import { workstreamView, type Proposal } from "./workstream-store.ts";
 import { nextDue, parseWorkstream, parseWorkstreamPatch } from "./workstream-model.ts";
-import { changeEntry, eventEntry, HISTORY_KINDS, meetingEntry, mergeHistory, signalEntry,researchEntry, type HistoryEntry } from "./account-history.ts";
+import { changeEntry, eventEntry, HISTORY_KINDS, meetingEntry, mergeHistory, signalEntry, type HistoryEntry } from "./account-history.ts";
 
 type Fn = (req: http.IncomingMessage, res: http.ServerResponse, url: URL, params: Record<string, string>, user: User | null) => Promise<void>;
 type Deals = ReturnType<typeof createDeals>;
@@ -64,8 +64,7 @@ export function createWorkstreamRoutes(deps: { store: Store; deals: Deals }) {
       events = deals.eventsOf(userId, ws, id).map((e) => eventEntry(e, nameOf(e.actor.bot_id)));
     }
     const signals = asBot ? [] : store.signals.list(userId,ws,id,{pinned:true,limit:300}).map(signalEntry);
-    const research=asBot?[]:store.research.pinned(userId,ws,id).map(researchEntry);
-    return { workspace: ws, deal_id: id, kinds: [...HISTORY_KINDS], entries: mergeHistory({ meetings, events, changes, signals,research }, { kind }) };
+    return { workspace: ws, deal_id: id, kinds: [...HISTORY_KINDS], entries: mergeHistory({ meetings, events, changes, signals }, { kind }) };
   }
 
   function mount(h: {

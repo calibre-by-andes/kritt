@@ -176,8 +176,8 @@ test("talk share: one recorder, voices mapped by majority of the model's labels"
   assert.equal(s.talk.by_topic.problems.seller_ms, 2000);
 });
 
-test("visionmatch: the prompt tells the model when each of the three checks is have", async () => {
-  const { createStationModel, VISIONMATCH_GUIDANCE } = await import("../src/station.ts");
+test("fit: the prompt tells the model when each of the three checks is have", async () => {
+  const { createStationModel, FIT_GUIDANCE } = await import("../src/station.ts");
   let system = "";
   const real = globalThis.fetch;
   globalThis.fetch = (async (_url: unknown, init: { body: string }) => {
@@ -190,25 +190,25 @@ test("visionmatch: the prompt tells the model when each of the three checks is h
   } finally {
     globalThis.fetch = real;
   }
-  assert.ok(system.includes(VISIONMATCH_GUIDANCE));
-  for (const needle of ["visionmatch.fix_view", "visionmatch.match", "visionmatch.why_us", "Agreement can be implicit", "no seller line needed", "only the seller spoke", "not have"]) {
+  assert.ok(system.includes(FIT_GUIDANCE));
+  for (const needle of ["fit.fix_view", "fit.match", "fit.why_us", "Agreement can be implicit", "no seller line needed", "only the seller spoke", "not have"]) {
     assert.ok(system.includes(needle), needle);
   }
 });
 
-test("visionmatch: all three checks reach have through applyStation, and a manual check is never overridden", () => {
+test("fit: all three checks reach have through applyStation, and a manual check is never overridden", () => {
   let s = emptyStation("b", "en");
-  s.checks["visionmatch.why_us"] = { status: "ask", note: "mine", seg_id: null, at_ms: null, manual: true };
+  s.checks["fit.why_us"] = { status: "ask", note: "mine", seg_id: null, at_ms: null, manual: true };
   s = applyStation(s, [seg("a", 1, "I want to know before the shipment spoils.")], {
-    lines: [{ id: "a", speaker: "client", topic: "visionmatch" }],
+    lines: [{ id: "a", speaker: "client", topic: "fit" }],
     checks: [
-      { key: "visionmatch.fix_view", status: "have", note: "know before it spoils", line_id: "a" },
-      { key: "visionmatch.match", status: "have", line_id: "a" },
-      { key: "visionmatch.why_us", status: "have", line_id: "a" },
+      { key: "fit.fix_view", status: "have", note: "know before it spoils", line_id: "a" },
+      { key: "fit.match", status: "have", line_id: "a" },
+      { key: "fit.why_us", status: "have", line_id: "a" },
     ],
     questions: [],
   });
-  assert.equal(s.checks["visionmatch.fix_view"].status, "have");
-  assert.equal(s.checks["visionmatch.match"].status, "have");
-  assert.deepEqual([s.checks["visionmatch.why_us"].status, s.checks["visionmatch.why_us"].note], ["ask", "mine"]);
+  assert.equal(s.checks["fit.fix_view"].status, "have");
+  assert.equal(s.checks["fit.match"].status, "have");
+  assert.deepEqual([s.checks["fit.why_us"].status, s.checks["fit.why_us"].note], ["ask", "mine"]);
 });

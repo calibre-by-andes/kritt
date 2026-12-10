@@ -12,17 +12,15 @@ import { createPersonLookup, personRef, twentySources, type LookupResult, type P
 import { renderLookup, renderPersonPage, type CaseLine } from "./person-page.ts";
 import type { CautionLine } from "./person-lookup.ts";
 import { LANE_NOT_LOCKED } from "./proposal-model.ts";
-import { boundWorkspaces, evaluate,mandateText, norm, osloDay, type Floor, type Lane } from "./mandate.ts";
+import { boundWorkspaces, mandateText, norm, osloDay, type Floor, type Lane } from "./mandate.ts";
 import type { createMandateRoutes } from "./mandate-routes.ts";
 import type { createRotaRoutes } from "./rota-routes.ts";
 import type { Skill } from "./skill.ts";
 import { HttpError, type Store } from "./store.ts";
 import { enforceLane } from "./actor.ts";
 import type { NoteResult } from "./case-notes.ts";
-import { workspaceHas } from "./workspaces.ts";
 
 type Deals = ReturnType<typeof createDeals>;
-type ResearchRequest=(me:Authed,ws:string,deal:string,bot:string,awaiting:boolean)=>Promise<unknown>;
 type Mandate = ReturnType<typeof createMandateRoutes>;
 type Rota = ReturnType<typeof createRotaRoutes>;
 
@@ -57,7 +55,7 @@ export type ReportActivityInput = { type: ActivityType; count?: number; deal_id?
 
 const TENDER_WORDS = /\b(tender|anbud|doffin|rfp|rfq|rfi|invitation to tender|konkurranse)\b/i;
 
-export function createBotTools(deps: BotToolsDeps & {requestResearch?:ResearchRequest}) {
+export function createBotTools(deps: BotToolsDeps) {
   const { store } = deps;
   const now = deps.now ?? Date.now;
 
@@ -295,24 +293,6 @@ export function createBotTools(deps: BotToolsDeps & {requestResearch?:ResearchRe
     return {signals:signals.map(({published_at,fetched_at,feed,kind,title,source_host,url,state,synthetic})=>
       ({at:published_at??fetched_at,feed,kind,title,source_host,url,state,synthetic:Boolean(synthetic)}))};
   }
-  async function requestDealResearch(me:Authed,input:{deal_id:string;workspace?:string;reason:string}) {
-    const bot=needBot(me,"request_deal_research"),{ws}=laneWorkspace(me,"request_deal_research",input.workspace);
-    if(!ws||!workspaceHas(ws,"research"))throw new HttpError(404,"Research not available.");
-    inLaneSpace(me,ws,input.deal_id);
-    const lane=store.mandate.lane(bot.id).value;
-    if(!lane.allowed_actions.includes("request_research"))throw new HttpError(403,"Research is not allowed in this lane.");
-    enforceLane(ws,"request_research");
-    if(!deps.requestResearch)throw new HttpError(503,"Research unavailable.");
-    const {client}=deps.deals.need(me.id,ws);
-    const record=await deps.deals.twenty(()=>client.getDeal(input.deal_id));
-    const companyId=record.companyId;
-    const organisation=companyId?(await deps.deals.twenty(()=>client.companyNames([companyId]))).get(companyId)?.name:undefined;
-    const floor=store.mandate.floor(ws).value;
-    // Twenty supplies an organisation but no sector here. Do not auto-approve around an unknown sector.
-    const result=evaluate(floor,lane,{action:"request_research",facts:{organisation}},{today:osloDay(now())});
-    if(result.decision==="no_go")throw new HttpError(403,"This research is refused by the mandate.");
-    return deps.requestResearch(me,ws,input.deal_id,bot.id,result.decision!=="go"||!organisation||[...floor.no,...lane.no].some(rule=>rule.kind==="sector"));
-  }
 
   /**
    * Re-reads a deal's stored meetings with the two-step listener and saves a NEW version of the case tree (the old one stays). Same permission
@@ -364,7 +344,7 @@ export function createBotTools(deps: BotToolsDeps & {requestResearch?:ResearchRe
     return { workspace: ws, deal_id, proposal_id: out.proposal.id, kind: out.proposal.kind, status: out.proposal.status, created: out.created, summary: out.created ? "Proposed. A person confirms it on the case page." : "That proposal was already made and still waits for a person." };
   }
 
-  return { whoami, checkOpportunity, reportActivity, lookupPerson, casePage, customerSignals,requestDealResearch, rerunIngestion: rerunIngestionTool, addCaseNote: addCaseNoteTool, proposeWorkstream: proposeWorkstreamTool };
+  return { whoami, checkOpportunity, reportActivity, lookupPerson, casePage, customerSignals, rerunIngestion: rerunIngestionTool, addCaseNote: addCaseNoteTool, proposeWorkstream: proposeWorkstreamTool };
 }
 
 export type BotTools = ReturnType<typeof createBotTools>;

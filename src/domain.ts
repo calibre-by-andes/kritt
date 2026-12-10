@@ -687,7 +687,7 @@ export function replay(events: BoardEvent[], upto: number): Item[] {
   return [...map.values()];
 }
 
-const WEAK_ORDER: FactorId[] = ["power", "plan", "value", "visionmatch"];
+const WEAK_ORDER: FactorId[] = ["power", "plan", "value", "fit"];
 
 function active(items: Item[], field: Field): Item[] {
   return items.filter((item) => item.field === field && item.status === "active");
@@ -735,7 +735,7 @@ export function factorCheck(items: Item[], language: string, now = new Date().to
   const t = NOTES[resolveLang(language)];
   const objectives = active(items, "objective");
   const gaps = [...active(items, "business_issue"), ...active(items, "problems")];
-  const fixes = [...active(items, "fix_view"), ...active(items, "visionmatch")];
+  const fixes = [...active(items, "fix_view"), ...active(items, "fit")];
   const values = active(items, "business_value");
   const valued = values.filter(hasMoneyOrCost);
   const people = active(items, "power");
@@ -743,13 +743,13 @@ export function factorCheck(items: Item[], language: string, now = new Date().to
   const steps = [...active(items, "plan"), ...active(items, "next_advance")];
   const timed = steps.filter(hasTimeOrOwner);
 
-  const visionmatch = fold([line(t.f_goal, objectives), line(t.f_gap, gaps), line(t.f_fix, fixes)]);
+  const fit = fold([line(t.f_goal, objectives), line(t.f_gap, gaps), line(t.f_fix, fixes)]);
   const value = fold([line(t.f_result, values), line(t.f_figure, valued)]);
   const power = fold([line(t.f_person, people), line(t.f_decider, deciders)]);
   const plan = fold([line(t.f_step, steps), line(t.f_owner, timed)]);
 
   const scores: Record<FactorId, number> = {
-    visionmatch: visionmatch.score_vault,
+    fit: fit.score_vault,
     value: value.score_vault,
     power: power.score_vault,
     plan: plan.score_vault,
@@ -758,12 +758,12 @@ export function factorCheck(items: Item[], language: string, now = new Date().to
   const weakest = WEAK_ORDER.find((id) => scores[id] === lowest) ?? "power";
 
   return {
-    visionmatch,
+    fit,
     value,
     power,
     plan,
     weakest,
-    suggestion: t[`w_${weakest}` as "w_visionmatch"],
+    suggestion: t[`w_${weakest}` as "w_fit"],
     qualified: Object.values(scores).every((score) => score > 0),
     computed_at: now,
   };
@@ -859,8 +859,9 @@ export function suggestFromGaps(items: Item[], language: string, anxietyEnabled:
 }
 
 const BANNED = [
-  /vision\s*-?\s*match/i,
-  /value\s*prompter/i,
+  /\bfit\s+(?:score|factor)s?\b/i,
+  /andes\s*selling/i,
+  /question\s*guide/i,
   /\bco[-_ ]?owned\b/i,
   /\bevidenced\b/i,
   /\bunqualified\b/i,
@@ -879,7 +880,7 @@ export function containsMethodTerm(text: string): boolean {
 }
 
 /** Client headings in NOTES[lang].headings are in this order. A field not listed gets no heading and is never shown. */
-const HEADING_ORDER: Field[] = ["objective", "business_issue", "problems", "fix_view", "visionmatch", "business_value", "personal_value", "power", "plan", "objections", "next_advance"];
+const HEADING_ORDER: Field[] = ["objective", "business_issue", "problems", "fix_view", "fit", "business_value", "personal_value", "power", "plan", "objections", "next_advance"];
 
 const NEVER_SHARE = new Set<Field>(["internal_notes", "differentiation"]);
 
@@ -889,7 +890,7 @@ const PUBLIC_KEY: Record<Field, string> = {
   business_issue: "today",
   problems: "in_the_way",
   fix_view: "needs",
-  visionmatch: "help",
+  fit: "help",
   business_value: "worth",
   personal_value: "for_you",
   power: "people",

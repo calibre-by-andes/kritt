@@ -100,7 +100,7 @@ export function boardShape(bundle: Bundle) {
     items: active(bundle, meta.field).map((i: BoardItem) => ({ id: i.id, text: clip(i.text, 400), label: i.label, locked: i.locked_by_owner })),
   }));
   const factors = bundle.factors;
-  const names: FactorId[] = ["visionmatch", "value", "power", "plan"];
+  const names: FactorId[] = ["fit", "value", "power", "plan"];
   const weak = factors[factors.weakest];
   return {
     board_id: bundle.board.id,

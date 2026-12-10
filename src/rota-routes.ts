@@ -12,7 +12,7 @@ import type { Changes } from "./changes.ts";
 import type { createDeals } from "./deals-routes.ts";
 import { buildRota, rotaWindows, type RotaOp } from "./rota.ts";
 import { HttpError, type Store, type User } from "./store.ts";
-import { featureWorkspace, workspaceHas, workspaceList } from "./workspaces.ts";
+import { workspaceList } from "./workspaces.ts";
 
 type Fn = (req: http.IncomingMessage, res: http.ServerResponse, url: URL, params: Record<string, string>, user: User | null) => Promise<void>;
 
@@ -156,8 +156,7 @@ export function createRotaRoutes(deps: { store: Store; deals: Deals; workspaces:
           return;
         }
         const pending = store.laneProposals.listForOwner(owner.id, { status: "pending" }).map((p) => ({ id: p.id, kind: p.kind, workspace: p.workspace, bot: { id: p.bot_id, name: store.bots.get(p.bot_id)?.name ?? "" }, reason: p.reason, proposed_at: p.proposed_at, href: `/mandate${p.workspace ? `?ws=${p.workspace}` : ""}#proposal-${p.id}` }));
-        const research_requests=wsParam&&!workspaceHas(wsParam,"research")?[]:store.research.waiting(owner.id,featureWorkspace("research"));
-        send(res, 200, { ...rotaFor(owner.id, week, month, wsParam ? { workspaces: [wsParam] } : {}), proposals: pending,research_requests });
+        send(res, 200, { ...rotaFor(owner.id, week, month, wsParam ? { workspaces: [wsParam] } : {}), proposals: pending });
         return;
       }
       // A bot reads the rota of every bot its owner has in the workspaces it is itself bound to. Read-only, and never another person's bots.

@@ -6,9 +6,9 @@ import type { Lang } from "./i18n.ts";
  */
 export type Notes = {
   f_goal: string; f_gap: string; f_fix: string; f_result: string; f_figure: string; f_person: string; f_decider: string; f_step: string; f_owner: string;
-  w_visionmatch: string; w_value: string; w_power: string; w_plan: string;
+  w_fit: string; w_value: string; w_power: string; w_plan: string;
   q_objective: string; q_confirm: string; q_issue: string; q_cost: string; q_step: string; q_worry: string;
-  /** Client headings in FIELD_META order: objective, business_issue, problems, fix_view, visionmatch, business_value, personal_value, power, plan, objections, next_advance. */
+  /** Client headings in FIELD_META order: objective, business_issue, problems, fix_view, fit, business_value, personal_value, power, plan, objections, next_advance. */
   headings: string[];
   m_intro1: string; m_intro2: string; m_point1: string; m_point2: string; m_question: string;
 };
@@ -21,7 +21,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "A goal is stated", f_gap: "A gap or a cause is stated", f_fix: "They have said what a fix must do, or how we match it",
     f_result: "A result they care about is stated", f_figure: "A figure, a time, or the cost of leaving it", f_person: "A person with a role is named",
     f_decider: "Someone who can decide is identified", f_step: "A next step is stated", f_owner: "It has an owner and a time",
-    w_visionmatch: "What must a fix do for that goal to be possible?", w_value: "What does it cost to leave this as it is?",
+    w_fit: "What must a fix do for that goal to be possible?", w_value: "What does it cost to leave this as it is?",
     w_power: "Who has to agree before you can move ahead?", w_plan: "What is the next step, who takes it, and when?",
     q_objective: "What do you want to have achieved, and by when?", q_confirm: "So what I hear is: \"{quote}\". Did I get that right?",
     q_issue: "What makes this hard with the way you work today?", q_cost: "What does it cost you when this happens?",
@@ -34,7 +34,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Et mål er sagt", f_gap: "Et gap eller en årsak er sagt", f_fix: "De har sagt hva en løsning må gjøre, eller hvordan vi treffer det",
     f_result: "Et resultat de bryr seg om er sagt", f_figure: "Et tall, et tidspunkt, eller prisen på å la det ligge", f_person: "En person med en rolle er nevnt",
     f_decider: "Noen som kan bestemme er identifisert", f_step: "Et neste steg er sagt", f_owner: "Det har en eier og et tidspunkt",
-    w_visionmatch: "Hva må en løsning klare for at målet skal være mulig?", w_value: "Hva koster det å la dette være som det er?",
+    w_fit: "Hva må en løsning klare for at målet skal være mulig?", w_value: "Hva koster det å la dette være som det er?",
     w_power: "Hvem må være enig før dere kan gå videre?", w_plan: "Hva er det neste steget, hvem tar det, og når?",
     q_objective: "Hva vil dere ha oppnådd, og innen når?", q_confirm: "Så det jeg hører er: «{quote}». Stemmer det?",
     q_issue: "Hva er det som gjør dette vanskelig med måten dere jobber på i dag?", q_cost: "Hva koster det dere når dette skjer?",
@@ -47,7 +47,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Ett mål är nämnt", f_gap: "Ett gap eller en orsak är nämnd", f_fix: "De har sagt vad en lösning måste klara, eller hur vi möter det",
     f_result: "Ett resultat de bryr sig om är nämnt", f_figure: "En siffra, en tidpunkt eller kostnaden för att låta det vara", f_person: "En person med en roll är nämnd",
     f_decider: "Någon som kan bestämma är identifierad", f_step: "Ett nästa steg är nämnt", f_owner: "Det har en ägare och en tidpunkt",
-    w_visionmatch: "Vad måste en lösning klara för att målet ska vara möjligt?", w_value: "Vad kostar det att låta det vara som det är?",
+    w_fit: "Vad måste en lösning klara för att målet ska vara möjligt?", w_value: "Vad kostar det att låta det vara som det är?",
     w_power: "Vilka måste vara överens innan ni kan gå vidare?", w_plan: "Vad är nästa steg, vem tar det och när?",
     q_objective: "Vad vill ni ha uppnått, och till när?", q_confirm: "Så det jag hör är: \"{quote}\". Stämmer det?",
     q_issue: "Vad gör det svårt med sättet ni arbetar på i dag?", q_cost: "Vad kostar det er när det här händer?",
@@ -60,7 +60,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Et mål er nævnt", f_gap: "Et gap eller en årsag er nævnt", f_fix: "De har sagt, hvad en løsning skal kunne, eller hvordan vi rammer det",
     f_result: "Et resultat, de går op i, er nævnt", f_figure: "Et tal, et tidspunkt eller prisen for at lade det ligge", f_person: "En person med en rolle er nævnt",
     f_decider: "En, der kan bestemme, er identificeret", f_step: "Et næste skridt er nævnt", f_owner: "Det har en ejer og et tidspunkt",
-    w_visionmatch: "Hvad skal en løsning kunne, for at målet bliver muligt?", w_value: "Hvad koster det at lade det være, som det er?",
+    w_fit: "Hvad skal en løsning kunne, for at målet bliver muligt?", w_value: "Hvad koster det at lade det være, som det er?",
     w_power: "Hvem skal være enige, før I kan komme videre?", w_plan: "Hvad er det næste skridt, hvem tager det, og hvornår?",
     q_objective: "Hvad vil I gerne have opnået, og inden hvornår?", q_confirm: "Så det, jeg hører, er: \"{quote}\". Passer det?",
     q_issue: "Hvad gør det svært med den måde, I arbejder på i dag?", q_cost: "Hvad koster det jer, når det sker?",
@@ -74,7 +74,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Tavoite on mainittu", f_gap: "Ero nykytilaan tai syy on mainittu", f_fix: "He ovat kertoneet, mitä ratkaisun pitää tehdä tai miten vastaamme siihen",
     f_result: "Heille tärkeä tulos on mainittu", f_figure: "Luku, ajankohta tai asian jättämisen hinta on mainittu", f_person: "Henkilö rooleineen on mainittu",
     f_decider: "Päättäjä on tunnistettu", f_step: "Seuraava askel on mainittu", f_owner: "Sillä on vastuuhenkilö ja aikataulu",
-    w_visionmatch: "Mitä ratkaisun pitää osata, jotta tavoite on mahdollinen?", w_value: "Mitä maksaa, jos asiat jäävät ennalleen?",
+    w_fit: "Mitä ratkaisun pitää osata, jotta tavoite on mahdollinen?", w_value: "Mitä maksaa, jos asiat jäävät ennalleen?",
     w_power: "Keiden pitää olla samaa mieltä, ennen kuin voitte edetä?", w_plan: "Mikä on seuraava askel, kuka sen ottaa ja milloin?",
     q_objective: "Mitä haluatte saavuttaa, ja mihin mennessä?", q_confirm: "Kuulin siis näin: \"{quote}\". Pitääkö se paikkansa?",
     q_issue: "Mikä tekee tästä vaikeaa nykyisellä tavallanne työskennellä?", q_cost: "Mitä tämä maksaa teille, kun niin käy?",
@@ -87,7 +87,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Ein Ziel ist genannt", f_gap: "Eine Lücke oder eine Ursache ist genannt", f_fix: "Es ist gesagt, was eine Lösung leisten muss oder wie wir das treffen",
     f_result: "Ein Ergebnis, das ihnen wichtig ist, ist genannt", f_figure: "Eine Zahl, ein Zeitpunkt oder die Kosten des Nichtstuns sind genannt", f_person: "Eine Person mit Rolle ist genannt",
     f_decider: "Wer entscheiden kann, ist identifiziert", f_step: "Ein nächster Schritt ist genannt", f_owner: "Er hat einen Verantwortlichen und einen Termin",
-    w_visionmatch: "Was muss eine Lösung leisten, damit das Ziel erreichbar ist?", w_value: "Was kostet es, alles so zu lassen, wie es ist?",
+    w_fit: "Was muss eine Lösung leisten, damit das Ziel erreichbar ist?", w_value: "Was kostet es, alles so zu lassen, wie es ist?",
     w_power: "Wer muss zustimmen, bevor Sie weitermachen können?", w_plan: "Was ist der nächste Schritt, wer übernimmt ihn, und bis wann?",
     q_objective: "Was möchten Sie erreichen, und bis wann?", q_confirm: "Ich höre also: „{quote}“. Habe ich das richtig verstanden?",
     q_issue: "Was macht es bei Ihrer heutigen Arbeitsweise schwierig?", q_cost: "Was kostet es Sie, wenn das passiert?",
@@ -100,7 +100,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Un objectif est énoncé", f_gap: "Un écart ou une cause est énoncé", f_fix: "Ils ont dit ce qu'une solution doit faire, ou comment nous y répondons",
     f_result: "Un résultat qui leur importe est énoncé", f_figure: "Un chiffre, une échéance ou le coût de l'inaction est énoncé", f_person: "Une personne avec son rôle est nommée",
     f_decider: "Un décideur est identifié", f_step: "Une prochaine étape est énoncée", f_owner: "Elle a un responsable et une date",
-    w_visionmatch: "Que doit permettre une solution pour que l'objectif soit atteignable ?", w_value: "Que coûte le fait de laisser les choses en l'état ?",
+    w_fit: "Que doit permettre une solution pour que l'objectif soit atteignable ?", w_value: "Que coûte le fait de laisser les choses en l'état ?",
     w_power: "Qui doit être d'accord avant que vous puissiez avancer ?", w_plan: "Quelle est la prochaine étape, qui la prend en charge, et pour quand ?",
     q_objective: "Que voulez-vous avoir atteint, et pour quand ?", q_confirm: "Si je comprends bien : « {quote} ». C'est bien cela ?",
     q_issue: "Qu'est-ce qui rend les choses difficiles dans votre façon de travailler aujourd'hui ?", q_cost: "Que vous coûte-t-il quand cela arrive ?",
@@ -113,7 +113,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Se ha dicho un objetivo", f_gap: "Se ha dicho una brecha o una causa", f_fix: "Han dicho qué debe hacer una solución, o cómo encajamos con ello",
     f_result: "Se ha dicho un resultado que les importa", f_figure: "Se ha dicho una cifra, un plazo o el coste de dejarlo como está", f_person: "Se ha nombrado a una persona con su rol",
     f_decider: "Se ha identificado quién puede decidir", f_step: "Se ha dicho un próximo paso", f_owner: "Tiene un responsable y una fecha",
-    w_visionmatch: "¿Qué debe lograr una solución para que el objetivo sea posible?", w_value: "¿Cuánto cuesta dejar esto como está?",
+    w_fit: "¿Qué debe lograr una solución para que el objetivo sea posible?", w_value: "¿Cuánto cuesta dejar esto como está?",
     w_power: "¿Quién tiene que estar de acuerdo antes de poder avanzar?", w_plan: "¿Cuál es el próximo paso, quién lo da y para cuándo?",
     q_objective: "¿Qué quieren haber logrado, y para cuándo?", q_confirm: "Entonces lo que entiendo es: «{quote}». ¿Es correcto?",
     q_issue: "¿Qué hace difícil esto con la forma en que trabajan hoy?", q_cost: "¿Qué les cuesta cuando ocurre esto?",
@@ -126,7 +126,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "È stato indicato un obiettivo", f_gap: "È stato indicato un divario o una causa", f_fix: "Hanno detto cosa deve fare una soluzione, o come rispondiamo",
     f_result: "È stato indicato un risultato che sta loro a cuore", f_figure: "È stato indicato un numero, una data o il costo di lasciare le cose come stanno", f_person: "È stata nominata una persona con il suo ruolo",
     f_decider: "È stato individuato chi può decidere", f_step: "È stato indicato un prossimo passo", f_owner: "Ha un responsabile e una data",
-    w_visionmatch: "Cosa deve fare una soluzione perché l'obiettivo sia possibile?", w_value: "Quanto costa lasciare le cose come stanno?",
+    w_fit: "Cosa deve fare una soluzione perché l'obiettivo sia possibile?", w_value: "Quanto costa lasciare le cose come stanno?",
     w_power: "Chi deve essere d'accordo prima di poter andare avanti?", w_plan: "Qual è il prossimo passo, chi lo fa e entro quando?",
     q_objective: "Cosa volete aver raggiunto, e entro quando?", q_confirm: "Quindi quello che sento è: «{quote}». È corretto?",
     q_issue: "Cosa rende difficile tutto questo con il vostro modo di lavorare oggi?", q_cost: "Quanto vi costa quando succede?",
@@ -139,7 +139,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Foi indicado um objetivo", f_gap: "Foi indicada uma lacuna ou uma causa", f_fix: "Disseram o que uma solução tem de fazer, ou como lhe respondemos",
     f_result: "Foi indicado um resultado que lhes importa", f_figure: "Foi indicado um número, um prazo ou o custo de deixar tudo como está", f_person: "Foi nomeada uma pessoa com a sua função",
     f_decider: "Foi identificado quem pode decidir", f_step: "Foi indicado um próximo passo", f_owner: "Tem um responsável e uma data",
-    w_visionmatch: "O que tem de conseguir uma solução para o objetivo ser possível?", w_value: "Quanto custa deixar isto como está?",
+    w_fit: "O que tem de conseguir uma solução para o objetivo ser possível?", w_value: "Quanto custa deixar isto como está?",
     w_power: "Quem tem de concordar antes de poderem avançar?", w_plan: "Qual é o próximo passo, quem o dá e para quando?",
     q_objective: "O que querem ter alcançado, e até quando?", q_confirm: "Então o que ouço é: «{quote}». É isso?",
     q_issue: "O que torna isto difícil na vossa forma de trabalhar hoje?", q_cost: "Quanto vos custa quando isto acontece?",
@@ -152,7 +152,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Er is een doel genoemd", f_gap: "Er is een kloof of oorzaak genoemd", f_fix: "Ze hebben gezegd wat een oplossing moet kunnen, of hoe wij daarbij aansluiten",
     f_result: "Er is een resultaat genoemd waar ze om geven", f_figure: "Er is een getal, een tijdstip of de prijs van niets doen genoemd", f_person: "Er is een persoon met een rol genoemd",
     f_decider: "Wie kan beslissen is bekend", f_step: "Er is een volgende stap genoemd", f_owner: "Er is een eigenaar en een tijdstip",
-    w_visionmatch: "Wat moet een oplossing kunnen om het doel haalbaar te maken?", w_value: "Wat kost het om dit te laten zoals het is?",
+    w_fit: "Wat moet een oplossing kunnen om het doel haalbaar te maken?", w_value: "Wat kost het om dit te laten zoals het is?",
     w_power: "Wie moet het eens zijn voordat u verder kunt?", w_plan: "Wat is de volgende stap, wie zet die, en wanneer?",
     q_objective: "Wat wilt u bereikt hebben, en voor wanneer?", q_confirm: "Dus wat ik hoor is: \"{quote}\". Klopt dat?",
     q_issue: "Wat maakt dit lastig in de manier waarop u nu werkt?", q_cost: "Wat kost het u als dit gebeurt?",
@@ -166,7 +166,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "Padł cel", f_gap: "Padła luka lub przyczyna", f_fix: "Powiedzieli, co rozwiązanie musi zapewnić, lub jak możemy to spełnić",
     f_result: "Padł rezultat, na którym im zależy", f_figure: "Padła liczba, termin lub koszt pozostawienia sprawy bez zmian", f_person: "Wskazano osobę wraz z rolą",
     f_decider: "Wiadomo, kto może zdecydować", f_step: "Padł następny krok", f_owner: "Ma właściciela i termin",
-    w_visionmatch: "Co musi zapewnić rozwiązanie, żeby cel był osiągalny?", w_value: "Ile kosztuje zostawienie tego tak, jak jest?",
+    w_fit: "Co musi zapewnić rozwiązanie, żeby cel był osiągalny?", w_value: "Ile kosztuje zostawienie tego tak, jak jest?",
     w_power: "Kto musi się zgodzić, zanim pójdą Państwo dalej?", w_plan: "Jaki jest następny krok, kto go wykona i do kiedy?",
     q_objective: "Co chcą Państwo osiągnąć i do kiedy?", q_confirm: "Rozumiem więc tak: „{quote}”. Czy dobrze to rozumiem?",
     q_issue: "Co utrudnia to przy obecnym sposobie pracy?", q_cost: "Ile Państwa to kosztuje, kiedy tak się dzieje?",
@@ -180,7 +180,7 @@ export const NOTES: Record<Lang, Notes> = {
     f_goal: "تم ذكر هدف", f_gap: "تم ذكر فجوة أو سبب", f_fix: "ذكروا ما يجب أن يحققه الحل، أو كيف نلبّي ذلك",
     f_result: "تم ذكر نتيجة تهمّهم", f_figure: "تم ذكر رقم أو موعد أو كلفة ترك الأمر على حاله", f_person: "تم ذكر شخص مع دوره",
     f_decider: "تم تحديد من يملك القرار", f_step: "تم ذكر خطوة تالية", f_owner: "لها مسؤول وموعد",
-    w_visionmatch: "ماذا يجب أن يحقق الحل حتى يصبح الهدف ممكنًا؟", w_value: "كم تكلّف إبقاء الأمور على ما هي عليه؟",
+    w_fit: "ماذا يجب أن يحقق الحل حتى يصبح الهدف ممكنًا؟", w_value: "كم تكلّف إبقاء الأمور على ما هي عليه؟",
     w_power: "من يجب أن يوافق قبل أن تتمكنوا من المضيّ قدمًا؟", w_plan: "ما الخطوة التالية، ومن سيتولاها، ومتى؟",
     q_objective: "ما الذي تريدون تحقيقه، وبحلول متى؟", q_confirm: "إذن ما أسمعه هو: «{quote}». هل فهمت ذلك بشكل صحيح؟",
     q_issue: "ما الذي يجعل الأمر صعبًا في طريقة عملكم الحالية؟", q_cost: "كم يكلّفكم ذلك عندما يحدث؟",
