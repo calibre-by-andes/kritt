@@ -7,7 +7,7 @@ import type http from "node:http";
 import { agoText, aggregateCoverage, BOARD_STAGES, boardDate, boardMinutes, excerptOf, isCalendarDay, isClosedStage, isStale, isTriageStage, daysBetween, meetingCounts, mergeTimeline, noteDate, parseNextStep, parseOpenQuestion, pickNextStep, triageGuess, type KrittMeeting, type NoteMeeting } from "./deals.ts";
 import type { Crm } from "./crm-routes.ts";
 import { isRecordId, isStage, isWorkspace, normName, TwentyError, type DealPatch, type DealRef, type NoteFull, type NoteLink, type PersonRow, type TwentyClient, type Workspace } from "./crm-twenty.ts";
-import type { stationView } from "./station.ts";
+import type { stationView, TopicId } from "./station.ts";
 import { HttpError, type Board, type Store, type User } from "./store.ts";
 import { dealFields, type Changes } from "./changes.ts";
 import { visibleEvents } from "./case-events-store.ts";
@@ -96,7 +96,7 @@ export function createDeals(deps: { store: Store; crm: Crm; view: (boardId: stri
       sent: store.crmNotes(board.id).some((n) => n.workspace === board.crm_workspace),
       length_min: boardMinutes(facts.sessions),
       planned_min: view.meeting.length_min,
-      covered: view.topics.filter((t) => t.covered).map((t) => t.id),
+      covered: view.topics.filter((t) => t.covered).map((t) => t.id as TopicId),
       checks,
       next_step: facts.next_step ? facts.next_step.replace(/\s+/g, " ").trim().slice(0, 300) : null,
       questions: view.topics.filter((t) => !t.covered).flatMap((t) => t.questions.map((text) => ({ topic: t.title, text }))),

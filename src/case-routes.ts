@@ -1,5 +1,6 @@
 // One case per deal, step 1: the read-only Business case view and its routes. A seller reads only their own deal cases and boards.
 // Rebuild and the migration are owner only and metered (kind "case"). Nothing here reaches a client or share page.
+import { businessCaseEvidence, projectPack } from "./methodology/project.ts";
 import { heartbeat, withHeartbeat } from "./heartbeat.ts";
 import type http from "node:http";
 import { boardDate } from "./deals.ts";
@@ -133,6 +134,11 @@ export function createCaseRoutes(deps: { store: Store; crm: Crm; ai: PrepAi; cal
     for (const p of prep_cases) urls[p.id] = p.url;
     if (bc) for (const { item } of allItems(bc)) for (const s of item.sources) if (s.twenty_note_id) urls[s.twenty_note_id] = client.recordUrl("note", s.twenty_note_id);
     const writer = isOwner || (store.spaces.scoped(userId) && store.spaces.mayDeal(userId, ws, dealId, "write"));
+    const methodOf = (w: string, d: string, tree: Parameters<typeof businessCaseEvidence>[0] | null) => {
+      const choice = store.methods.forDeal(w, d);
+      const p = projectPack(choice.pack, tree ? businessCaseEvidence(tree) : [], "en");
+      return { source: choice.source, pack: p.pack, factors: p.factors, weakest: p.weakest, say_next: p.say_next, stages: p.stages, topics: p.topics };
+    };
     return {
       workspace: ws,
       deal,
@@ -146,6 +152,8 @@ export function createCaseRoutes(deps: { store: Store; crm: Crm; ai: PrepAi; cal
       tree: row ? row.tree : null,
       versions: dc ? store.dealCases.versions(dc.id) : [],
       level_titles: LEVEL_TITLES,
+      /** The pack this deal reads under, and the business case read through it: factors, checks, "Say next" and stage gates over the same evidence. */
+      method: methodOf(ws, dealId, bc),
       meetings,
       prep_cases,
       urls,

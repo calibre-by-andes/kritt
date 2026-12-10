@@ -1,3 +1,4 @@
+import type { Intent } from "./methodology/intents.ts";
 export const FIELDS = [
   "objective",
   "business_issue",
@@ -117,6 +118,8 @@ export type Item = {
   quote_ids: string[];
   stakeholder_id: string | null;
   attrs: Record<string, string | number | boolean | null>;
+  /** What the item is evidence of (src/methodology/intents.ts). Written with the item; an item without it reads as its card default. */
+  intents?: Intent[];
   status: "active" | "retracted" | "superseded";
   locked_by_owner: boolean;
   shared: boolean;

@@ -27,9 +27,9 @@ The tests run on mocks and a temporary database. They need no network and no API
 
 A request must never read or write data of a workspace the caller is not bound to. If you add a route, add it to `src/space-policy.ts` with the narrowest scope that works, and add it to the sweep in `tests/space-wall.test.ts`. The suite fails when a route has no policy.
 
-### Methodologies
+### Method packs
 
-A methodology change that only edits data belongs in a file under `config/methodologies/`. See `docs/methodology.md`. Do not add content you do not have the right to publish. Sales methodologies are often copyrighted or trademarked.
+A change to a pack that only edits data belongs in a file under `config/methodologies/`. See `docs/method-packs.md`. Do not add content you do not have the right to publish. Sales methodologies are often copyrighted or trademarked.
 
 ## What never belongs in a commit
 

@@ -47,7 +47,7 @@ A workspace is a wall. It has its own CRM (a Twenty workspace), people, deals, b
 
 ## Sales methodology
 
-Kritt checks a conversation against a methodology. The default is **AndesSelling**: four factors (Fit, Value, Power and Plan), three questions each, after a short opening on the goal and the problems. A methodology is plain data. You can switch to the small example (`KRITT_METHODOLOGY=three-questions`) or write your own file, including one you hold a licence for. See `docs/methodology.md`.
+Kritt checks a conversation against a **method pack**. The default is **AndesSelling**: four factors (Fit, Value, Power and Plan), three questions each, after a short opening on the goal and the problems. Every board item is filed under fixed intents, and a pack is a JSON view over them, so a workspace or a single deal can change method without losing evidence. You can use the small example (`three-questions`) or write your own pack, including one for a method you hold a licence for. Kritt ships no pack for a licensed method. See `docs/method-packs.md`.
 
 ## Agent gateway
 

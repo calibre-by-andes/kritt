@@ -32,6 +32,8 @@ import { SHELF_SCHEMA, ShelfStore } from "./shelf-store.ts";
 import { eraseUserContracts } from "./contract-store.ts";
 import { MANDATE_SCHEMA, MandateStore, migrateHardLines } from "./mandate-store.ts";
 import { migrateFactorKeys } from "./migrate-keys.ts";
+import { MethodStore, METHOD_SCHEMA, migrateIntents } from "./method-store.ts";
+import { intentsFor, type Intent } from "./methodology/intents.ts";
 import { BOT_SCHEMA, BotStore, migrateBots, type Bot } from "./bot-store.ts";
 import { SPACES_SCHEMA, SpaceStore } from "./spaces-store.ts";
 import { DEAL_SHARE_SCHEMA, DealShareStore, prepareDealShare } from "./deal-share-store.ts";
@@ -262,6 +264,7 @@ CREATE TABLE IF NOT EXISTS items (
   quote_ids_json TEXT NOT NULL,
   stakeholder_id TEXT,
   attrs_json TEXT NOT NULL,
+  intents_json TEXT,
   status TEXT NOT NULL,
   locked_by_owner INTEGER NOT NULL,
   shared INTEGER NOT NULL,
@@ -464,6 +467,7 @@ export function openStore(dbPath: string, journal = "WAL"): Store {
   db.exec(SPACES_SCHEMA);
   db.exec(WORKSTREAM_SCHEMA);
   db.exec(SIGNAL_SCHEMA);
+  db.exec(METHOD_SCHEMA);
   prepareDealShare(db);
   db.exec(DEAL_SHARE_SCHEMA);
   migratePostits(db);
@@ -471,6 +475,7 @@ export function openStore(dbPath: string, journal = "WAL"): Store {
   migrateBots(db);
   migrateHardLines(db);
   migrateFactorKeys(db);
+  migrateIntents(db);
   const store = new Store(db);
   // Spaces: one default per workspace, then every existing row that names a workspace lands in it (additive, idempotent).
   store.spaces.init();
@@ -558,6 +563,7 @@ export class Store {
   readonly bots: BotStore;
   /** The floor per workspace, the lane per bot and the check log (src/mandate-store.ts). */
   readonly mandate: MandateStore;
+  readonly methods: MethodStore;
   /** What bots report through POST /api/activity (src/activity-store.ts). */
   readonly activity: ActivityStore;
   /** The case event log: one row per step of a case, written through report_activity (src/case-events-store.ts). */
@@ -596,6 +602,7 @@ export class Store {
     this.sell = new SellProfileStore(db);
     this.bots = new BotStore(db);
     this.mandate = new MandateStore(db);
+    this.methods = new MethodStore(db);
     this.activity = new ActivityStore(db);
     this.caseEvents = new CaseEventStore(db);
     this.pages = new PageStore(db);
@@ -1933,8 +1940,8 @@ export class Store {
   private writeState(boardId: string, items: Item[], events: BoardEvent[], proposals: Proposal[]) {
     this.db.prepare("DELETE FROM items WHERE board_id = ?").run(boardId);
     const insertItem = this.db.prepare(
-      `INSERT INTO items (id, board_id, field, text, client_text, label, confidence, quote_ids_json, stakeholder_id, attrs_json, status, locked_by_owner, shared, share_quotes, previous_text, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO items (id, board_id, field, text, client_text, label, confidence, quote_ids_json, stakeholder_id, attrs_json, intents_json, status, locked_by_owner, shared, share_quotes, previous_text, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     for (const item of items) {
       insertItem.run(
@@ -1948,6 +1955,7 @@ export class Store {
         JSON.stringify(item.quote_ids),
         item.stakeholder_id,
         JSON.stringify(item.attrs),
+        JSON.stringify(intentsFor(item.field, item.text)),
         item.status,
         item.locked_by_owner ? 1 : 0,
         item.shared ? 1 : 0,
@@ -2210,6 +2218,7 @@ function itemFromRow(row: Record<string, unknown>): Item {
     quote_ids: json<string[]>(row.quote_ids_json, []),
     stakeholder_id: row.stakeholder_id ? String(row.stakeholder_id) : null,
     attrs: json(row.attrs_json, {}),
+    intents: json<Intent[]>(row.intents_json, intentsFor(String(row.field), String(row.text))),
     status: row.status as Item["status"],
     locked_by_owner: bool(row.locked_by_owner),
     shared: bool(row.shared),

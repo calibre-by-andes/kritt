@@ -44,6 +44,7 @@ import { createPinRoutes } from "./pin-routes.ts";
 import { createContractRoutes } from "./contract-routes.ts";
 import { createErasureRoutes } from "./erasure-routes.ts";
 import { createMandateRoutes } from "./mandate-routes.ts";
+import { createMethodRoutes } from "./method-routes.ts";
 import { createShelfRoutes } from "./shelf-routes.ts";
 import { createSkillRoutes } from "./skill-routes.ts";
 import { loadSkill } from "./skill.ts";
@@ -340,6 +341,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
     publish: (boardId, view) => hub.station(boardId, view),
     prep: (boardId) => store.prep(boardId),
     voices: (boardId) => store.voices.get(boardId),
+    pack: (boardId) => store.methods.forBoard(boardId).pack,
     debounceMs: config.stationDebounceMs,
     maxWaitMs: config.stationMaxWaitMs,
     log: timing,
@@ -720,6 +722,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   createSkillRoutes({ skill }).mount({ on, requireUser, send });
   const mandate = createMandateRoutes({ store, workspaces: () => crm.workspaces(), deals, changes, skill, standardsOf: shelf.standardsOf });
   mandate.mount({ on, requireUser, requireSession, requireOwnerSession, readJson, send });
+  createMethodRoutes({ store, workspaces: () => crm.workspaces() }).mount({ on, requireUser, requireOwnerSession, readJson, send });
   botTools = createBotTools({ store, deals, workspaces: () => crm.workspaces(), skill, mandate, rota, now: overrides.now, personSources: pageSources, pages, rerunIngestion: (userId, ws, dealId) => caseRoutes.rerun(userId, ws, dealId), addCaseNote: (userId, ws, dealId, input) => caseRoutes.noteTo(userId, ws, dealId, input), canWriteDeal: (userId, ws, dealId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && (isOwner(u) || (store.spaces.scoped(u.id) && store.spaces.mayDeal(u.id, ws, dealId, "write")))); }, canRerun: (userId) => { const u = store.userById(userId); return Boolean(u && u.status === "active" && isOwner(u)); } });
   createProposalRoutes({ store, workspaces: () => crm.workspaces(), isOwner: (userId) => isOwner(store.userById(userId)) }).mount({ on, requireUser, requireSession, requireOwnerSession, readJson, send });
   const askApi = createAsk({ store, config, deals, changes, view: (boardId) => station.view(boardId), workspaces: () => crm.workspaces(), isOwner, client: overrides.askClient });
@@ -1098,7 +1101,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   on("GET", "/api/boards/:id/station", async (_req, res, _url, params, user) => {
     const me = requireUser(user);
     store.boardFor(me.id, params.id);
-    send(res, 200, station.view(params.id));
+    send(res, 200, station.pageView(params.id));
   });
 
   /** Reset clears checks and live questions. Prep and the whole meeting clock stay, and prep questions seed again. */

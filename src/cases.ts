@@ -1,6 +1,8 @@
 // Prep Studio, phase 1: the meeting prep case per deal (or company only), its files, optional Twenty and board context,
 // the strong-model case model and its versioned editor. Owner-only: every route goes through store.cases.forOwner.
 // A case reads Twenty only from its own workspace (crm.clientFor with the case's workspace). Document text is never logged.
+import { ANDESSELLING } from "./methodology/andesselling.ts";
+import { projectPack, stationEvidence } from "./methodology/project.ts";
 import { readableCompany, readablePeople } from "./space-company.ts";
 import { enforceLane } from "./actor.ts";
 import type http from "node:http";
@@ -79,7 +81,7 @@ export function createCases(deps: { store: Store; crm: Crm; config: AppConfig; v
       limits: { files: CASE_MAX_FILES, bytes: CASE_MAX_BYTES, chars: CASE_MAX_CHARS },
       model: latest ? { version: latest.version, created_by: latest.created_by, created_at: latest.created_at, model: latest.model, gaps: gapsOf(latest.model as CaseModel) } : null,
       versions: cases.versions(c.id),
-      meta: { checklist: CHECKLIST_KEYS },
+      meta: { checklist: CHECKLIST_KEYS, method: latest ? methodView(store, c, latest.model as CaseModel) : null },
       ...extra,
     };
   }
@@ -396,3 +398,14 @@ export function createCases(deps: { store: Store; crm: Crm; config: AppConfig; v
 }
 
 export type Cases = ReturnType<typeof createCases>;
+
+/**
+ * The case checklist read under the pack of the case's deal. The checklist itself is stored in the fixed slots (the AndesSelling checks, each
+ * filed under intents); the pack decides which checks, factors and questions the seller sees over them.
+ */
+function methodView(store: Store, c: CaseRow, model: CaseModel) {
+  const choice = store.methods.forDeal(c.workspace ?? null, c.opportunity_id ?? null);
+  const slots = Object.fromEntries(model.checklist.map((k) => [k.key, { status: k.status, note: k.note }]));
+  const p = projectPack(choice.pack, stationEvidence(slots, ANDESSELLING), c.language ?? "en");
+  return { source: choice.source, pack: p.pack, topics: p.topics, factors: p.factors, weakest: p.weakest, say_next: p.say_next, stages: p.stages };
+}

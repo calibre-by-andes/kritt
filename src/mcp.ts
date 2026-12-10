@@ -465,14 +465,14 @@ export function mountMcp(deps: McpDeps) {
       "get_board",
       {
         title: "Board cards",
-        description: "The board's cards with their active items and label (GUESS, MENTIONED, CONFIRMED, EVIDENCED, CO_OWNED), plus the four factors (fit, value, power, plan) and the weakest line.",
+        description: "The board's cards with their active items and label (GUESS, MENTIONED, CONFIRMED, EVIDENCED, CO_OWNED), plus the factors of the board's method pack (AndesSelling: fit, value, power, plan; each scored 0 to 3), the weakest line, what to say next, the stage gates and the raw intents the evidence is filed under.",
         inputSchema: { board_id: boardId },
         annotations: { ...readOnly, title: "Board cards" },
       },
       ({ board_id }) =>
         run("get_board", board_id, () => {
-          const data = boardShape(store.bundle(user.id, board_id));
-          return ok(`${data.alias}: ${data.cards.length} cards with items. Weakest factor: ${data.weakest.factor}.`, data);
+          const data = boardShape(store.bundle(user.id, board_id), store.methods.forBoard(board_id).pack);
+          return ok(`${data.alias}: ${data.cards.length} cards with items. Method: ${data.method.name}. Weakest factor: ${data.weakest.factor ?? "none"}.`, data);
         }),
     );
 

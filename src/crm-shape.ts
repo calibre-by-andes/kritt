@@ -6,7 +6,10 @@
 import type { CrmFields } from "./crm-fields.ts";
 import type { stationView } from "./station.ts";
 import type { Store } from "./store.ts";
-import { FIELD_META, type Field, type FactorId } from "./types.ts";
+import { ANDESSELLING } from "./methodology/andesselling.ts";
+import { intentSummary, itemEvidence, projectPack } from "./methodology/project.ts";
+import type { MethodPack } from "./methodology/types.ts";
+import { FIELD_META, type Field } from "./types.ts";
 
 type Bundle = ReturnType<Store["bundle"]>;
 type View = ReturnType<typeof stationView>;
@@ -93,23 +96,31 @@ export function meetingSummary(bundle: Bundle, view: View, fx: CrmFields, vis: V
   };
 }
 
-export function boardShape(bundle: Bundle) {
+/**
+ * The board for an assistant. The factors, the weakest line, "Say next" and the stage gates come from the method pack the board reads under
+ * (its deal's pack, else its workspace's, else the server default), projected from the board's items. `intents` is the raw layer under every
+ * pack: how much evidence each intent holds and the strongest label. A card item carries its own intents.
+ */
+export function boardShape(bundle: Bundle, pack: MethodPack = ANDESSELLING) {
   const cards = FIELD_META.map((meta) => ({
     card: meta.field,
     title: meta.title,
-    items: active(bundle, meta.field).map((i: BoardItem) => ({ id: i.id, text: clip(i.text, 400), label: i.label, locked: i.locked_by_owner })),
+    items: active(bundle, meta.field).map((i: BoardItem) => ({ id: i.id, text: clip(i.text, 400), label: i.label, locked: i.locked_by_owner, intents: i.intents ?? [] })),
   }));
-  const factors = bundle.factors;
-  const names: FactorId[] = ["fit", "value", "power", "plan"];
-  const weak = factors[factors.weakest];
+  const evidence = itemEvidence(bundle.items);
+  const projection = projectPack(pack, evidence, bundle.board.language);
   return {
     board_id: bundle.board.id,
     alias: bundle.board.opportunity_name,
     language: bundle.board.language,
+    method: projection.pack,
     cards: cards.filter((c) => c.items.length),
     empty_cards: cards.filter((c) => !c.items.length).map((c) => c.card),
-    factors: Object.fromEntries(names.map((n) => [n, { score: factors[n].score_vault, lines: factors[n].lines.map((l) => ({ check: l.check, met: l.met })) }])),
-    weakest: { factor: factors.weakest, line: weak.lines.find((l) => !l.met)?.check ?? null, suggestion: factors.suggestion },
+    factors: Object.fromEntries(projection.factors.map((f) => [f.key, { label: f.label, score: f.score, lines: f.checks.map((c) => ({ check: c.label, met: c.state === "have" })) }])),
+    weakest: { factor: projection.weakest?.factor ?? null, line: projection.weakest?.check ?? null, suggestion: projection.weakest?.question ?? null },
+    say_next: projection.say_next,
+    stages: projection.stages,
+    intents: intentSummary(evidence).map((i) => ({ intent: i.intent, count: i.count, best_label: i.best, item_ids: i.refs.map((r) => r.replace(/^item:/, "")) })),
   };
 }
 

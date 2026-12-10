@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "id": "three-questions",
+  "name": "Three questions",
+  "version": "1.0.0",
+  "summary": "A deliberately small method: the need, the owner and the next step. Copy it to start your own pack.",
+  "owner": "Andes",
+  "licence": "CC0-1.0",
+  "intents": "intents@1",
+  "languages": ["nb"],
+  "topics": [
+    {
+      "id": "need",
+      "title": { "en": "Need", "nb": "Behov" },
+      "opener": { "en": "What is the problem you want solved?", "nb": "Hva er problemet dere vil løse?" },
+      "checks": [
+        {
+          "id": "pain",
+          "label": { "en": "The problem, in their words", "nb": "Problemet, med deres ord" },
+          "question": { "en": "What is the problem you want solved?", "nb": "Hva er problemet dere vil løse?" },
+          "intents": ["problem", "situation"],
+          "evidence": ["MENTIONED", "CONFIRMED", "EVIDENCED", "CO_OWNED"],
+          "hint": "the problem or goal, in the client's own words"
+        },
+        {
+          "id": "cost",
+          "label": { "en": "What it costs them today", "nb": "Hva det koster dem i dag" },
+          "question": { "en": "What does this cost you today?", "nb": "Hva koster dette dere i dag?" },
+          "intents": ["impact"],
+          "evidence": ["CONFIRMED", "EVIDENCED", "CO_OWNED"],
+          "hint": "a cost, a loss or a figure the client confirms"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": { "en": "Owner", "nb": "Eier" },
+      "opener": { "en": "Who decides on something like this?", "nb": "Hvem bestemmer noe slikt?" },
+      "checks": [
+        {
+          "id": "decider",
+          "label": { "en": "Who decides and holds budget", "nb": "Hvem som bestemmer og har budsjett" },
+          "question": { "en": "Who decides, and who holds the budget?", "nb": "Hvem bestemmer, og hvem har budsjettet?" },
+          "intents": ["decision_power"],
+          "evidence": ["CONFIRMED", "EVIDENCED", "CO_OWNED"],
+          "hint": "the person or role who decides or holds the budget"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": { "en": "Next step", "nb": "Neste steg" },
+      "opener": { "en": "What is a natural next step, and when?", "nb": "Hva er et naturlig neste steg, og når?" },
+      "checks": [
+        {
+          "id": "step",
+          "label": { "en": "A next step with an owner and a date", "nb": "Neste steg med eier og dato" },
+          "question": { "en": "What is the next step, and who does it by when?", "nb": "Hva er neste steg, og hvem gjør det innen når?" },
+          "intents": ["plan"],
+          "evidence": ["CONFIRMED", "EVIDENCED", "CO_OWNED"],
+          "hint": "a next step with a named owner and a date"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    { "key": "need", "label": { "en": "Need", "nb": "Behov" }, "topic": "need", "tieRank": 3, "scoring": { "rule": "all" } },
+    { "key": "owner", "label": { "en": "Owner", "nb": "Eier" }, "topic": "owner", "tieRank": 1, "scoring": { "rule": "any" } },
+    { "key": "next", "label": { "en": "Next step", "nb": "Neste steg" }, "topic": "next", "tieRank": 2, "scoring": { "rule": "all" } }
+  ],
+  "stages": [
+    {
+      "id": "ready",
+      "label": { "en": "Ready to move", "nb": "Klar til å gå videre" },
+      "requires": ["need.pain", "owner.decider", "next.step"]
+    }
+  ],
+  "say_next": ["owner.decider", "next.step", "need.cost", "need.pain"]
+}

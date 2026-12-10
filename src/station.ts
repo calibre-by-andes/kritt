@@ -10,6 +10,9 @@ import type { PrepPlan } from "./prep.ts";
 import type { Segment } from "./types.ts";
 import { LANGUAGES, LANG_CODES, resolveLang, writeEveryIn, type Lang } from "./i18n.ts";
 import { STATION, type StationStrings } from "./i18n-station.ts";
+import { ANDESSELLING } from "./methodology/andesselling.ts";
+import { projectPack, stationEvidence } from "./methodology/project.ts";
+import type { MethodPack } from "./methodology/types.ts";
 import { isVoice, lineSide, voiceLabel, voiceSides, type VoiceSide, type Voices } from "./voices.ts";
 
 export type CheckStatus = "have" | "ask" | "missing";
@@ -113,8 +116,54 @@ export function voiceList(state: StationState, named: Voices = {}) {
   return ids.map((spk) => ({ spk, label: voiceLabel(spk), name: named[spk]?.name ?? "", side: sides.get(spk) ?? "client", side_set: Boolean(named[spk]?.side) }));
 }
 
-export function stationView(state: StationState, prep: PrepInfo | null = null, named: Voices = {}) {
+export type StationTopicView = {
+  id: string;
+  title: string;
+  completion: number;
+  have: number;
+  total: number;
+  covered: boolean;
+  state: "done" | "active" | "open";
+  points: string[];
+  minutes: number | null;
+  checks: { id: string; label: string; status: CheckStatus; note: string; manual: boolean; raw: boolean }[];
+  questions: string[];
+  talk: { seller_pct: number | null; ms: number };
+};
+export type StationView = {
+  board_id: string;
+  language: Lang;
+  rtl: boolean;
+  passes: number;
+  last_pass: StationState["last_pass"];
+  updated_at: string;
+  talk: { seller_pct: number | null; seller_ms: number; client_ms: number };
+  order: string[];
+  intro: string[];
+  meeting: Meeting;
+  server_now: string;
+  prep: { filename: string; created_at: string } | null;
+  voices: ReturnType<typeof voiceList>;
+  topics: StationTopicView[];
+  /** The pack the view reads under, with the factors, weakest line, "Say next" list and stage gates it projects from the evidence. */
+  method: { id: string; name: string; version: string };
+  factors: ReturnType<typeof projectPack>["factors"];
+  weakest: ReturnType<typeof projectPack>["weakest"];
+  say_next: ReturnType<typeof projectPack>["say_next"];
+  stages: ReturnType<typeof projectPack>["stages"];
+};
+
+/**
+ * What the page draws. The station writes its checks into fixed slots (the AndesSelling checks, each filed under intents), and the pack
+ * is a view over them: with `pack` of another method the topics, checks, questions and factors come from that pack, projected from the
+ * same evidence. Per-topic talk time and the prep plan are kept by the slots, so another pack shows no per-topic talk and no plan points.
+ */
+export function stationView(state: StationState, prep: PrepInfo | null = null, named: Voices = {}, pack: MethodPack = ANDESSELLING): StationView {
   const lang = resolveLang(state.language);
+  const projection = projectPack(pack, stationEvidence(state.checks, ANDESSELLING), lang);
+  const method = { id: pack.id, name: pack.name, version: pack.version };
+  const extras = { method, factors: projection.factors, weakest: projection.weakest, say_next: projection.say_next, stages: projection.stages };
+  if (pack.id !== ANDESSELLING.id) return viewOfPack(state, prep, named, projection, extras);
   const share = (s: number, c: number) => (s + c > 0 ? Math.round((s / (s + c)) * 100) : null);
   const meeting: Meeting = { ...DEFAULT_MEETING, ...(state.meeting ?? {}) };
   const plan = prep?.plan ?? null;
@@ -160,6 +209,51 @@ export function stationView(state: StationState, prep: PrepInfo | null = null, n
     prep: prep ? { filename: prep.filename, created_at: prep.created_at } : null,
     voices: voiceList(state, named),
     topics,
+    ...extras,
+  };
+}
+
+/** The same view for another pack: topics and checks are the pack's, with states projected from the evidence the slots hold. */
+function viewOfPack(state: StationState, prep: PrepInfo | null, named: Voices, projection: ReturnType<typeof projectPack>, extras: Pick<StationView, "method" | "factors" | "weakest" | "say_next" | "stages">): StationView {
+  const lang = resolveLang(state.language);
+  const share = (s: number, c: number) => (s + c > 0 ? Math.round((s / (s + c)) * 100) : null);
+  const meeting: Meeting = { ...DEFAULT_MEETING, ...(state.meeting ?? {}) };
+  const topics = projection.topics.map((t) => {
+    const have = t.checks.filter((c) => c.state === "have").length;
+    const ask = t.checks.filter((c) => c.state === "ask").length;
+    const covered = have === t.total;
+    const open = t.checks.filter((c) => c.state !== "have").slice(0, 2);
+    return {
+      id: t.id,
+      title: t.title,
+      completion: Math.round(((have + ask * 0.34) / t.total) * 100),
+      have,
+      total: t.total,
+      covered,
+      state: (covered ? "done" : have + ask > 0 ? "active" : "open") as "done" | "active" | "open",
+      points: [] as string[],
+      minutes: null as number | null,
+      checks: t.checks.map((c) => ({ id: c.id, label: c.label, status: c.state, note: c.note, manual: false, raw: false })),
+      questions: covered ? [] : open.length ? open.map((c) => c.question) : [t.opener],
+      talk: { seller_pct: null as number | null, ms: 0 },
+    };
+  });
+  return {
+    board_id: state.board_id,
+    language: lang,
+    rtl: LANGUAGES[lang].rtl,
+    passes: state.passes,
+    last_pass: state.last_pass,
+    updated_at: state.updated_at,
+    talk: { seller_pct: share(state.talk.seller_ms, state.talk.client_ms), seller_ms: state.talk.seller_ms, client_ms: state.talk.client_ms },
+    order: topics.map((t) => t.id) as string[],
+    intro: [] as string[],
+    meeting,
+    server_now: new Date().toISOString(),
+    prep: prep ? { filename: prep.filename, created_at: prep.created_at } : null,
+    voices: voiceList(state, named),
+    topics,
+    ...extras,
   };
 }
 
@@ -428,10 +522,12 @@ type Deps = {
   save: (boardId: string, state: StationState) => void;
   segments: (sessionId: string, afterSeq: number) => Segment[];
   language: (boardId: string) => string;
-  publish: (boardId: string, view: ReturnType<typeof stationView>) => void;
+  publish: (boardId: string, view: StationView) => void;
   prep?: (boardId: string) => PrepInfo | null;
   /** The names and sides the seller gave to voices in this meeting. */
   voices?: (boardId: string) => Voices;
+  /** The method pack the board reads under (its deal, else its workspace, else the server default). */
+  pack?: (boardId: string) => MethodPack;
   debounceMs: number;
   maxWaitMs: number;
   log?: (line: Record<string, unknown>) => void;
@@ -458,9 +554,14 @@ export class Station {
     return s;
   }
 
-  /** The view the page draws, with prep merged in. */
+  /** The canonical view: the AndesSelling slots, with prep merged in. Server-side readers (deals, notes, Ask, the CRM) read this one. */
   view(boardId: string) {
     return stationView(this.state(boardId), this.deps.prep?.(boardId) ?? null, this.deps.voices?.(boardId) ?? {});
+  }
+
+  /** The view the page draws: the same evidence read under the board's method pack. */
+  pageView(boardId: string) {
+    return stationView(this.state(boardId), this.deps.prep?.(boardId) ?? null, this.deps.voices?.(boardId) ?? {}, this.deps.pack?.(boardId));
   }
 
   /** Apply a seller edit, save at once and return the new view (the caller publishes it). */
@@ -470,7 +571,7 @@ export class Station {
     state.updated_at = new Date().toISOString();
     this.states.set(boardId, state);
     this.deps.save(boardId, state);
-    return this.view(boardId);
+    return this.pageView(boardId);
   }
 
   /** The seller named a voice or set its side: talk share follows at once. Returns the new view (the caller publishes it). */
@@ -541,7 +642,7 @@ export class Station {
       state.passes += 1;
       state.last_pass = { ms: Date.now() - started, segments: fresh.length, at: new Date().toISOString(), error };
       this.states.set(boardId, state);
-      this.deps.publish(boardId, this.view(boardId));
+      this.deps.publish(boardId, this.pageView(boardId));
       this.deps.log?.({ stage: "station", board: boardId, ms: Date.now() - started, segments: fresh.length, error });
       const snapshot = state;
       setImmediate(() => {
