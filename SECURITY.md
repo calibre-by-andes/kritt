@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Send the report privately to `security@example.com` (the maintainers set the real address before publication). Do not open a public issue or pull request for a vulnerability.
+Report it privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability**. Do not open a public issue or pull request for a vulnerability.
 
 Include what you found, how to reproduce it, and which version or commit you tested. You can expect an answer within 5 working days. Please give the maintainers reasonable time to fix the problem before you publish details.
 

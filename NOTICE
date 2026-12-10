@@ -1,3 +1,7 @@
 Kritt, AndesSelling: Copyright 2026 Andes
 
 This product includes software developed by Andes.
+
+Third-party fonts in web/s3/fonts are licensed under the SIL Open Font License 1.1:
+- Geist and Geist Mono, Copyright The Geist Project Authors (see web/s3/fonts/OFL-Geist.txt)
+- Source Serif 4, Copyright Adobe (see web/s3/fonts/OFL-SourceSerif4.txt)
