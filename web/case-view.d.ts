@@ -1,0 +1,23 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const STATUS_WORD: Record<string, string>;
+export const FACTORS: [string, string][];
+export const FLAVOUR_WORD: Record<string, string>;
+export const DEAL_LEVELS: { key: string; rows: { path: string; label: string; list?: boolean }[] }[];
+export const ROW_DETAIL: { path: string; label: string; list?: boolean }[];
+export function pathGet(obj: any, path: string): any;
+export function kpiText(k: any): string;
+export function itemText(item: any): string;
+export function rowItems(bc: any, row: { path: string; list?: boolean }): any[];
+export function levelCounts(bc: any, level: { rows: { path: string; list?: boolean }[] }): { confirmed: number; hypothesis: number; contradicted: number; open: number };
+export function tree(bc: any): { mcp: any; rows: any[] }[];
+export function engagementRows(bc: any): any[];
+export function sourceKind(s: any): string;
+export function sourceId(s: any): string;
+export function speakerText(s: any): string;
+export const CHECK_STATUS: Record<string, string>;
+export function statusChip(status: string): string;
+export function scoreStrip(scores: any, opts?: { compact?: boolean }): string;
+export function nextList(source: any, n?: number): { level: string; text: string; question: string; item_id: string }[];
+export function nextListHtml(items: { text: string; question: string }[], empty?: string): string;
+export function pipsHtml(v: number | null): string;
+export function coverageState(have: number, total: number): { status: string; value: number };

@@ -1,0 +1,36 @@
+/* /rota: one block per bot. Kritt S03 tokens from /s3/s3.css. A cell says its state in words, not only in colour. */
+.rota { max-width: 1100px; margin: 0 auto; padding: 10px 14px 80px; display: grid; gap: 18px; }
+.rota .weeknav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rbot { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--pine); border-radius: var(--r-card); padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.rbot > header h2 { margin: 0; font: 600 var(--t-17)/1.3 var(--font-display); }
+.rbot > header p { margin: 2px 0 0; color: var(--ink-2); font-size: var(--t-15); }
+.rtable-wrap { overflow-x: auto; }
+.rtable { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+.rtable th, .rtable td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: top; }
+.rtable th:first-child, .rtable td:first-child { text-align: left; min-width: 150px; }
+.rtable th small { display: block; color: var(--ink-3); font-weight: 400; }
+.rtable th.today { color: var(--brass-ink); }
+.rtable .cell { min-width: 74px; }
+.rtable .cell b { font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; }
+.cstate { display: block; font-size: 11px; text-transform: lowercase; }
+.marks { display: block; font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+.marks .unverified { color: var(--amber); }
+.cell.st-on_target b, .cell.st-on_target .cstate { color: var(--done); }
+.cell.st-short { background: var(--brass-soft); } .cell.st-short .cstate { color: var(--brass-ink); }
+.cell.st-missed { background: var(--danger-soft); } .cell.st-missed .cstate { color: var(--danger); }
+.cell.st-over_cap { outline: 1px solid var(--amber); outline-offset: -2px; } .cell.st-over_cap .cstate { color: var(--amber); }
+.cell.st-extra b { color: var(--ink-2); } .cell.st-extra .cstate { color: var(--ink-3); }
+.cell.st-pending .cstate, .cell.st-upcoming b { color: var(--ink-3); }
+.src { font-size: 11px; color: var(--ink-3); display: block; }
+.rres { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.rres h3 { margin: 0 0 6px; font: 600 15px/1.3 var(--font-display); }
+.rres dl { margin: 0; display: grid; gap: 4px; }
+.rres dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.rres dt { color: var(--ink-2); font-size: 13px; } .rres dd { margin: 0; font: 600 14px var(--font-mono); text-align: right; }
+.rres details { grid-column: 1 / -1; } .rres summary { cursor: pointer; font-size: 12px; color: var(--ink-3); }
+.rres .links { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 4px 0 2px; font-size: 13px; }
+.attn { display: grid; gap: 14px; }
+.attn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.attn li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.attn li .t { flex: 1 1 220px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-3); }

@@ -1,0 +1,56 @@
+[
+  {
+    "t_ms": 0,
+    "title": "The Present window",
+    "body": "This is the room's screen, beside the seller's. It opens on one phase: their objective, solid, because Eline already said it.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 28000,
+    "title": "One phase at a time",
+    "body": "The seller moves the window. Priorities only. Summer staffing is still a draft, so it is dashed and asks if it is right.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 56000,
+    "title": "A draft, asked back",
+    "body": "Petter's fault log stays dashed: 'Draft, is this right?' Hiding, pausing or a click cannot confirm it.",
+    "target": "#present .pr-item.draft"
+  },
+  {
+    "t_ms": 70000,
+    "title": "Nothing in this phase yet",
+    "body": "Value has not been said, so the phase is honest about that. The seller does not fill it in.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 98000,
+    "title": "Whole case, with a gap",
+    "body": "Whole case stacks all five phases. The plan says 'Not heard yet'. The number Petter just gave is in Value. The fault log is still dashed.",
+    "target": "#present .pr-whole"
+  },
+  {
+    "t_ms": 126000,
+    "title": "Hide",
+    "body": "Hide takes one item off the room's screen. The case still holds it. Hiding is not a confirmation, and it is not a deletion.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 140000,
+    "title": "Pause",
+    "body": "Pause freezes the projector. The conversation continues. A pause does not confirm anything.",
+    "target": "#present .pr-paused"
+  },
+  {
+    "t_ms": 154000,
+    "title": "Blank",
+    "body": "Blank is a clean screen with the wordmark only. Use it between segments. The case is unchanged.",
+    "target": "#present .pr-blank"
+  },
+  {
+    "t_ms": 168000,
+    "title": "Back to the whole case",
+    "body": "Resume shows the whole case again. The hidden draft stays off the room's screen until the seller shows it.",
+    "target": "#present .pr-whole"
+  }
+]

@@ -1,0 +1,16 @@
+export type MeetingType = "first" | "first_with_new_people" | "follow_up" | "proposal" | "relationship" | "workshop" | "delivery";
+export type PhaseFamily = "intro" | "discovery" | "show" | "next_step";
+export type PhaseTemplate = { id: string; label: string; family: PhaseFamily; minutes: number };
+export const MEETING_TYPES: MeetingType[];
+export const DEFAULT_SLOT_MIN: number;
+export const MIN_SLOT_MIN: number;
+export const MAX_SLOT_MIN: number;
+export const TYPE_DEFAULT_SLOT: Partial<Record<MeetingType, number>>;
+export function defaultSlotFor(type: unknown): number;
+export const TYPE_LABELS: Record<MeetingType, string>;
+export const PHASE_FAMILIES: PhaseFamily[];
+export const FAMILY_LABELS: Record<PhaseFamily, string>;
+export const TEMPLATES: Record<MeetingType, PhaseTemplate[]>;
+export function isMeetingType(v: unknown): v is MeetingType;
+export function clampSlot(v: unknown): number;
+export function scalePhases(type: string, slotMin?: number, templates?: Record<string, PhaseTemplate[]>): PhaseTemplate[];

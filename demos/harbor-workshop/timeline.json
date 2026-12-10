@@ -1,0 +1,2605 @@
+{
+  "id": "harbor-workshop",
+  "lang": "en",
+  "lang_label": "English",
+  "display_lang": "en",
+  "title": "Harbor workshop at Myrvik Havn (fictional)",
+  "industry": "Municipal harbour, fictional",
+  "duration_ms": 360000,
+  "meeting_min": 6,
+  "audio": false,
+  "surface": "live",
+  "llm": "precomputed",
+  "fictional": true,
+  "speakers": [
+    {
+      "id": "sigrid",
+      "name": "Sigrid Holm",
+      "title": "Facilitator, Harbor",
+      "side": "seller",
+      "eleven_voice": "Alice - Clear, Engaging Educator",
+      "eleven_voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+    },
+    {
+      "id": "eline",
+      "name": "Eline Voss",
+      "title": "Harbour director, Myrvik Havn",
+      "side": "client",
+      "eleven_voice": "Laura - Calm Warm British female",
+      "eleven_voice_id": "nLLW6LkVhmOg5RTpbnYS"
+    },
+    {
+      "id": "petter",
+      "name": "Petter Aune",
+      "title": "Operations lead, Myrvik Havn",
+      "side": "client",
+      "eleven_voice": "Archer - Conversational",
+      "eleven_voice_id": "Fahco4VZzobUeiPqni1S"
+    }
+  ],
+  "meeting": {
+    "type": "workshop",
+    "slot_min": 75,
+    "compressed": true,
+    "company": "Myrvik Havn"
+  },
+  "prep": null,
+  "events": [
+    {
+      "t_ms": 0,
+      "kind": "segment",
+      "data": {
+        "line": 1,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Welcome to Myrvik. I am Sigrid from Harbor. Before we start, is it all right if a note-taker writes while we talk?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 0,
+        "end_ms": 8100
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "hypothesis",
+            "sources": [
+              {
+                "prep_case_id": "prep",
+                "quote": "Berth time should fall before the summer season.",
+                "date": "2026-11-01",
+                "label": "Prep notes"
+              }
+            ],
+            "last_confirmed_at": null,
+            "text": "Berth time falls before the summer season.",
+            "flavour": "",
+            "kpi": {
+              "metric": "",
+              "baseline": "",
+              "target": "",
+              "by_when": ""
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "corporate_objective",
+              "item_id": "obj",
+              "text": "The objective is still our draft.",
+              "question": "What do you answer for this year, in your words?"
+            },
+            {
+              "id": "tn2",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is not known yet.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "What will each of you do before we meet again?"
+            }
+          ]
+        },
+        "marks": {},
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "corporate_objective",
+            "item_id": "obj",
+            "text": "The objective is still our draft.",
+            "question": "What do you answer for this year, in your words?"
+          },
+          {
+            "id": "tn2",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is not known yet.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "What will each of you do before we meet again?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "coach",
+      "data": {
+        "say": "Ask Eline whether a written note of the session is all right, then stop and let her answer.",
+        "why": "Consent before anything else.",
+        "type": "open",
+        "alternatives": [],
+        "phase": "Their objective"
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Your objective",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Berth time falls before the summer season.",
+                    "state": "draft",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 9600,
+      "kind": "segment",
+      "data": {
+        "line": 2,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "Yes, that is fine. Please go ahead.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 9600,
+        "end_ms": 12100
+      }
+    },
+    {
+      "t_ms": 19200,
+      "kind": "segment",
+      "data": {
+        "line": 3,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Thank you. There is a draft objective on the screen, from your annual note. It is a hypothesis until you say it. Eline, what do you answer for this year?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 19200,
+        "end_ms": 28500
+      }
+    },
+    {
+      "t_ms": 28800,
+      "kind": "segment",
+      "data": {
+        "line": 4,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "We need every berth turned around in a day, not three, before the summer season.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 28800,
+        "end_ms": 34500
+      }
+    },
+    {
+      "t_ms": 28800,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "We need every berth turned around in a day, not three, before the summer season.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Eline Voss",
+                  "title": "Harbour director, Myrvik Havn"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every berth turned around in a day, not three, before the summer season.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Average berth stay",
+              "baseline": "three days",
+              "target": "one day",
+              "by_when": "June"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "corporate_objective",
+              "item_id": "obj",
+              "text": "The measure is in. The programmes are next.",
+              "question": "Which programme has to succeed for that to happen?"
+            },
+            {
+              "id": "tn2",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is not known yet.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "What will each of you do before we meet again?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "corporate_objective",
+            "item_id": "obj",
+            "text": "The measure is in. The programmes are next.",
+            "question": "Which programme has to succeed for that to happen?"
+          },
+          {
+            "id": "tn2",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is not known yet.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "What will each of you do before we meet again?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 28800,
+      "kind": "coach",
+      "data": {
+        "say": "Say the measure back only after she names it. Ask what number moves, and by when.",
+        "why": "The objective is confirmed. The measure is still open.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Their objective"
+      }
+    },
+    {
+      "t_ms": 28800,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Your objective",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Every berth turned around in a day, not three, before the summer season.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Measure",
+                        "value": "Average berth stay, three days to one day, by June"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 38400,
+      "kind": "segment",
+      "data": {
+        "line": 5,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "Average stay is three days today, and it has to be one day by June.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 38400,
+        "end_ms": 43200
+      }
+    },
+    {
+      "t_ms": 48000,
+      "kind": "segment",
+      "data": {
+        "line": 6,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Petter, which programme has to succeed for that objective to be real?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 48000,
+        "end_ms": 52900
+      }
+    },
+    {
+      "t_ms": 76800,
+      "kind": "segment",
+      "data": {
+        "line": 7,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "The crane programme has to succeed, or the ships wait anyway.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 76800,
+        "end_ms": 81200
+      }
+    },
+    {
+      "t_ms": 76800,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "We need every berth turned around in a day, not three, before the summer season.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Eline Voss",
+                  "title": "Harbour director, Myrvik Havn"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every berth turned around in a day, not three, before the summer season.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Average berth stay",
+              "baseline": "three days",
+              "target": "one day",
+              "by_when": "June"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The crane programme has to succeed, or the ships wait anyway.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Petter Aune",
+                    "title": "Operations lead, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Winter maintenance of the quay cranes",
+              "owner_lob": "Operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            },
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "corporate_objective",
+              "item_id": "obj",
+              "text": "The measure is in. The programmes are next.",
+              "question": "Which programme has to succeed for that to happen?"
+            },
+            {
+              "id": "tn2",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is not known yet.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "What will each of you do before we meet again?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "corporate_objective",
+            "item_id": "obj",
+            "text": "The measure is in. The programmes are next.",
+            "question": "Which programme has to succeed for that to happen?"
+          },
+          {
+            "id": "tn2",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is not known yet.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "What will each of you do before we meet again?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 76800,
+      "kind": "coach",
+      "data": {
+        "say": "Ask what gets in the way of the crane programme today. Stay on that one programme.",
+        "why": "One priority is confirmed. Summer staffing is still a draft.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Priorities"
+      }
+    },
+    {
+      "t_ms": 76800,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "priorities",
+          "index": 1,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "priorities",
+            "heading": "Your priorities",
+            "groups": [
+              {
+                "id": "priorities",
+                "title": "",
+                "items": [
+                  {
+                    "id": "mcp1",
+                    "text": "Winter maintenance of the quay cranes",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Operations"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mcp2",
+                    "text": "Summer passenger staffing",
+                    "state": "draft",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Harbour services"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 105600,
+      "kind": "segment",
+      "data": {
+        "line": 8,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "What gets in the way of that programme today?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 105600,
+        "end_ms": 108800
+      }
+    },
+    {
+      "t_ms": 125600,
+      "kind": "segment",
+      "data": {
+        "line": 9,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "We only find a crane fault when a ship is already alongside.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 125600,
+        "end_ms": 129900
+      }
+    },
+    {
+      "t_ms": 125600,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "We need every berth turned around in a day, not three, before the summer season.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Eline Voss",
+                  "title": "Harbour director, Myrvik Havn"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every berth turned around in a day, not three, before the summer season.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Average berth stay",
+              "baseline": "three days",
+              "target": "one day",
+              "by_when": "June"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The crane programme has to succeed, or the ships wait anyway.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Petter Aune",
+                    "title": "Operations lead, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Winter maintenance of the quay cranes",
+              "owner_lob": "Operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            },
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We only find a crane fault when a ship is already alongside.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Crane faults show up only when a ship is already alongside.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Ships wait at the quay."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We have talked about one fault log the shift leads fill in at handover, but the leads have not agreed it.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One fault log at handover",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "Shift leads try it for two weeks",
+                  "date": "June"
+                },
+                "owner": "Petter Aune",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "corporate_objective",
+              "item_id": "obj",
+              "text": "The measure is in. The programmes are next.",
+              "question": "Which programme has to succeed for that to happen?"
+            },
+            {
+              "id": "tn2",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is not known yet.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "What will each of you do before we meet again?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "corporate_objective",
+            "item_id": "obj",
+            "text": "The measure is in. The programmes are next.",
+            "question": "Which programme has to succeed for that to happen?"
+          },
+          {
+            "id": "tn2",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is not known yet.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "What will each of you do before we meet again?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 125600,
+      "kind": "coach",
+      "data": {
+        "say": "He has not agreed the fault log. Leave it as a draft and ask what a fix must do for the shift lead.",
+        "why": "A challenge is confirmed. The initiative is only a hypothesis.",
+        "type": "confirm",
+        "alternatives": [],
+        "phase": "Challenges and initiatives"
+      }
+    },
+    {
+      "t_ms": 125600,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "challenges",
+          "index": 2,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "challenges",
+            "heading": "What stands in the way, and what you are doing about it",
+            "groups": [
+              {
+                "id": "mcp1",
+                "title": "Winter maintenance of the quay cranes",
+                "title_ref": "mcp1",
+                "items": [
+                  {
+                    "id": "ch1",
+                    "text": "Crane faults show up only when a ship is already alongside.",
+                    "state": "confirmed",
+                    "facts": []
+                  },
+                  {
+                    "id": "in1",
+                    "text": "One fault log at handover",
+                    "state": "draft",
+                    "facts": [
+                      {
+                        "label": "Milestone",
+                        "value": "Shift leads try it for two weeks, June"
+                      },
+                      {
+                        "label": "Owner",
+                        "value": "Petter Aune"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 145600,
+      "kind": "segment",
+      "data": {
+        "line": 10,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Is there already something in motion against that?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 145600,
+        "end_ms": 149200
+      }
+    },
+    {
+      "t_ms": 165600,
+      "kind": "segment",
+      "data": {
+        "line": 11,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "We have talked about one fault log the shift leads fill in at handover, but the leads have not agreed it.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 165600,
+        "end_ms": 173100
+      }
+    },
+    {
+      "t_ms": 185600,
+      "kind": "segment",
+      "data": {
+        "line": 12,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "What must a fix do, in your words, for the shift lead to actually use it?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 185600,
+        "end_ms": 190800
+      }
+    },
+    {
+      "t_ms": 205600,
+      "kind": "segment",
+      "data": {
+        "line": 13,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "A fix has to show the fault on the screen the shift lead already uses.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 205600,
+        "end_ms": 210600
+      }
+    },
+    {
+      "t_ms": 225600,
+      "kind": "segment",
+      "data": {
+        "line": 14,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "What number would tell you the programme is working?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 225600,
+        "end_ms": 229300
+      }
+    },
+    {
+      "t_ms": 261600,
+      "kind": "segment",
+      "data": {
+        "line": 15,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "Unplanned crane stops run at about six a month. Two a month would feel like a real change.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 261600,
+        "end_ms": 268000
+      }
+    },
+    {
+      "t_ms": 261600,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "We need every berth turned around in a day, not three, before the summer season.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Eline Voss",
+                  "title": "Harbour director, Myrvik Havn"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every berth turned around in a day, not three, before the summer season.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Average berth stay",
+              "baseline": "three days",
+              "target": "one day",
+              "by_when": "June"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The crane programme has to succeed, or the ships wait anyway.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Petter Aune",
+                    "title": "Operations lead, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Winter maintenance of the quay cranes",
+              "owner_lob": "Operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            },
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We only find a crane fault when a ship is already alongside.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Crane faults show up only when a ship is already alongside.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Ships wait at the quay."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We have talked about one fault log the shift leads fill in at handover, but the leads have not agreed it.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One fault log at handover",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "Shift leads try it for two weeks",
+                  "date": "June"
+                },
+                "owner": "Petter Aune",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "A fix has to show the fault on the screen the shift lead already uses.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Petter Aune",
+                        "title": "Operations lead, Myrvik Havn"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Show the fault on the screen the shift lead already uses."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "Unplanned crane stops run at about six a month. Two a month would feel like a real change.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Petter Aune",
+                          "title": "Operations lead, Myrvik Havn"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Unplanned crane stops",
+                    "baseline": "six a month",
+                    "target": "two a month"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "corporate_objective",
+              "item_id": "obj",
+              "text": "The measure is in. The programmes are next.",
+              "question": "Which programme has to succeed for that to happen?"
+            },
+            {
+              "id": "tn2",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is not known yet.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "What will each of you do before we meet again?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "met1": "confirmed",
+          "must1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "corporate_objective",
+            "item_id": "obj",
+            "text": "The measure is in. The programmes are next.",
+            "question": "Which programme has to succeed for that to happen?"
+          },
+          {
+            "id": "tn2",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is not known yet.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "What will each of you do before we meet again?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 261600,
+      "kind": "coach",
+      "data": {
+        "say": "The value number is theirs now. Before a next step, ask who signs.",
+        "why": "Fit and Value moved because a client said what a fix must do, and which number moves.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Value"
+      }
+    },
+    {
+      "t_ms": 261600,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "value",
+          "index": 3,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "value",
+            "heading": "What success looks like",
+            "groups": [
+              {
+                "id": "row1",
+                "title": "One fault log at handover",
+                "title_ref": "in1",
+                "items": [
+                  {
+                    "id": "met1",
+                    "text": "Unplanned crane stops",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "From, to",
+                        "value": "six a month → two a month"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 297600,
+      "kind": "segment",
+      "data": {
+        "line": 16,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Eline, who signs a change like this?",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 297600,
+        "end_ms": 300200
+      }
+    },
+    {
+      "t_ms": 306500,
+      "kind": "segment",
+      "data": {
+        "line": 17,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "I recommend the change, and the harbour board signs. The chair is not in this room.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 306500,
+        "end_ms": 312400
+      }
+    },
+    {
+      "t_ms": 315400,
+      "kind": "segment",
+      "data": {
+        "line": 18,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "Then let us leave with a next step you both own.",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 315400,
+        "end_ms": 318900
+      }
+    },
+    {
+      "t_ms": 324300,
+      "kind": "segment",
+      "data": {
+        "line": 19,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "I will send the crane log sample by Friday, and Petter will bring the shift leads next time.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 324300,
+        "end_ms": 330900
+      }
+    },
+    {
+      "t_ms": 324300,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "We need every berth turned around in a day, not three, before the summer season.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Eline Voss",
+                  "title": "Harbour director, Myrvik Havn"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every berth turned around in a day, not three, before the summer season.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Average berth stay",
+              "baseline": "three days",
+              "target": "one day",
+              "by_when": "June"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The crane programme has to succeed, or the ships wait anyway.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Petter Aune",
+                    "title": "Operations lead, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Winter maintenance of the quay cranes",
+              "owner_lob": "Operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            },
+            {
+              "id": "mcp2",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Summer passenger staffing is the other programme we think they care about.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Summer passenger staffing",
+              "owner_lob": "Harbour services",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We only find a crane fault when a ship is already alongside.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Crane faults show up only when a ship is already alongside.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Ships wait at the quay."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "We have talked about one fault log the shift leads fill in at handover, but the leads have not agreed it.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Petter Aune",
+                      "title": "Operations lead, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One fault log at handover",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "Shift leads try it for two weeks",
+                  "date": "June"
+                },
+                "owner": "Petter Aune",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "A fix has to show the fault on the screen the shift lead already uses.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Petter Aune",
+                        "title": "Operations lead, Myrvik Havn"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Show the fault on the screen the shift lead already uses."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "Unplanned crane stops run at about six a month. Two a month would feel like a real change.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Petter Aune",
+                          "title": "Operations lead, Myrvik Havn"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Unplanned crane stops",
+                    "baseline": "six a month",
+                    "target": "two a month"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "I recommend the change, and the harbour board signs. The chair is not in this room.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Eline Voss",
+                    "title": "Harbour director, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "The harbour board signs. Eline recommends."
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A change like this goes to the harbour board after operations has seen it.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Operations sees it, then the harbour board."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "I will send the crane log sample by Friday, and Petter will bring the shift leads next time.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Eline Voss",
+                    "title": "Harbour director, Myrvik Havn"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "Eline sends the crane log sample by Friday. Petter brings the shift leads next time.",
+              "owner": "Eline Voss",
+              "date": "Friday"
+            },
+            "mutual_plan": [
+              {
+                "id": "mut1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "I will send the crane log sample by Friday, and Petter will bring the shift leads next time.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Eline Voss",
+                      "title": "Harbour director, Myrvik Havn"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Shift leads sit with the fault log before the next workshop."
+              }
+            ],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 2,
+            "plan": 3,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "bh",
+              "text": "Whose budget pays is still open.",
+              "question": "Whose budget would pay for a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The fault log is still a hypothesis.",
+              "question": "What would the shift leads need before they agree the log?"
+            },
+            {
+              "id": "tn3",
+              "level": "mission_critical_priorities",
+              "item_id": "mcp2",
+              "text": "Summer staffing is still a draft from prep.",
+              "question": "Does summer staffing belong in this case, or not?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "met1": "confirmed",
+          "must1": "confirmed",
+          "dm": "confirmed",
+          "next": "confirmed",
+          "mut1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "bh",
+            "text": "Whose budget pays is still open.",
+            "question": "Whose budget would pay for a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The fault log is still a hypothesis.",
+            "question": "What would the shift leads need before they agree the log?"
+          },
+          {
+            "id": "tn3",
+            "level": "mission_critical_priorities",
+            "item_id": "mcp2",
+            "text": "Summer staffing is still a draft from prep.",
+            "question": "Does summer staffing belong in this case, or not?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 324300,
+      "kind": "coach",
+      "data": {
+        "say": "The next step has an owner and a day. Put the whole case up and ask them what is wrong.",
+        "why": "Plan is confirmed. One line is still a draft.",
+        "type": "close",
+        "alternatives": [],
+        "phase": "Plan"
+      }
+    },
+    {
+      "t_ms": 324300,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "plan",
+          "index": 4,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "plan",
+            "heading": "What we will do together",
+            "groups": [
+              {
+                "id": "next",
+                "title": "",
+                "items": [
+                  {
+                    "id": "next",
+                    "text": "Eline sends the crane log sample by Friday. Petter brings the shift leads next time.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Eline Voss"
+                      },
+                      {
+                        "label": "By",
+                        "value": "Friday"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "together",
+                "title": "Together",
+                "items": [
+                  {
+                    "id": "mut1",
+                    "text": "Shift leads sit with the fault log before the next workshop.",
+                    "state": "confirmed",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 333300,
+      "kind": "segment",
+      "data": {
+        "line": 20,
+        "speaker": "Sigrid Holm",
+        "side": "seller",
+        "text": "I am putting the whole case on the screen, including the line that is still a draft. Tell us what is not right.",
+        "lang": "en",
+        "voice": {
+          "spk": "sigrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 333300,
+        "end_ms": 341200
+      }
+    },
+    {
+      "t_ms": 333300,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": true,
+        "phase": null,
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Your objective",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Every berth turned around in a day, not three, before the summer season.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Measure",
+                        "value": "Average berth stay, three days to one day, by June"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          },
+          {
+            "id": "priorities",
+            "heading": "Your priorities",
+            "groups": [
+              {
+                "id": "priorities",
+                "title": "",
+                "items": [
+                  {
+                    "id": "mcp1",
+                    "text": "Winter maintenance of the quay cranes",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Operations"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mcp2",
+                    "text": "Summer passenger staffing",
+                    "state": "draft",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Harbour services"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          },
+          {
+            "id": "challenges",
+            "heading": "What stands in the way, and what you are doing about it",
+            "groups": [
+              {
+                "id": "mcp1",
+                "title": "Winter maintenance of the quay cranes",
+                "title_ref": "mcp1",
+                "items": [
+                  {
+                    "id": "ch1",
+                    "text": "Crane faults show up only when a ship is already alongside.",
+                    "state": "confirmed",
+                    "facts": []
+                  },
+                  {
+                    "id": "in1",
+                    "text": "One fault log at handover",
+                    "state": "draft",
+                    "facts": [
+                      {
+                        "label": "Milestone",
+                        "value": "Shift leads try it for two weeks, June"
+                      },
+                      {
+                        "label": "Owner",
+                        "value": "Petter Aune"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          },
+          {
+            "id": "value",
+            "heading": "What success looks like",
+            "groups": [
+              {
+                "id": "row1",
+                "title": "One fault log at handover",
+                "title_ref": "in1",
+                "items": [
+                  {
+                    "id": "met1",
+                    "text": "Unplanned crane stops",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "From, to",
+                        "value": "six a month → two a month"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          },
+          {
+            "id": "plan",
+            "heading": "What we will do together",
+            "groups": [
+              {
+                "id": "next",
+                "title": "",
+                "items": [
+                  {
+                    "id": "next",
+                    "text": "Eline sends the crane log sample by Friday. Petter brings the shift leads next time.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Owner",
+                        "value": "Eline Voss"
+                      },
+                      {
+                        "label": "By",
+                        "value": "Friday"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "together",
+                "title": "Together",
+                "items": [
+                  {
+                    "id": "mut1",
+                    "text": "Shift leads sit with the fault log before the next workshop.",
+                    "state": "confirmed",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 342200,
+      "kind": "segment",
+      "data": {
+        "line": 21,
+        "speaker": "Petter Aune",
+        "side": "client",
+        "text": "The fault log is still a draft. Do not treat it as agreed.",
+        "lang": "en",
+        "voice": {
+          "spk": "petter",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 342200,
+        "end_ms": 346300
+      }
+    },
+    {
+      "t_ms": 351100,
+      "kind": "segment",
+      "data": {
+        "line": 22,
+        "speaker": "Eline Voss",
+        "side": "client",
+        "text": "The rest is what we said. We have not really opened summer staffing.",
+        "lang": "en",
+        "voice": {
+          "spk": "eline",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 351100,
+        "end_ms": 355900
+      }
+    }
+  ]
+}

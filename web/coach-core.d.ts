@@ -1,0 +1,12 @@
+export const MIN_GAP_MS: number;
+export const SELLER_QUIET_MS: number;
+export const MAX_AUTOPLAY: number;
+export const DUPLICATE_SEND_MS: number;
+export const CLOSED_NOTE: string;
+export const TYPE_LABEL: Record<string, string>;
+export function isDuplicateSend(i: { text: string; lastText?: string; lastAt?: number; now: number; windowMs?: number }): boolean;
+export function shouldFire(i: { now: number; lastCallAt?: number; sellerSpokeAt?: number; minGapMs?: number; quietMs?: number }): { fire: true } | { fire: false; wait: number };
+export function sideOf(segment: { channel?: string; speaker?: string } | null | undefined, voices?: { spk: string; side: string }[]): "seller" | "client";
+export function hintTarget(hint: string, segments: { id: string }[], index: number): number;
+export function clampTurns(v: unknown, max?: number): number;
+export function runAutoplay(o: { n: number; step: (i: number) => Promise<{ stop?: string } | void>; isPaused?: () => boolean; beforeStep?: (i: number) => Promise<boolean> }): Promise<{ played: number; reason: string }>;

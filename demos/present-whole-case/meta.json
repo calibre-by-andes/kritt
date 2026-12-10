@@ -1,0 +1,42 @@
+{
+  "id": "present-whole-case",
+  "lang": "en",
+  "board": "en",
+  "title": "Present the whole case at Myrvik Havn (fictional)",
+  "industry": "Municipal harbour, fictional",
+  "duration_s": 186,
+  "surface": "live",
+  "audio": "silent",
+  "note": "Fictional. No real client, no prices.",
+  "fictional": "Invented companies and people. Harbor is the seller. No real client and no prices.",
+  "blurb": "A short follow-on. The seller walks the Present window phase by phase, then Whole case, including a gap, Hide, Pause and Blank.",
+  "voices": {
+    "sigrid": {
+      "name": "Sigrid Holm",
+      "side": "seller",
+      "title": "Facilitator, Harbor",
+      "eleven_voice": "Alice - Clear, Engaging Educator",
+      "eleven_voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+    },
+    "eline": {
+      "name": "Eline Voss",
+      "side": "client",
+      "title": "Harbour director, Myrvik Havn",
+      "eleven_voice": "Laura - Calm Warm British female",
+      "eleven_voice_id": "nLLW6LkVhmOg5RTpbnYS"
+    },
+    "petter": {
+      "name": "Petter Aune",
+      "side": "client",
+      "title": "Operations lead, Myrvik Havn",
+      "eleven_voice": "Archer - Conversational",
+      "eleven_voice_id": "Fahco4VZzobUeiPqni1S"
+    }
+  },
+  "tts": {
+    "provider": "ElevenLabs",
+    "model": "eleven_multilingual_v2",
+    "status": "voiced",
+    "command": "ELEVENLABS_API_KEY=… npx tsx scripts/voice-demos.ts"
+  }
+}

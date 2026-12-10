@@ -1,0 +1,24 @@
+# id: atelier
+# lang: nb
+# title: Atelier Nord
+# Fictional role-play. Not a real client.
+
+[0.0-5.8] client-1: Ja, det er greit at samtalen skrives ned slik at vi kan bygge planen sammen.
+[6.2-11.4] seller: Takk. Hva vil dere ha oppnådd før jul?
+[12.0-20.5] client-1: Vi vil ha tretti prosent mer omsetning i desember enn i fjor.
+[21.0-27.4] client-1: Det er målet vi ga oss selv i høst.
+[28.0-38.2] client-1: I dag finner ikke kundene butikken på nett før de allerede står i gata.
+[38.8-44.0] client-1: Vi taper salg hver uke.
+[44.6-56.0] client-1: Roten er at bildene og prisene ligger i en mappe, ikke i en butikk som kan bestilles.
+[56.6-64.8] client-1: Det koster oss omtrent førti tusen kroner i desember alene.
+[65.4-78.0] client-1: En god løsning må vise varene på mobil og la kunden betale der, uten at jeg må svare hele kvelden.
+[78.6-88.5] seller: Så målet er tretti prosent mer i desember, og det som står i veien er at kundene ikke finner butikken på nett. Stemmer det?
+[89.0-92.2] client-1: Ja, det stemmer.
+[92.8-106.0] client-1: Hvis desember blir som i fjor, mister vi den førti tusen igjen, og jeg jobber kveldene i stedet for å være hjemme med ungene.
+[106.6-114.2] client-1: Jeg bestemmer innkjøp under femti tusen.
+[114.8-123.5] client-1: Mannen min eier lokalet, men han blander seg ikke i driften.
+[124.0-130.4] client-1: Jeg vil gjerne ha ham med på ett møte likevel.
+[131.0-144.0] client-1: Jeg kan sende tallene fra i fjor på fredag, og vi kan møtes igjen tirsdag den tolvte for å se et utkast.
+[144.6-154.0] client-1: Jeg er usikker på om vi rekker det før jul hvis oppsettet tar mer enn to uker.
+[154.6-164.5] seller: Det vi gjør annerledes er at butikken står klar på deres eget navn, og dere eier kundelisten.
+[165.0-171.2] client-1: Ja, det er det jeg vil ha. Ikke enda en portal.

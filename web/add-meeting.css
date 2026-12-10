@@ -1,0 +1,21 @@
+/* The company and deal picker, and the Add a meeting dialog. Loaded by the pages that mount the picker and by add-meeting.js. */
+.intake { max-width: 880px; margin: 0 auto; } .intake fieldset { border: 1px solid var(--line); border-radius: var(--r-card); margin: 0 0 12px; padding: 10px 14px 14px; background: var(--surface); }
+.intake legend { font-weight: 600; padding: 0 6px; } .intake label { display: grid; gap: 4px; margin: 8px 0; } .intake .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 12px; }
+.hits { display: grid; gap: 4px; margin-top: 4px; } .hits button { text-align: left; } .picked { color: var(--done); margin: 4px 0; }
+.spk { display: grid; grid-template-columns: minmax(120px, 1fr) 110px minmax(110px, 1fr) minmax(110px, 1fr); gap: 6px 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.progress { display: grid; gap: 6px; } .progress .tbar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; } .progress i { display: block; height: 100%; width: 30%; background: var(--pine); animation: slide 1.4s ease-in-out infinite; }
+@keyframes slide { 0% { margin-left: 0 } 50% { margin-left: 70% } 100% { margin-left: 0 } }
+.warnbox { border: 1px solid var(--brass); background: var(--brass-soft); color: var(--brass-ink); border-radius: var(--r-control); padding: 8px 12px; margin: 8px 0; }
+.intake, .intake fieldset, .intake label, .grid2 > * { min-width: 0; }
+.intake input, .intake select, .intake textarea { width: 100%; }
+.intake input[type="checkbox"] { width: auto; }
+@media (max-width: 640px) { .spk { grid-template-columns: 1fr 1fr; } .spk > :first-child { grid-column: 1 / -1; } }
+/* Add a meeting */
+#addDlg { width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; padding: 16px 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-card); }
+#addDlg::backdrop { background: var(--scrim); }
+#addDlg h2 { margin: 0 0 4px; font: 600 var(--t-22)/1.25 var(--font-display); }
+#addDlg .seg2 { margin: 10px 0 4px; } #addDlg fieldset { margin: 10px 0 0; }
+#addDlg .intake { max-width: none; } #addDlg .intake label { margin: 6px 0; }
+#addDlg textarea { font: inherit; width: 100%; box-sizing: border-box; }
+#addDlg .dlgfoot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; } #addDlg .dlgfoot .btn-p { min-height: 44px; }
+#addDlg .samples { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }

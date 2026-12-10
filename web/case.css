@@ -1,0 +1,183 @@
+@import url("/case-signals.css");
+/* Business case page. Kritt S03 tokens from /s3/s3.css and the shared deal styles in deals.css. 390 px wide works: one column. */
+.tackle { margin: 6px 14px 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--brass); border-left-width: 3px; border-radius: var(--r-card); }
+.tackle h2 { margin: 0 0 8px; }
+.tackle ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.tackle .tx { margin: 2px 0; } .tackle .q { margin: 2px 0; color: var(--brass-ink); font-family: var(--font-display); font-style: italic; }
+.lvlink { font-size: 12px; color: var(--ink-3); text-decoration: none; } .lvlink:hover { color: var(--ink); }
+.level { margin: 0 14px 16px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+.level h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 6px 0 10px; font: 600 18px/1.25 var(--font-display); }
+.brow { margin: 0 0 12px; } .brow h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+.its { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.it { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 10px; padding: 8px 10px; }
+.it.confirmed { border-left-color: var(--done); } .it.hypothesis { border-left-color: var(--brass); } .it.contradicted { border-left-color: var(--danger); }
+.it .tx, .open { margin: 0; overflow-wrap: anywhere; } .open { display: flex; gap: 8px; align-items: center; }
+.srcs { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 4px; }
+.srcs blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--line-2); color: var(--ink-2); font-family: var(--font-display); font-style: italic; overflow-wrap: anywhere; }
+.src { font-size: 12px; } .src a { color: var(--ink-3); }
+.contra { margin: 6px 0 0; color: var(--danger); }
+.people2, .meetings { padding: 10px 14px; }
+.strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.strip li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.strip .care { flex-basis: 100%; font-size: 13px; color: var(--ink-2); } .roles { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.added { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.who { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.obj { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: var(--r-card); padding: 10px 12px; margin-bottom: 12px; }
+.obj.confirmed { border-left-color: var(--done); } .obj.hypothesis { border-left-color: var(--brass); } .obj.contradicted { border-left-color: var(--danger); }
+.obj .tx { margin: 0; font: 600 17px/1.3 var(--font-display); }
+.mcps, .coins { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mcp { border-left: 2px solid var(--line-2); padding-left: 12px; } .mcp h3 { margin: 0 0 2px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.coin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.side { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.side h5 { margin: 0 0 4px; font-size: 12px; font-weight: 500; color: var(--ink-3); display: flex; gap: 8px; align-items: center; }
+.side .tx { margin: 0 0 4px; overflow-wrap: anywhere; }
+.tablewrap { overflow-x: auto; }
+table.plan { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.plan th { text-align: left; font-size: 12px; font-weight: 600; color: var(--on-pine); background: var(--pine); padding: 8px 10px; }
+table.plan td { vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); } table.plan td .tx { margin: 0 0 4px; }
+.rowdetail { margin: 0 0 16px; padding-left: 10px; border-left: 2px solid var(--line-2); } .rowdetail h3 { margin: 0 0 8px; font-size: 15px; }
+@media (max-width: 760px) {
+  .coin { grid-template-columns: 1fr; }
+  table.plan { min-width: 0; } table.plan thead { display: none; } table.plan tr { display: block; border-bottom: 1px solid var(--line-2); padding: 6px 0; }
+  table.plan td { display: block; border: 0; padding: 4px 10px; } table.plan td::before { content: attr(data-h); display: block; font-size: 11px; color: var(--ink-3); }
+  .two { grid-template-columns: 1fr; }
+  .level, .tackle { margin-left: 12px; margin-right: 12px; }
+}
+/* Start meeting dialog */
+.modes { display: grid; gap: 8px; margin: 8px 0; } .modes label { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r-control); background: var(--surface-2); }
+.modes .hint { grid-column: 2; }
+#simopts .picks { display: grid; gap: 6px; margin: 8px 0; } #simopts .pick { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: var(--r-control); }
+#startDlg { width: min(520px, calc(100vw - 24px)); } #startGo { min-height: 44px; } .actions .btn-p, .actions .btn { min-height: 40px; }
+[hidden] { display: none !important; }
+
+.picker { display: grid; gap: 6px; margin: 6px 14px 14px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+.picker h2 { margin: 0; font: 600 15px/1.3 var(--font-display); }
+.picks { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+
+/* ---------- The Case page: header, tabs, panels (phase 2 of the one-tool plan) ---------- */
+/* station.css loads for the Practice panel and sets a smaller body size and tag size; the Case keeps the s3 scale. */
+html, body { font: 400 var(--t-15)/1.45 var(--font-ui); }
+.tag { font-size: var(--t-13); }
+.ph .stage select { padding: 3px 8px; }
+.ph .ph-actions { position: relative; }
+.ph .ph-actions #startDlg, #newDlg { color: var(--ink); }
+#newDlg label { display: grid; gap: 4px; min-width: min(380px, 80vw); } #newDlg input { width: 100%; }
+.tabs { max-width: var(--content-w); margin: 8px auto 0; padding: 0 14px; border-bottom: 1px solid var(--line); box-sizing: border-box; }
+.tabs [role="tablist"] { display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; }
+.tabs [role="tab"] { padding: 9px 14px; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; }
+.tabs [role="tab"]:hover { color: var(--ink); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--pine); }
+/* Tab groups (Prepare, Meet, Deliver, Close): a small label above each group, a thin rule between groups. */
+.tabs .tgroup { display: flex; flex-direction: column; flex: 0 0 auto; }
+.tabs .tgroup + .tgroup { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line); }
+.tabs .tg-label { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); padding: 6px 14px 0; }
+.tabs .tg-tabs { display: flex; gap: 2px; }
+.tabs .tgroup:has([aria-selected="true"]) .tg-label { color: var(--pine); }
+@media (max-width: 640px) { .tabs .tgroup + .tgroup { margin-left: 4px; padding-left: 4px; } .tabs [role="tab"] { padding: 8px 10px; } .tabs .tg-label { padding: 6px 10px 0; } }
+.panels { max-width: var(--content-w); margin: 0 auto; padding-top: 12px; box-sizing: border-box; }
+.panels .two { padding: 0; } .side-sec { margin: 0 14px 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+.msec, .psec { margin: 0 14px 16px; } .sechead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; } .sechead h2 { margin: 0; }
+.cnotes { margin: 8px 0; } .cnotes summary { cursor: pointer; color: var(--ink-2); }
+/* Coverage (moved from the deal page; renamed so station.css does not restyle it) */
+/* Meetings tab: collapsible read-only records */
+.recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+.rec > summary { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 10px 12px; cursor: pointer; list-style: none; }
+.rec > summary::-webkit-details-marker { display: none; } .rec > summary::before { content: "\25B8"; color: var(--ink-3); } .rec[open] > summary::before { content: "\25BE"; }
+.rec .rname { overflow-wrap: anywhere; }
+.recbody { padding: 0 14px 12px; display: grid; gap: 2px; } .recbody h4 { margin: 10px 0 4px; font-size: var(--t-13); font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.recbody p { margin: 0; } .recact { display: flex; gap: 8px; margin-top: 10px !important; }
+.sharein { width: min(420px, 100%); }
+.trans { margin-top: 10px; } .trans > summary { cursor: pointer; color: var(--ink-2); }
+.tlines { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 360px; overflow-y: auto; font-size: var(--t-13); } .tlines b { color: var(--ink-2); margin-right: 6px; }
+/* People tab */
+.people2 li { display: grid; gap: 4px; align-items: start; } .people2 .phead { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.people2 .care { margin: 0; font-size: var(--t-13); color: var(--ink-2); } .people2 .srcline { margin: 0; }
+/* Prep tab: three mounted sections share one column */
+.prepbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 14px 4px; }
+.prepbox { margin: 8px 14px 16px; }
+.prephost.ps { max-width: none; padding: 0 14px 12px; }
+.prephost + .prephost { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.prephost .savebar { position: sticky; bottom: 0; }
+.prephost .ps-embed.rh .rh-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+@media (max-width: 900px) { .prephost .ps-embed.rh .rh-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* The case tree: minimal boxes, a state mark, the owner, and a detail panel. Phone first. */
+.ct-wrap { margin: 8px 14px; }
+.ct-views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.ct, .ct ul { list-style: none; margin: 0; padding: 0; }
+.ct .ct-group { margin: 2px 0 0 10px; padding: 0 0 0 10px; border-left: 1px solid var(--line-2); display: grid; gap: 4px; }
+.ct .ct-group > .ct-item { position: relative; }
+.ct .ct-group > .ct-item::before { content: ""; position: absolute; left: -10px; top: 17px; width: 10px; border-top: 1px solid var(--line-2); }
+.ct-lv { display: block; font-size: 11px; color: var(--ink-3); margin: 0 0 1px 2px; letter-spacing: 0.02em; }
+.ct-item { margin: 0 0 4px; outline: none; }
+.ct-box { display: flex; align-items: center; gap: 8px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.ct-box:hover { border-color: var(--line-2); }
+.ct-item:focus-visible > .ct-box { outline: 2px solid var(--brass); outline-offset: 1px; }
+.ct-confirmed { border-left-color: var(--done); } .ct-heard { border-left-color: var(--brass); } .ct-contradicted { border-left-color: var(--danger); }
+.ct-focus { box-shadow: 0 0 0 2px var(--brass); }
+.ct-tw { flex: none; width: 22px; height: 22px; padding: 0; border: 0; background: none; color: var(--ink-3); cursor: pointer; font-size: 14px; line-height: 1; }
+.ct-nokids { cursor: default; }
+.ct-mk { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 11px; font-weight: 700; border: 1.5px solid currentColor; }
+.ct-m-confirmed { color: var(--done); } .ct-m-heard { color: var(--brass-ink); } .ct-m-contradicted { color: var(--danger); border-radius: 3px; }
+.ct-tx { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ct-own { display: block; font-size: 12px; color: var(--ink-3); }
+.ct-new { flex: none; font-size: 11px; padding: 1px 6px; border-radius: 99px; border: 1px solid currentColor; }
+.ct-new.ct-confirmed { color: var(--done); } .ct-new.ct-heard { color: var(--brass-ink); } .ct-new.ct-contradicted { color: var(--danger); }
+.ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ct-bucket { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--line-2); } .ct-bucket h3 { margin: 0 0 4px; font-size: 14px; }
+.ct-add { margin: 12px 0; } .ct-add form, .ct-dlg form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
+.ct-add label, .ct-dlg label { display: grid; gap: 2px; font-size: 12px; color: var(--ink-3); min-width: 0; } .ct-add input, .ct-add select, .ct-dlg input, .ct-dlg select { max-width: 100%; }
+.ct-dlg { width: min(520px, calc(100vw - 24px)); max-height: 86vh; overflow: auto; padding: 14px; border: 1px solid var(--line-2); border-radius: var(--r-card); background: var(--surface); color: var(--ink); }
+.ct-dlg::backdrop { background: rgba(0, 0, 0, 0.4); }
+.ct-dh { display: flex; justify-content: space-between; align-items: start; gap: 8px; } .ct-dh h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.ct-dlg h4 { margin: 12px 0 4px; font-size: 13px; color: var(--ink-3); } .ct-dlg .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+@media (max-width: 760px) { .ct .ct-group { margin-left: 4px; padding-left: 8px; } .ct .ct-group > .ct-item::before { left: -8px; width: 8px; } .ct-box { padding: 6px 8px; gap: 6px; } }
+
+/* The note box and the people line (web/case-notes.js). One compact control: a line that grows when it has focus. */
+.nb { margin: 10px 0; } .nb-row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.nb textarea { flex: 1 1 220px; min-width: 0; min-height: 40px; max-height: 40vh; resize: vertical; box-sizing: border-box; font-size: 16px; padding: 8px 10px; transition: min-height .12s ease; }
+.nb textarea:focus { min-height: 96px; }
+.nb .btn-p, .nb .nb-file { min-height: 40px; } .nb.drop textarea { outline: 2px dashed var(--brass, currentColor); }
+.nb-out { margin: 4px 0 0; } .nb-chip { margin: 4px 0 0; } .nb-choice { margin: 4px 0 0; }
+.nb-list li { margin: 8px 0; } .nb-text { margin: 2px 0 0; color: var(--ink-3); overflow-wrap: anywhere; }
+.np { margin: 8px 0; } .np summary { cursor: pointer; } .np li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: end; margin: 6px 0; }
+.np .f { display: grid; gap: 2px; margin: 0; } .np-add { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: end; margin-top: 8px; }
+.lv-note { padding-top: 0; padding-bottom: 0; } .msg.typed { border-style: dashed; }
+
+/* Phone: the note box is one compact row. The file button is a plus, the placeholder is short (case-notes.js), the answer sits under the row. */
+@media (max-width: 600px) {
+  .nb-row { flex-wrap: nowrap; gap: 6px; }
+  .nb textarea { flex: 1 1 0; min-width: 0; }
+  .nb .nb-file { flex: 0 0 auto; padding: 0 12px; } .nb .nb-fl { display: none; } .nb .nb-file::before { content: "+"; font-weight: 600; }
+  .nb .btn-p { flex: 0 0 auto; padding: 0 12px; white-space: nowrap; }
+}
+.nb-said { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .nb-said select { min-height: 32px; max-width: 100%; }
+
+/* The deal share block (web/case-share.js): who originated the deal and how its sale is shared. Compact, wraps on a phone. */
+.ds { margin: 10px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); min-width: 0; }
+.ds-h { margin: 0 0 4px; font-size: 14px; font-weight: 600; } .ds-origin { margin: 0 0 4px; overflow-wrap: anywhere; } .ds-changed { margin: 0 0 6px; }
+.ds-lines { display: grid; gap: 8px; margin: 8px 0; } .ds-line { padding: 8px 10px; border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 10px; min-width: 0; }
+.ds-line.is-void { opacity: 0.6; } .ds-line.is-void .ds-label { text-decoration: line-through; }
+.ds-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; } .ds-label { overflow-wrap: anywhere; } .ds-act { margin-left: auto; display: inline-flex; gap: 6px; }
+.ds-split { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 2px 12px; } .ds-note { margin: 4px 0 0; color: var(--ink-3); overflow-wrap: anywhere; } .ds-void { margin: 4px 0 0; }
+.ds-form { margin: 8px 0; } .ds-fields { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: end; } .ds-rest { display: contents; }
+.ds-form label.f { display: grid; gap: 2px; margin: 0; font-size: 12px; color: var(--ink-3); min-width: 0; } .ds-form input, .ds-form select { box-sizing: border-box; max-width: 100%; min-height: 40px; font-size: 16px; }
+.ds-form input[type=number] { width: 8.5em; } .ds-form input[name=label], .ds-form input[name=note], .ds-form input[name=reason], .ds-form input[name=originator_email] { width: min(22em, 100%); }
+.ds-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .ds-err { margin: 4px 0 0; }
+@media (max-width: 600px) { .ds { padding: 8px 10px; } .ds-act { margin-left: 0; } .ds-fields > label.f, .ds-rest > label.f { flex: 1 1 100%; } .ds-form input[name=label], .ds-form input[name=note], .ds-form input[name=reason], .ds-form input[name=originator_email], .ds-form input[type=number], .ds-form select { width: 100%; } }
+/* The owner's space control and the Steps list on the deal page (web/case-space.js, web/case-steps.js). */
+.spacepick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .spacepick select { max-width: 100%; }
+.steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; } .step { overflow-wrap: anywhere; } .step .when { color: var(--ink-3); margin-right: 6px; }
+
+/* The Workstreams tab (web/case-workstreams-model.js): one row per piece of work, proposals above them, one form to add or edit. */
+.ws-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; } .ws-row, .ws-prop { padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); min-width: 0; overflow-wrap: anywhere; }
+.ws-prop { border-left: 3px solid var(--line-2); } .ws-props { margin: 8px 0 14px; } .ws-props h3 { margin: 0 0 6px; font-size: 14px; }
+.ws-meta, .ws-next { margin-top: 2px; color: var(--ink-3); } .ws-meta .warn { color: var(--warn, #b45309); } .ws-act { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } .ws-act select { max-width: 100%; min-height: 36px; font-size: 16px; }
+.ws-form { display: grid; gap: 8px; margin: 8px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); } .ws-form label.f { display: grid; gap: 2px; font-size: 12px; color: var(--ink-3); min-width: 0; } .ws-form input, .ws-form select { box-sizing: border-box; max-width: 100%; min-height: 40px; font-size: 16px; }
+.ws-closed { margin-top: 12px; } .ws-closed > summary { cursor: pointer; } .ws-edit { margin-top: 8px; } .goalf input { width: min(34em, 100%); } .goalres { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+/* The History tab (web/case-history-model.js): one line per entry, newest first. */
+.hist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; } .hist-row { padding: 6px 10px; border-left: 3px solid var(--line-2); overflow-wrap: anywhere; } .hist-row .when { color: var(--ink-3); margin-right: 6px; }
+.hist-row[data-kind="meeting"] { border-left-color: var(--accent, #1f4d40); } .hist-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+/* The top line of the Case page (web/case-topline-model.js): the next meeting and its goal, the next workstream due. */
+.topline { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0; padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .topline .tl-k { color: var(--ink-3); } .topline .warn { color: var(--warn, #b45309); }

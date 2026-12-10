@@ -1,0 +1,16 @@
+{
+  "space_id": "sample-beta",
+  "cursor": "WzIsMF0",
+  "changes": [
+    {
+      "id": "change-beta",
+      "at": "2026-12-04T00:00:01.000Z",
+      "kind": "kritt.deal.stage_changed",
+      "deal_id": "deal-beta",
+      "deal_name": "Beta Eksempel AS",
+      "from_stage": "DISCOVERY",
+      "to_stage": "REVIEW"
+    }
+  ],
+  "has_more": false
+}

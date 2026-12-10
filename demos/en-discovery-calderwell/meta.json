@@ -1,0 +1,49 @@
+{
+  "id": "en-discovery-calderwell",
+  "lang": "en",
+  "board": "en",
+  "title": "Discovery call with Calderwell Clinics (fictional)",
+  "industry": "Day-surgery clinics, fictional",
+  "duration_s": 330,
+  "surface": "live",
+  "audio": "silent",
+  "note": "Fictional. No real client, no prices.",
+  "fictional": "Invented companies and people. Harbor is the seller. No real client and no prices.",
+  "blurb": "Four voices, two Harbor and two Calderwell. Names and sides are labelled. The case fills in live: Confirmed against Hypothesis, and Fit, Value, Power, Plan.",
+  "voices": {
+    "mara": {
+      "name": "Mara Ellison",
+      "side": "seller",
+      "title": "Account lead, Harbor",
+      "eleven_voice": "Mel - Warm, Professional, Educational, Informative",
+      "eleven_voice_id": "S4nguEX1VTAu3fNbnGzT"
+    },
+    "jon": {
+      "name": "Jon Park",
+      "side": "seller",
+      "title": "Clinic operations, Harbor",
+      "eleven_voice": "Chris - Charming, Down-to-Earth",
+      "eleven_voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    "helen": {
+      "name": "Helen Crowe",
+      "side": "client",
+      "title": "Chief operating officer, Calderwell Clinics",
+      "eleven_voice": "Ria - Studio Quality",
+      "eleven_voice_id": "nVNTDFWUnYkCOXkCfwNc"
+    },
+    "adeel": {
+      "name": "Adeel Rahman",
+      "side": "client",
+      "title": "Head of clinic operations, Calderwell Clinics",
+      "eleven_voice": "Eric - Smooth, Trustworthy",
+      "eleven_voice_id": "cjVigY5qzO86Huf0OWal"
+    }
+  },
+  "tts": {
+    "provider": "ElevenLabs",
+    "model": "eleven_multilingual_v2",
+    "status": "voiced",
+    "command": "ELEVENLABS_API_KEY=… npx tsx scripts/voice-demos.ts"
+  }
+}

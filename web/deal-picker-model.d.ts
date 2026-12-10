@@ -1,0 +1,3 @@
+export const NEW_DEAL_STAGES: string[];
+export function pickerBody(s: { ws: string; company: { id?: string; name?: string; domain?: string; isNew?: boolean } | null }, form: { deal?: string; name?: string; stage?: string; amount?: string; currency?: string; close?: string }): Record<string, unknown>;
+export function dealSpec(s: { ws: string; company: { id?: string; name?: string; domain?: string; isNew?: boolean } | null }, form: { deal?: string; name?: string; stage?: string; amount?: string; currency?: string; close?: string }): { workspace: string; company: Record<string, unknown>; deal: Record<string, unknown> };

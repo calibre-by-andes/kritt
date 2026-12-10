@@ -1,0 +1,22 @@
+# id: en-discovery-calderwell
+# lang: en
+# title: Discovery call with Calderwell Clinics (fictional)
+
+[0.0-8.6] mara: Helen, Adeel, thank you. I am Mara Ellison from Harbor, and Jon Park is with me. May we keep a written note of this call?
+[11.0-13.1] helen: Yes, a note is fine.
+[22.0-26.1] mara: I look after the account. Jon sits with clinic operations.
+[35.8-40.9] jon: Jon Park. I will mostly listen until we get to how a ward actually runs.
+[49.5-54.1] helen: Helen Crowe. I am chief operating officer for Calderwell Clinics.
+[63.3-68.4] adeel: Adeel Rahman. I run clinic operations, the wards and the recovery rooms.
+[77.0-86.2] mara: We drafted an objective from your public report. It stays a hypothesis until you say it. Helen, what does this year have to show?
+[103.4-109.3] helen: Every day-surgery patient is home the same day, and the waiting list stops growing.
+[129.8-135.9] adeel: The recovery rooms have to turn around faster between cases, or the list never moves.
+[156.2-158.9] mara: What makes that turnaround hard today?
+[182.6-189.0] adeel: Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.
+[209.0-215.2] jon: One recovery note the ward and the clinic both see. That is our reading, not yours yet.
+[231.0-237.4] adeel: A fix has to work on the ward screens we already have. Staff will not learn another login.
+[253.0-259.6] helen: The median wait in recovery is forty minutes. Fifteen minutes would clear the list pressure.
+[275.0-279.6] mara: Who signs a change like this, and who else has to be in the room?
+[288.8-295.5] helen: I recommend, but the clinical board signs. Doctor Shah chairs it, and she is not on this call.
+[302.5-312.1] mara: Then the useful next step is a ward, not a proposal. What if Jon sits with Adeel on one ward, and you introduce Doctor Shah after that?
+[316.3-322.5] helen: Jon visits one ward with Adeel next Tuesday, and I introduce Doctor Shah the week after.

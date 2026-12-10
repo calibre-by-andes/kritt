@@ -1,0 +1,44 @@
+/* Spaces: the top-bar switcher, the New space dialog and the /spaces page. Tokens come from /s3/s3.css (loaded first). */
+.bar.topnav .spaces { position: relative; }
+.bar.topnav .spaces > .sp-btn { padding: 5px 10px; color: var(--ink); border: 1px solid var(--line-2); display: inline-flex; align-items: baseline; gap: 6px; max-width: 26ch; font: inherit; cursor: pointer; }
+.bar.topnav .spaces > .sp-btn::after { content: "\25BE"; font-size: 11px; opacity: .7; }
+.bar.topnav .spaces .sp-cur { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.bar.topnav .spaces .sp-sfx { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+.bar.topnav .spaces .sp-menu { z-index: 30; left: 0; right: auto; min-width: 260px; max-width: min(92vw, 360px); }
+.sp-menu[hidden] { display: none; }
+.sp-group { display: block; padding: 8px 10px 2px; font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.sp-menu [role="group"] + [role="group"] { border-top: 1px solid var(--line); margin-top: 4px; }
+.sp-menu button, .sp-menu a { display: flex; align-items: center; gap: 6px; width: 100%; text-align: start; background: transparent; border: 0; padding: 8px 10px; font: inherit; color: var(--ink); cursor: pointer; text-decoration: none; min-height: 40px; box-sizing: border-box; border-radius: var(--r-control); }
+.sp-menu button:hover, .sp-menu a:hover { background: var(--surface-2); }
+.sp-menu [aria-current="true"] { background: var(--pine-soft); }
+.sp-menu :where(a, button):focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.sp-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-chip { font: 600 11px var(--font-mono); border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 1px 7px; color: var(--ink-2); white-space: nowrap; }
+.sp-role { font-size: 12px; color: var(--ink-3); }
+.sp-empty { padding: 8px 10px; color: var(--ink-2); margin: 0; }
+.sp-foot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+#spaceDlg { border: 1px solid var(--line-2); border-radius: var(--r-card, 10px); background: var(--paper); color: var(--ink); padding: 18px; width: min(440px, calc(100vw - 32px)); }
+#spaceDlg::backdrop { background: rgb(0 0 0 / 0.35); }
+.sp-form { display: grid; gap: 12px; }
+.sp-form h2 { margin: 0; font: 600 20px var(--font-display); }
+.sp-form label { display: grid; gap: 4px; } .sp-form label span { font-weight: 600; font-size: 13px; }
+.sp-form input, .sp-form select { font: inherit; padding: 9px 10px; min-height: 44px; border: 1px solid var(--line-2); border-radius: var(--r-control); background: var(--surface); color: var(--ink); box-sizing: border-box; width: 100%; }
+.sp-form small { color: var(--ink-3); }
+.sp-form .dlgfoot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; } .sp-form .dlgfoot button { min-height: 44px; }
+/* The /spaces page */
+.spaces-page { max-width: var(--content-w, 860px); margin: 0 auto; padding: 8px 14px 16px; display: grid; gap: 16px; box-sizing: border-box; }
+
+.sp-card { border: 1px solid var(--line-2); border-radius: var(--r-card, 10px); background: var(--surface); padding: 14px; display: grid; gap: 10px; }
+.sp-card.archived { opacity: 0.8; border-style: dashed; }
+.sp-card:target { box-shadow: 0 0 0 2px var(--brass); }
+.sp-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .sp-head h2 { margin: 0; font: 600 18px var(--font-display); flex: 1 1 160px; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 8px; } .sp-actions :where(button, select, input) { min-height: 40px; font: inherit; }
+.sp-actions input, .sp-actions select, .sp-members select, .sp-members input { padding: 6px 8px; border: 1px solid var(--line-2); border-radius: var(--r-control); background: var(--surface); color: var(--ink); box-sizing: border-box; }
+.sp-members { display: grid; gap: 6px; } .sp-members h3 { margin: 4px 0 0; font-size: 15px; }
+.sp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; } .sp-row .who { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; } .sp-row .who small { display: block; color: var(--ink-3); }
+.sp-add { display: flex; flex-wrap: wrap; gap: 8px; } .sp-add input { flex: 1 1 220px; min-width: 0; }
+.sp-note { color: var(--ink-2); min-height: 1.2em; margin: 0; }
+.spaces-page button, .sp-form button { font: inherit; cursor: pointer; }
+.spaces-page .btn-q, .sp-form .btn-q { background: transparent; color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-control); padding: 6px 12px; }
+.spaces-page :where(a, button, input, select):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 700px) { .bar.topnav { position: relative; } .bar.topnav .spaces { position: static; } .bar.topnav .spaces > .sp-btn { max-width: 22ch; } .bar.topnav .spaces .sp-menu { left: 14px; right: 14px; min-width: 0; max-width: none; } .spaces-page { padding: 12px; } }

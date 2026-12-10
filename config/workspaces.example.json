@@ -1,0 +1,16 @@
+{
+  "workspaces": [
+    {
+      "id": "harbor",
+      "name": "Harbor Advisory (fictional)",
+      "features": ["research", "signals"],
+      "ownDomains": ["harbor-advisory.example"]
+    },
+    {
+      "id": "summit",
+      "name": "Summit Works (fictional)",
+      "features": [],
+      "ownDomains": ["summit-works.example"]
+    }
+  ]
+}

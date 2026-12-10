@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Kritt · Guided demo</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/s3/s3.css" />
+    <link rel="stylesheet" href="/case.css" />
+    <link rel="stylesheet" href="/live.css" />
+    <link rel="stylesheet" href="/present.css" />
+    <link rel="stylesheet" href="/demo.css" />
+  </head>
+  <body>
+    <header class="dbar">
+      <a class="mark" href="/demo">Kritt</a>
+      <span class="badge" id="badge">Fictional demo</span>
+      <h1 id="dtitle">Guided demo</h1>
+      <span class="spacer"></span>
+      <span class="dlang" id="dlang"></span>
+    </header>
+
+    <main id="listview" class="listview" hidden>
+      <h2>Guided demos</h2>
+      <p class="lead">A fictional meeting replays while the live screen fills in: the business case, Say next, and the Present window. Short captions explain each feature as it lights up. Nothing here is a real customer, and no AI or speech service runs while you watch.</p>
+      <ul id="demolist" class="demolist"></ul>
+    </main>
+
+    <div id="player" class="layout" hidden>
+      <div class="livedemo">
+        <header class="lv-head pad">
+          <p class="crumb"><span class="chip" id="mtype"></span> <span class="hint" id="company"></span></p>
+          <h2 id="dealtitle"></h2>
+        </header>
+        <section class="pulse pad" id="pulse" aria-label="Meeting pulse">
+          <div class="pv-top"><div class="timer"><span id="clock" class="clock" dir="ltr" aria-label="Meeting clock">00:00</span></div></div>
+          <div id="pulsebar"></div>
+        </section>
+        <div class="lv-grid">
+          <section class="pane" id="say" aria-label="Say next">
+            <h2 id="sayh">Say next</h2>
+            <div id="saybox" class="saybox"></div>
+            <h3 class="sub" id="stillh">Still to ask</h3>
+            <div id="tackle"></div>
+          </section>
+          <section class="pane" id="casepane" aria-label="Business case">
+            <h2 id="caseh">Business case</h2>
+            <div id="casebox"></div>
+          </section>
+          <section class="pane" id="txpane">
+            <h2 id="hTr">Transcript</h2>
+            <div id="log" class="log" role="log" tabindex="0"></div>
+          </section>
+        </div>
+      </div>
+      <aside class="present-col">
+        <p class="present-kicker" id="presentkicker">Present window</p>
+        <div id="present" class="present-frame" data-brand="harbor"></div>
+      </aside>
+    </div>
+
+    <div id="callout" class="callout" role="status" aria-live="polite" hidden>
+      <button type="button" class="cx" id="cx" aria-label="Dismiss caption">&times;</button>
+      <b id="cTitle"></b>
+      <p id="cBody"></p>
+      <div id="cEn" class="en" dir="ltr" lang="en"><b></b><p></p></div>
+    </div>
+
+    <div id="start" class="start" hidden>
+      <div class="card">
+        <h2 id="sTitle"></h2>
+        <p id="sMeta" class="meta"></p>
+        <ul>
+          <li id="sHear">You hear a fictional meeting while the Kritt screen fills in at the same moments.</li>
+          <li>Captions point at what changed. Use Space to pause, and the arrow keys to jump between moments.</li>
+        </ul>
+        <button type="button" id="sGo" class="btn-p big">Play the demo</button>
+      </div>
+    </div>
+
+    <nav class="controls" id="controls" aria-label="Demo controls" hidden>
+      <div class="row1">
+        <input id="scrub" type="range" min="0" max="1000" step="100" value="0" aria-label="Position" />
+        <span id="time" class="time" dir="ltr">0:00 / 0:00</span>
+      </div>
+      <div class="row2">
+        <button type="button" id="prev" aria-label="Previous moment" title="Previous moment (Left arrow)">&#9198;<span>Prev</span></button>
+        <button type="button" id="play" class="btn-p" aria-label="Play" title="Play or pause (Space)">&#9654;<span>Play</span></button>
+        <button type="button" id="next" aria-label="Next moment" title="Next moment (Right arrow)">&#9197;<span>Next</span></button>
+        <button type="button" id="speed" aria-label="Speed" title="Playback speed">1&times;</button>
+        <button type="button" id="capt" aria-pressed="true" title="Show or hide captions">Captions: on</button>
+      </div>
+    </nav>
+    <p id="msg" class="msg" role="alert" hidden></p>
+    <audio id="audio" preload="auto"></audio>
+    <script src="/demo.js" type="module"></script>
+  </body>
+</html>

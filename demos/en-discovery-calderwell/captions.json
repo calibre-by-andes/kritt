@@ -1,0 +1,38 @@
+[
+  {
+    "t_ms": 22000,
+    "title": "Four voices, named and sided",
+    "body": "Each line is labelled with the person's name and a side: Our side or Client. Mara and Jon are Harbor. Helen and Adeel are Calderwell.",
+    "target": "#log"
+  },
+  {
+    "t_ms": 77000,
+    "title": "Hypothesis, then confirmed",
+    "body": "The case opens on our draft. When Helen says the objective in her own words, that line flips to Confirmed. Adeel's priority does the same. A seller's sentence never does.",
+    "target": "#casepane"
+  },
+  {
+    "t_ms": 231000,
+    "title": "Fit moves on his words",
+    "body": "Adeel said what a fix must do. Fit can rise. Jon's line about one shared note stays a hypothesis, so the projector shows it dashed.",
+    "target": "#casepane .qstrip"
+  },
+  {
+    "t_ms": 253000,
+    "title": "Value, in her number",
+    "body": "Helen named the wait, from forty minutes toward fifteen. Value moves. There is still no price anywhere in the case.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 288800,
+    "title": "Power, still the weak one",
+    "body": "Helen confirmed that the clinical board signs, and that Doctor Shah is not here. Power moves, and it stays the weakest of the four until she has spoken.",
+    "target": "#casepane .qs.weak"
+  },
+  {
+    "t_ms": 316300,
+    "title": "Plan, with owners",
+    "body": "The next step is confirmed: Jon with Adeel next Tuesday, then Doctor Shah. Say next closes on that, and does not keep selling.",
+    "target": "#say"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "t_ms": 0,
+    "title": "Si det neste",
+    "body": "Coachen foreslår én setning, på norsk, ut fra saken. Den byttes ut etter hvert som samtalen går. Ingenting her kaller en modell mens du ser på.",
+    "target": "#say",
+    "en": {
+      "title": "Say next",
+      "body": "The coach offers one line, in Norwegian, from the case. It changes as the call goes. Nothing calls a model while you watch."
+    }
+  },
+  {
+    "t_ms": 70000,
+    "title": "Hypotese på tavlen",
+    "body": "Utkastet kommer fra forberedelsen. Det blir ikke bekreftet før Torleif sier det med egne ord.",
+    "target": "#casepane",
+    "en": {
+      "title": "Hypothesis on the board",
+      "body": "The draft comes from prep. It is not confirmed until Torleif says it himself."
+    }
+  },
+  {
+    "t_ms": 94000,
+    "title": "Bekreftet med hans ord",
+    "body": "Torleif sa målet rett ut. Punktet blir bekreftet. Et nikk ville ikke holdt.",
+    "target": "#casepane",
+    "en": {
+      "title": "Confirmed in his words",
+      "body": "Torleif stated the objective plainly, so it is confirmed. A nod would not have done it."
+    }
+  },
+  {
+    "t_ms": 230000,
+    "title": "Fit, Value, Power og Plan",
+    "body": "De fire poengene ligger på tavlen, med engelske navn, som i produktet. De kan ikke løpe foran det han har sagt. Skjemaet mitt er fortsatt en hypotese.",
+    "target": "#casepane .qstrip",
+    "en": {
+      "title": "Fit, Value, Power and Plan",
+      "body": "The four scores sit on the board, with the product's English names. They cannot run ahead of what he said. Ingrid's form is still a hypothesis."
+    }
+  },
+  {
+    "t_ms": 287500,
+    "title": "Puls og neste steg",
+    "body": "Klokken er et vanlig oppstartsmøte på tretti minutter, presset sammen. Neste steg er bekreftet, med eier og dag.",
+    "target": "#pulse",
+    "en": {
+      "title": "Pulse and the next step",
+      "body": "The clock is a normal thirty minute kickoff, compressed. The next step is confirmed, with an owner and a day."
+    }
+  }
+]

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kritt privacy notice</title>
+    <link rel="stylesheet" href="/s3/s3.css" />
+    <link rel="stylesheet" href="/s3/public.css" />
+  </head>
+  <body>
+    <main class="list privacy">
+      <p><a class="mark" href="/">Kritt <span>whiteboard</span></a></p>
+      <div class="panel">
+        <h1>Privacy notice</h1>
+        <p class="hint">Version 2026-11-18. If this notice changes in a way that matters, you will be asked to accept it again.</p>
+
+        <h2>What Kritt is</h2>
+        <p>Kritt is a private whiteboard for sales conversations. It turns a conversation into text and notes on a board. Access is by invitation: you sign in with your OIDC identity, ask for access, and the owner of this Kritt server approves or declines each request by hand.</p>
+
+        <h2>What Kritt stores</h2>
+        <ul class="plain">
+          <li><strong>Your account:</strong> your name, email address and an identifier from OIDC identity, your access status, when you signed in, and when you accepted this notice.</li>
+          <li><strong>Boards and notes:</strong> the boards you create, the notes on them, and a history of every change.</li>
+          <li><strong>Transcripts:</strong> the text of what was said in a session, with times and speaker labels.</li>
+          <li><strong>Consent records:</strong> for each session, whether you recorded that the client said yes or no, and the line where they said it, if it was heard.</li>
+          <li><strong>Audio:</strong> not stored, unless you tick “Keep audio 7 days” for a session. Then the recording is kept for 7 days and deleted automatically.</li>
+          <li><strong>Share links, bot tokens and assistant connections:</strong> links you create to show a board to a client, bot tokens and assistant access tokens (stored only as a hash), and a short log of assistant calls (no content).</li>
+          <li><strong>Cookies:</strong> one sign-in cookie, and one short-lived cookie during sign-in. No analytics or advertising cookies.</li>
+        </ul>
+
+        <h2>Where it is stored</h2>
+        <p>Where the operator of this Kritt server hosts it. Operators: state the hosting location and region here before you host Kritt for other people.</p>
+        <p>Meeting notes you send to your CRM are stored in your company's Twenty workspace, hosted by the operator of this Kritt server.</p>
+
+        <h2>Other services that receive data</h2>
+        <ul class="plain">
+          <li><strong>OpenID Connect identity provider</strong> (set by the operator) signs you in and tells Kritt your name, email and identifier.</li>
+          <li><strong>Anthropic API</strong> (United States) receives transcript text and the notes on the board, to draft and update board notes.</li>
+          <li><strong>Microsoft Azure AI Speech</strong> (Sweden Central) receives audio, to turn speech into text.</li>
+          <li><strong>ElevenLabs Scribe</strong> (United States by default) is the backup: it receives audio only if Azure AI Speech fails, for the rest of that session or that recording.</li>
+        </ul>
+        <p>Prep documents you upload are stored with the board; their text is sent to the Anthropic API (US) to draft talking points.</p>
+        <p>Documents you add to a meeting prep case are stored with the deal; their text is sent to the Anthropic API (US) to build the case.</p>
+        <p>Karaoke scripts and rehearsals are written and played from the case model only: its text is sent to the Anthropic API (US), and so are the rehearsal lines you type. A rehearsal runs on a practice board that is never sent to a CRM.</p>
+        <p>If you connect Kritt to an AI assistant (for example Claude or ChatGPT), the data you let it read is sent to that assistant's provider under your account with them. Kritt records each assistant call (which assistant, which tool, which board and when, never the content) and shows the last 20 on your account page. You can disconnect an assistant there at any time. Assistants cannot read transcripts unless you switch that on.</p>
+        <p>Audio is sent for transcription only after you record in Kritt that the client said yes. If the client says no, nothing is recorded and you type notes instead. Anthropic, Microsoft and ElevenLabs handle this data under their own terms and may keep it for a limited time. For example, Anthropic's standard API terms delete inputs and outputs within 30 days. Zero-retention options with these services are not switched on for Kritt.</p>
+
+        <h2>Who can see your data</h2>
+        <p>Only you see your boards, sessions, transcripts, audio and notes. Other users of this Kritt server cannot. A client sees only the lines you choose to share, through a share link you create and can revoke. The owner of the server can see the list of accounts, their access status and how many boards each has, and can approve, decline or revoke access.</p>
+
+        <h2>How long it is kept</h2>
+        <ul class="plain">
+          <li>Boards, notes and transcripts: until you delete the board or your account.</li>
+          <li>Audio kept with the 7-day option: 7 days.</li>
+          <li>Sign-in sessions: 14 days, or until you sign out.</li>
+          <li>If your access is revoked, you are signed out and your bot tokens are removed. Your data stays until you delete it.</li>
+        </ul>
+
+        <h2>Your rights</h2>
+        <ul class="plain">
+          <li><strong>Download:</strong> on the “Your data” page you can download everything Kritt holds about you as a zip file.</li>
+          <li><strong>Delete:</strong> on the same page you can delete your account and all your data. This removes it from the Kritt database and deletes any kept audio files at once. You can also delete a single board.</li>
+          <li>You can also ask for access to, correction of, or deletion of your data by email.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>Questions or requests: <a href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+    </main>
+  </body>
+</html>

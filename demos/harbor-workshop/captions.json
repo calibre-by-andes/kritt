@@ -1,0 +1,44 @@
+[
+  {
+    "t_ms": 0,
+    "title": "Say next",
+    "body": "The coach offers one line for this moment. It is seeded from the case, and it changes as the room talks. Nothing here calls a model while you watch.",
+    "target": "#say"
+  },
+  {
+    "t_ms": 19200,
+    "title": "A hypothesis, from prep",
+    "body": "The dashed line is ours, from the prep notes. It is not confirmed. Only Eline's own words can make it solid.",
+    "target": "#casepane"
+  },
+  {
+    "t_ms": 28800,
+    "title": "Confirmed, in her words",
+    "body": "Eline said it plainly, so the objective turns solid. A nod from the room would not have done that.",
+    "target": "#casepane"
+  },
+  {
+    "t_ms": 76800,
+    "title": "The 75 minute plan",
+    "body": "This replay is about six minutes. The bar is the real workshop plan, compressed: objective, priorities, challenges, value, then the plan.",
+    "target": "#pulse"
+  },
+  {
+    "t_ms": 125600,
+    "title": "Present, for the room",
+    "body": "Present is the second screen. It shows this phase only, in their words. A draft asks 'is this right?'. Power, scores and prices stay off it.",
+    "target": "#present"
+  },
+  {
+    "t_ms": 261600,
+    "title": "Fit, Value, Power, Plan",
+    "body": "The four scores sit on the case. They cannot run ahead of the evidence: Fit and Value just moved, Power is still the weak one.",
+    "target": "#casepane .qstrip"
+  },
+  {
+    "t_ms": 333300,
+    "title": "Whole case",
+    "body": "Whole case stacks every phase. Empty phases would say 'Not heard yet'. Here the fault log and summer staffing are still drafts, shown dashed.",
+    "target": "#present .pr-whole"
+  }
+]

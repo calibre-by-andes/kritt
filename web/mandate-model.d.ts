@@ -1,0 +1,14 @@
+export const DAYS: string[];
+export function linesOf(text: string): string[];
+export function textOf(list: string[]): string;
+export function blankNo(): { kind: string; value: string; reason: string };
+export function blankRule(): { text: string; reason: string };
+export function blankIntent(): { line: string; example: string };
+export function blankStop(): { name: string; until: string; reason: string };
+export function blankYes(): { kind: string; values: string };
+export function blankRoutine(): { id: string; kind: string; label: string; target: number; period: string; days: number[]; cap: string | number };
+export function floorState(floor: any): any;
+export function floorPayload(state: any): any;
+export function laneState(lane: any): any;
+export function lanePayload(state: any): any;
+export function daysText(days: number[]): string;

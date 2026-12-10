@@ -1,0 +1,20 @@
+# id: nb-kickoff-fjellbro
+# lang: nb
+# title: Oppstartsmøte med Fjellbro Meieri (fiktivt)
+
+[0.0-7.3] ingrid: Hei Torleif, Ingrid i Harbor. Takk for at du tok deg tid. Er det greit at jeg noterer mens vi snakker?
+[10.0-12.6] torleif: Ja, det er helt greit at du noterer.
+[20.0-25.0] ingrid: Jeg er rådgiver i Harbor. Du er daglig leder på Fjellbro, stemmer det?
+[45.0-49.9] torleif: Ja. Torleif Moen, daglig leder. Vi yster, og vi har for mange stopp.
+[70.0-79.1] ingrid: Jeg har et utkast til mål fra det dere har sagt offentlig. Det er en hypotese til du sier det selv. Hva må være sant før påske?
+[94.0-97.6] torleif: Vi må ha færre uventede stopp i ysteriet før påske.
+[118.0-121.8] torleif: Skiftlederne må se feilen samme dag, ikke uken etter.
+[142.0-144.2] ingrid: Hva står i veien for det i dag?
+[166.0-170.7] torleif: Feilmeldingene ligger i en perm og i hodet på den som var på vakt.
+[190.0-196.2] ingrid: Ett skjema som begge skift fyller ut ved vaktskifte. Det er min lesning, ikke din ennå.
+[210.0-213.9] torleif: Det må virke på tavlen i ysteriet. Ingen ny innlogging.
+[230.0-235.4] torleif: Vi har rundt åtte uventede stopp i måneden. Tre ville vært et annet meieri.
+[250.0-252.4] ingrid: Hvem sier ja til en slik endring?
+[262.5-267.1] torleif: Jeg anbefaler, men styret sier ja. Styreleder er ikke med i dag.
+[275.0-282.7] ingrid: Da er neste steg en uke med meldinger, ikke et tilbud. Passer fredag, og et møte med skiftlederne etter det?
+[287.5-293.9] torleif: Jeg sender en uke med meldinger til Ingrid på fredag, og vi møtes igjen med skiftlederne.

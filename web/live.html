@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Kritt · Meeting</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b110d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kritt" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/s3/s3.css" />
+    <link rel="stylesheet" href="/nav.css" />
+    <link rel="stylesheet" href="/deals.css" />
+    <link rel="stylesheet" href="/station.css" />
+    <link rel="stylesheet" href="/case.css" />
+    <link rel="stylesheet" href="/live.css" />
+  </head>
+  <body>
+    <div id="app" aria-live="polite"><p class="hint pad">Opening the meeting…</p></div>
+    <dialog id="consentDlg">
+      <form method="dialog">
+        <p id="consentText"></p>
+        <label class="row"><input type="checkbox" id="consentBox" /> <span id="consentLabel">The client said yes.</span></label>
+        <div id="replayOpts" hidden>
+          <label class="row">Recording <input type="file" id="rfile" /></label>
+          <label class="row">Start at minute <input type="number" id="rfrom" value="0" min="0" step="1" /></label>
+          <label class="row">Minutes to play (0 = all) <input type="number" id="rlen" value="0" min="0" step="1" /></label>
+          <label class="row"><input type="checkbox" id="rhear" /> Play it out loud while it runs</label>
+        </div>
+        <menu><button value="cancel">Cancel</button> <button id="consentGo" value="ok">Start</button></menu>
+      </form>
+    </dialog>
+    <script src="/live.js" type="module"></script>
+  </body>
+</html>

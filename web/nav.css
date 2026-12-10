@@ -1,0 +1,41 @@
+/* Shared top bar: Deals, What we sell, workspace switch, Ask, Add a meeting, user menu. Tokens and buttons come from /s3/s3.css, which must load first. */
+.bar.topnav { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-height: 49px; padding: 10px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); color: var(--ink); z-index: 6; box-sizing: border-box; }
+.bar.topnav.nosticky { position: static; }
+.bar.topnav .mark { font: 600 20px var(--font-display); color: var(--ink); text-decoration: none; }
+.bar.topnav .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.bar.topnav .nav a { color: var(--ink-2); text-decoration: none; padding: 5px 10px; border-radius: var(--r-control); white-space: nowrap; }
+.bar.topnav .nav a:hover { color: var(--ink); background: var(--surface-2); }
+.bar.topnav .nav a[aria-current="page"] { background: var(--pine-soft); color: var(--ink); }
+.bar.topnav .navbadge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: var(--r-pill); background: var(--brass); color: var(--on-pine); font: 600 11px/18px var(--font-mono); text-align: center; }
+.bar.topnav .spacer { flex: 1; }
+.bar.topnav .btn-p[aria-current="page"] { box-shadow: 0 0 0 2px var(--brass); }
+.bar.topnav .navtoggle { display: none; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-control); padding: 5px 12px; font: inherit; cursor: pointer; margin-left: auto; }
+.bar.topnav :where(a, button):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .bar.topnav { gap: 6px 10px; padding: 8px 14px; position: static; }
+  .bar.topnav .nav { order: 5; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .bar.topnav .nav { gap: 2px; } .bar.topnav .nav a { padding: 5px 8px; }
+  .bar.topnav .spacer { display: none; }
+  .bar.topnav .btn-p { margin-left: auto; }
+  .bar.topnav.collapsible .nav, .bar.topnav.collapsible .spaces, .bar.topnav.collapsible .btn-p { display: none; }
+  .bar.topnav.collapsible .navtoggle { display: inline-block; }
+  .bar.topnav.collapsible.open .nav { display: flex; }
+  .bar.topnav.collapsible.open .spaces { display: block; }
+  .bar.topnav.collapsible.open .btn-p { display: inline-block; margin-left: 0; }
+}
+/* Ask Kritt: the top-bar button and the spend bar (also used on the Account page). The panel itself is in /ask.css. */
+.bar.topnav .askbtn { background: transparent; color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-control); padding: 5px 10px; font: inherit; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.bar.topnav .askbtn:hover { background: var(--surface-2); }
+.bar.topnav .askbtn kbd { font: 600 11px var(--font-mono); border: 1px solid var(--line-2); border-radius: 4px; padding: 0 5px; color: var(--ink-2); background: var(--surface-2); }
+@media (max-width: 700px) { .bar.topnav .askbtn { margin-left: auto; } .bar.topnav .askbtn kbd { display: none; } .bar.topnav .askbtn + .btn-p { margin-left: 0; } }
+.ask-bar { height: 6px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 6px 0; }
+.ask-bar i { display: block; height: 100%; background: var(--pine); }
+.ask-bar i.warn { background: var(--brass); }
+.ask-bar i.haiku_only, .ask-bar i.refused { background: var(--danger); }
+
+/* User menu: Account and Admin. The menu itself is the shared .menu from /s3/s3.css. */
+.bar.topnav .usermenu > summary { padding: 5px 10px; color: var(--ink); border: 1px solid var(--line-2); }
+.bar.topnav .usermenu > summary[aria-current="page"] { background: var(--pine-soft); }
+.bar.topnav .usermenu .menu { z-index: 30; }
+.bar.topnav .usermenu .navbadge { margin-left: 4px; }
+.bar.topnav .usermenu { margin-left: 0; }

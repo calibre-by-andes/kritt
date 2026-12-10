@@ -1,0 +1,12 @@
+node_modules
+data
+.git
+*.sqlite
+.env
+.env.*
+!.env.example
+
+# Not needed at runtime. docs/bot-skill.md is read by GET /api/skill (src/skill.ts), so it stays.
+tests
+docs/*
+!docs/bot-skill.md

@@ -1,0 +1,26 @@
+# id: harbor-workshop
+# lang: en
+# title: Harbor workshop at Myrvik Havn (fictional)
+
+[0.0-8.1] sigrid: Welcome to Myrvik. I am Sigrid from Harbor. Before we start, is it all right if a note-taker writes while we talk?
+[9.6-12.1] eline: Yes, that is fine. Please go ahead.
+[19.2-28.5] sigrid: Thank you. There is a draft objective on the screen, from your annual note. It is a hypothesis until you say it. Eline, what do you answer for this year?
+[28.8-34.5] eline: We need every berth turned around in a day, not three, before the summer season.
+[38.4-43.2] eline: Average stay is three days today, and it has to be one day by June.
+[48.0-52.9] sigrid: Petter, which programme has to succeed for that objective to be real?
+[76.8-81.2] petter: The crane programme has to succeed, or the ships wait anyway.
+[105.6-108.8] sigrid: What gets in the way of that programme today?
+[125.6-129.9] petter: We only find a crane fault when a ship is already alongside.
+[145.6-149.2] sigrid: Is there already something in motion against that?
+[165.6-173.1] petter: We have talked about one fault log the shift leads fill in at handover, but the leads have not agreed it.
+[185.6-190.8] sigrid: What must a fix do, in your words, for the shift lead to actually use it?
+[205.6-210.6] petter: A fix has to show the fault on the screen the shift lead already uses.
+[225.6-229.3] sigrid: What number would tell you the programme is working?
+[261.6-268.0] petter: Unplanned crane stops run at about six a month. Two a month would feel like a real change.
+[297.6-300.2] sigrid: Eline, who signs a change like this?
+[306.5-312.4] eline: I recommend the change, and the harbour board signs. The chair is not in this room.
+[315.4-318.9] sigrid: Then let us leave with a next step you both own.
+[324.3-330.9] eline: I will send the crane log sample by Friday, and Petter will bring the shift leads next time.
+[333.3-341.2] sigrid: I am putting the whole case on the screen, including the line that is still a draft. Tell us what is not right.
+[342.2-346.3] petter: The fault log is still a draft. Do not treat it as agreed.
+[351.1-355.9] eline: The rest is what we said. We have not really opened summer staffing.

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "three-questions",
+  "name": "Three questions (example)",
+  "version": "1.0.0",
+  "summary": "A deliberately tiny example: need, owner, next step. Copy it to start your own methodology.",
+  "license": "CC0-1.0",
+  "topics": [
+    {
+      "id": "need",
+      "title": { "en": "Need", "nb": "Behov" },
+      "opener": { "en": "What is the problem you want solved?", "nb": "Hva er problemet dere vil løse?" },
+      "checks": [
+        { "id": "pain", "label": { "en": "The problem, in their words", "nb": "Problemet, med deres ord" } },
+        { "id": "cost", "label": { "en": "What it costs them today", "nb": "Hva det koster dem i dag" } }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": { "en": "Owner", "nb": "Eier" },
+      "opener": { "en": "Who decides on something like this?", "nb": "Hvem bestemmer noe slikt?" },
+      "checks": [
+        { "id": "decider", "label": { "en": "Who decides and holds budget", "nb": "Hvem som bestemmer og har budsjett" } }
+      ]
+    },
+    {
+      "id": "next",
+      "title": { "en": "Next step", "nb": "Neste steg" },
+      "opener": { "en": "What is a natural next step, and when?", "nb": "Hva er et naturlig neste steg, og når?" },
+      "checks": [
+        { "id": "step", "label": { "en": "A next step with an owner and a date", "nb": "Neste steg med eier og dato" } }
+      ]
+    }
+  ],
+  "factors": [
+    { "key": "need", "label": "Need", "topic": "need", "tieRank": 3 },
+    { "key": "owner", "label": "Owner", "topic": "owner", "tieRank": 1 },
+    { "key": "next", "label": "Next step", "topic": "next", "tieRank": 2 }
+  ]
+}

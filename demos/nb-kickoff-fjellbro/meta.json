@@ -1,0 +1,35 @@
+{
+  "id": "nb-kickoff-fjellbro",
+  "lang": "nb",
+  "board": "nb",
+  "title": "Oppstartsmøte med Fjellbro Meieri (fiktivt)",
+  "industry": "Meieri, fiktivt",
+  "duration_s": 300,
+  "surface": "live",
+  "audio": "silent",
+  "note": "Fictional. No real client, no prices.",
+  "fictional": "Invented companies and people. Harbor is the seller. No real client and no prices.",
+  "blurb": "Et oppstartsmøte på norsk. Samme live-tavle og Si det neste som de engelske demoene. Tekstingen er på norsk, med engelsk under.",
+  "voices": {
+    "ingrid": {
+      "name": "Ingrid Solberg",
+      "side": "seller",
+      "title": "Rådgiver, Harbor",
+      "eleven_voice": "Nadia K",
+      "eleven_voice_id": "BRY5wALXFkJsxVM6sEOH"
+    },
+    "torleif": {
+      "name": "Torleif Moen",
+      "side": "client",
+      "title": "Daglig leder, Fjellbro Meieri",
+      "eleven_voice": "Erik",
+      "eleven_voice_id": "EpYEY8MWJrUGskHBoNMA"
+    }
+  },
+  "tts": {
+    "provider": "ElevenLabs",
+    "model": "eleven_multilingual_v2",
+    "status": "voiced",
+    "command": "ELEVENLABS_API_KEY=… npx tsx scripts/voice-demos.ts"
+  }
+}

@@ -1,0 +1,20 @@
+# id: studio
+# lang: en
+# title: Studio North
+# Fictional role-play in English. Not a real client.
+
+[0.0-6.4] client-1: Yes, it is fine for you to write this down so we can build the plan together.
+[7.0-12.2] seller: What do you want to have changed before the spring shows?
+[12.8-22.0] client-1: We want thirty percent more bookings before May. That is the goal.
+[22.6-32.4] client-1: Today people can't find open days, so they book the studio down the street.
+[33.0-41.5] client-1: The root is that the calendar lives in a folder on my laptop. We lose two days a week.
+[42.0-50.6] client-1: It cost us about four thousand pounds last season when those days sat empty.
+[51.2-60.0] client-1: A good solution has to let a client see the days and pay a deposit on their phone.
+[60.6-68.4] seller: So the goal is thirty percent more bookings before May, and today they can't find a free day. Is that right?
+[69.0-72.2] client-1: Yes, that's right.
+[72.8-82.0] client-1: If next spring looks like last spring, we miss out on that money, and I spend the evenings on email instead of being home.
+[82.6-90.4] client-1: I decide on tools. My partner owns the lease, but she does not get involved in the day to day.
+[91.0-99.5] client-1: I'll send last season's numbers on Friday, and we can meet next week.
+[100.0-107.8] client-1: I'm not sure we can start before January if setup takes three weeks.
+[108.4-116.0] seller: What we do differently is that the booking page sits on your own name, and you keep the customer list.
+[116.6-121.4] client-1: Yes, that's what I want. Not another portal.

@@ -1,0 +1,28 @@
+export const FRAME_RATE: number;
+export const BYTES_PER_MS: number;
+export const BUFFER_CAP_MS: number;
+export const BUFFER_CAP_BYTES: number;
+export const GAP_MIN_MS: number;
+export const CHANNEL_CODE: Record<"mic" | "tab" | "mixed", number>;
+export const FRAME_HEADER: number;
+export type OutboxChannel = "mic" | "tab" | "mixed";
+export type OutboxItem = { channel: OutboxChannel; seq: number; offsetMs: number; durationMs: number; pcmBytes: number; frame: Uint8Array; sent: boolean };
+export type OutboxGap = { startMs: number; endMs: number; reason: string; sent: boolean };
+export function frameBytes(channel: OutboxChannel, seq: number, offsetMs: number, pcm: Uint8Array): Uint8Array;
+export function durationText(ms: number): string;
+export function clockText(ms: number): string;
+export function createOutbox(opts?: { capBytes?: number }): {
+  setReason(next: string): void;
+  push(channel: OutboxChannel, pcm: Uint8Array, endMs: number): OutboxItem;
+  finish(nowMs: number): void;
+  flush(sendFrame: (frame: Uint8Array) => boolean | void, sendGap: (gap: OutboxGap) => boolean | void): boolean;
+  rewind(): void;
+  ack(channel: OutboxChannel, seq: number): void;
+  ackAll(acked: Partial<Record<OutboxChannel, number>>): void;
+  ackGap(startMs: number, endMs: number): void;
+  takeEvents(): OutboxGap[];
+  held(channel: OutboxChannel): { ms: number; bytes: number };
+  unsentMs(): number;
+  pendingGaps(): OutboxGap[];
+  seq(channel: OutboxChannel): number;
+};

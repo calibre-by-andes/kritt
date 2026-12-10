@@ -1,0 +1,23 @@
+export type SwitcherSpace = { id: string; name: string; workspace: string; brand: string; role?: string; archived?: boolean };
+export type SwitcherGroup = { workspace: string; spaces: SwitcherSpace[] };
+export type SwitcherSelection = { workspace: string; space: string };
+type Storage3 = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export const WS_NAME: Record<string, string>;
+export function wsName(w: string): string;
+export function groupsFor(input?: { crm?: string[]; spaces?: SwitcherSpace[] }): SwitcherGroup[];
+export function resolveSelection(groups: SwitcherGroup[], ws: string, space?: string): SwitcherSelection;
+export function labelFor(groups: SwitcherGroup[], sel: SwitcherSelection): { name: string; suffix: string };
+export function destination(pathname: string, search: string, ws: string, space?: string): string;
+export function storeChoice(storage: Storage3, ws: string, space?: string): void;
+export function readSpace(storage: Pick<Storage, "getItem">, search?: string, ws?: string): string;
+export function nextIndex(key: string, index: number, count: number): number;
+export function switcherHtml(o: {
+  groups: SwitcherGroup[];
+  sel: SwitcherSelection;
+  owner: boolean;
+  manage: boolean;
+  t: (key: string, vars?: Record<string, string | number>) => string;
+  esc: (v: unknown) => string;
+  brand: (b: string) => string;
+  role: (r: string) => string;
+}): string;

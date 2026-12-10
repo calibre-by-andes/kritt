@@ -1,0 +1,35 @@
+{
+  "name": "kritt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "samples": "node scripts/make-samples.js",
+    "i18n": "tsx scripts/gen-web-i18n.ts",
+    "i18n:contracts": "tsx scripts/gen-contracts-i18n.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
+    "tsx": "^4.20.6",
+    "unpdf": "^2.2.1",
+    "ws": "^8.18.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2"
+  }
+}

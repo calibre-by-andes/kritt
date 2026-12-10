@@ -1,0 +1,1984 @@
+{
+  "id": "nb-kickoff-fjellbro",
+  "lang": "nb",
+  "lang_label": "Norsk",
+  "display_lang": "nb",
+  "title": "Oppstartsmøte med Fjellbro Meieri (fiktivt)",
+  "industry": "Meieri, fiktivt",
+  "duration_ms": 300000,
+  "meeting_min": 5,
+  "audio": false,
+  "surface": "live",
+  "llm": "precomputed",
+  "fictional": true,
+  "speakers": [
+    {
+      "id": "ingrid",
+      "name": "Ingrid Solberg",
+      "title": "Rådgiver, Harbor",
+      "side": "seller",
+      "eleven_voice": "Nadia K",
+      "eleven_voice_id": "BRY5wALXFkJsxVM6sEOH"
+    },
+    {
+      "id": "torleif",
+      "name": "Torleif Moen",
+      "title": "Daglig leder, Fjellbro Meieri",
+      "side": "client",
+      "eleven_voice": "Erik",
+      "eleven_voice_id": "EpYEY8MWJrUGskHBoNMA"
+    }
+  ],
+  "meeting": {
+    "type": "first",
+    "slot_min": 30,
+    "compressed": true,
+    "company": "Fjellbro Meieri"
+  },
+  "prep": null,
+  "events": [
+    {
+      "t_ms": 0,
+      "kind": "segment",
+      "data": {
+        "line": 1,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Hei Torleif, Ingrid i Harbor. Takk for at du tok deg tid. Er det greit at jeg noterer mens vi snakker?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 0,
+        "end_ms": 7300
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "hypothesis",
+            "sources": [
+              {
+                "prep_case_id": "prep",
+                "quote": "Færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-01",
+                "label": "Prep notes"
+              }
+            ],
+            "last_confirmed_at": null,
+            "text": "Færre uventede stopp før påske.",
+            "flavour": "",
+            "kpi": {
+              "metric": "",
+              "baseline": "",
+              "target": "",
+              "by_when": ""
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Hvem som sier ja er ikke hørt ennå.",
+              "question": "Hvem sier ja til en slik endring?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Utfordringen er ikke sagt med hans ord ennå.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Ingen neste steg ennå.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {},
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Hvem som sier ja er ikke hørt ennå.",
+            "question": "Hvem sier ja til en slik endring?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Utfordringen er ikke sagt med hans ord ennå.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Ingen neste steg ennå.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "coach",
+      "data": {
+        "say": "Spør om det er greit å notere, og vent på svaret hans.",
+        "why": "Åpning av et oppstartsmøte.",
+        "type": "open",
+        "alternatives": [],
+        "phase": "Formål"
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "present",
+      "data": {
+        "language": "nb",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Ikke hørt ennå",
+          "heard": "Det vi har hørt",
+          "draft": "Utkast – stemmer dette?",
+          "confirmed": "Dere sa dette",
+          "paused": "På pause",
+          "blank": "",
+          "nothing": "Ingenting å vise ennå.",
+          "closed": "Denne lenken er stengt",
+          "footer": "Dette er en oppsummering av det som er sagt. Si fra hvis noe ikke stemmer.",
+          "phase": "Steg {n} av {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Målet ditt",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Færre uventede stopp før påske.",
+                    "state": "draft",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 10000,
+      "kind": "segment",
+      "data": {
+        "line": 2,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Ja, det er helt greit at du noterer.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 10000,
+        "end_ms": 12600
+      }
+    },
+    {
+      "t_ms": 20000,
+      "kind": "segment",
+      "data": {
+        "line": 3,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Jeg er rådgiver i Harbor. Du er daglig leder på Fjellbro, stemmer det?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 20000,
+        "end_ms": 25000
+      }
+    },
+    {
+      "t_ms": 45000,
+      "kind": "segment",
+      "data": {
+        "line": 4,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Ja. Torleif Moen, daglig leder. Vi yster, og vi har for mange stopp.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 45000,
+        "end_ms": 49900
+      }
+    },
+    {
+      "t_ms": 70000,
+      "kind": "segment",
+      "data": {
+        "line": 5,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Jeg har et utkast til mål fra det dere har sagt offentlig. Det er en hypotese til du sier det selv. Hva må være sant før påske?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 70000,
+        "end_ms": 79100
+      }
+    },
+    {
+      "t_ms": 94000,
+      "kind": "segment",
+      "data": {
+        "line": 6,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Vi må ha færre uventede stopp i ysteriet før påske.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 94000,
+        "end_ms": 97600
+      }
+    },
+    {
+      "t_ms": 94000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Vi må ha færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Torleif Moen",
+                  "title": "Daglig leder, Fjellbro Meieri"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Færre uventede stopp i ysteriet før påske.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Uventede stopp",
+              "baseline": "for mange",
+              "target": "færre",
+              "by_when": "påske"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Hvem som sier ja er ikke hørt ennå.",
+              "question": "Hvem sier ja til en slik endring?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Utfordringen er ikke sagt med hans ord ennå.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Ingen neste steg ennå.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Hvem som sier ja er ikke hørt ennå.",
+            "question": "Hvem sier ja til en slik endring?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Utfordringen er ikke sagt med hans ord ennå.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Ingen neste steg ennå.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 94000,
+      "kind": "coach",
+      "data": {
+        "say": "Målet er bekreftet. Spør hvilket program som må lykkes for at stoppene faktisk blir færre.",
+        "why": "Bekreftet mål. Prioriteringen er fortsatt en hypotese.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Utforsking"
+      }
+    },
+    {
+      "t_ms": 94000,
+      "kind": "present",
+      "data": {
+        "language": "nb",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Ikke hørt ennå",
+          "heard": "Det vi har hørt",
+          "draft": "Utkast – stemmer dette?",
+          "confirmed": "Dere sa dette",
+          "paused": "På pause",
+          "blank": "",
+          "nothing": "Ingenting å vise ennå.",
+          "closed": "Denne lenken er stengt",
+          "footer": "Dette er en oppsummering av det som er sagt. Si fra hvis noe ikke stemmer.",
+          "phase": "Steg {n} av {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Målet ditt",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Færre uventede stopp i ysteriet før påske.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Mål",
+                        "value": "Uventede stopp, for mange to færre, by påske"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 118000,
+      "kind": "segment",
+      "data": {
+        "line": 7,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 118000,
+        "end_ms": 121800
+      }
+    },
+    {
+      "t_ms": 118000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Vi må ha færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Torleif Moen",
+                  "title": "Daglig leder, Fjellbro Meieri"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Færre uventede stopp i ysteriet før påske.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Uventede stopp",
+              "baseline": "for mange",
+              "target": "færre",
+              "by_when": "påske"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Hvem som sier ja er ikke hørt ennå.",
+              "question": "Hvem sier ja til en slik endring?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Utfordringen er ikke sagt med hans ord ennå.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Ingen neste steg ennå.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Hvem som sier ja er ikke hørt ennå.",
+            "question": "Hvem sier ja til en slik endring?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Utfordringen er ikke sagt med hans ord ennå.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Ingen neste steg ennå.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 142000,
+      "kind": "segment",
+      "data": {
+        "line": 8,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Hva står i veien for det i dag?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 142000,
+        "end_ms": 144200
+      }
+    },
+    {
+      "t_ms": 166000,
+      "kind": "segment",
+      "data": {
+        "line": 9,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Feilmeldingene ligger i en perm og i hodet på den som var på vakt.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 166000,
+        "end_ms": 170700
+      }
+    },
+    {
+      "t_ms": 166000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Vi må ha færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Torleif Moen",
+                  "title": "Daglig leder, Fjellbro Meieri"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Færre uventede stopp i ysteriet før påske.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Uventede stopp",
+              "baseline": "for mange",
+              "target": "færre",
+              "by_when": "påske"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Feilmeldingene ligger i en perm og i hodet på den som var på vakt.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Torleif Moen",
+                      "title": "Daglig leder, Fjellbro Meieri"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Feilmeldingene ligger i en perm og i hodet på vakta.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Linjen står et helt skift."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": "",
+                "name": "",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Hvem som sier ja er ikke hørt ennå.",
+              "question": "Hvem sier ja til en slik endring?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Utfordringen er ikke sagt med hans ord ennå.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Ingen neste steg ennå.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Hvem som sier ja er ikke hørt ennå.",
+            "question": "Hvem sier ja til en slik endring?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Utfordringen er ikke sagt med hans ord ennå.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Ingen neste steg ennå.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 166000,
+      "kind": "coach",
+      "data": {
+        "say": "Hold deg til permen. Ikke tilby løsningen før han har sagt hva en tavle må gjøre.",
+        "why": "Utfordringen er bekreftet.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Utforsking"
+      }
+    },
+    {
+      "t_ms": 190000,
+      "kind": "segment",
+      "data": {
+        "line": 10,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Ett skjema som begge skift fyller ut ved vaktskifte. Det er min lesning, ikke din ennå.",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 190000,
+        "end_ms": 196200
+      }
+    },
+    {
+      "t_ms": 190000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Vi må ha færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Torleif Moen",
+                  "title": "Daglig leder, Fjellbro Meieri"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Færre uventede stopp i ysteriet før påske.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Uventede stopp",
+              "baseline": "for mange",
+              "target": "færre",
+              "by_when": "påske"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Feilmeldingene ligger i en perm og i hodet på den som var på vakt.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Torleif Moen",
+                      "title": "Daglig leder, Fjellbro Meieri"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Feilmeldingene ligger i en perm og i hodet på vakta.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Linjen står et helt skift."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Ett skjema som begge skift fyller ut ved vaktskifte.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Ingrid Solberg",
+                      "title": "Rådgiver, Harbor"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "Ett skjema ved vaktskifte",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "Det må virke på tavlen i ysteriet. Ingen ny innlogging.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Torleif Moen",
+                        "title": "Daglig leder, Fjellbro Meieri"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Virk på tavlen i ysteriet, uten ny innlogging."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "Vi har rundt åtte uventede stopp i måneden. Tre ville vært et annet meieri.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Torleif Moen",
+                          "title": "Daglig leder, Fjellbro Meieri"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Uventede stopp",
+                    "baseline": "åtte i måneden",
+                    "target": "tre i måneden"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Hvem som sier ja er ikke hørt ennå.",
+              "question": "Hvem sier ja til en slik endring?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Skjemaet ved vaktskifte er fortsatt vår hypotese.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Ingen neste steg ennå.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "must1": "confirmed",
+          "met1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Hvem som sier ja er ikke hørt ennå.",
+            "question": "Hvem sier ja til en slik endring?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Skjemaet ved vaktskifte er fortsatt vår hypotese.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Ingen neste steg ennå.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 210000,
+      "kind": "segment",
+      "data": {
+        "line": 11,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Det må virke på tavlen i ysteriet. Ingen ny innlogging.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 210000,
+        "end_ms": 213900
+      }
+    },
+    {
+      "t_ms": 230000,
+      "kind": "segment",
+      "data": {
+        "line": 12,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Vi har rundt åtte uventede stopp i måneden. Tre ville vært et annet meieri.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 230000,
+        "end_ms": 235400
+      }
+    },
+    {
+      "t_ms": 230000,
+      "kind": "present",
+      "data": {
+        "language": "nb",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "value",
+          "index": 3,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Ikke hørt ennå",
+          "heard": "Det vi har hørt",
+          "draft": "Utkast – stemmer dette?",
+          "confirmed": "Dere sa dette",
+          "paused": "På pause",
+          "blank": "",
+          "nothing": "Ingenting å vise ennå.",
+          "closed": "Denne lenken er stengt",
+          "footer": "Dette er en oppsummering av det som er sagt. Si fra hvis noe ikke stemmer.",
+          "phase": "Steg {n} av {m}"
+        },
+        "sections": [
+          {
+            "id": "value",
+            "heading": "Hvordan det ser ut når det lykkes",
+            "groups": [
+              {
+                "id": "row1",
+                "title": "Ett skjema ved vaktskifte",
+                "title_ref": "in1",
+                "items": [
+                  {
+                    "id": "met1",
+                    "text": "Uventede stopp",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Fra, til",
+                        "value": "åtte i måneden → tre i måneden"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 250000,
+      "kind": "segment",
+      "data": {
+        "line": 13,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Hvem sier ja til en slik endring?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 250000,
+        "end_ms": 252400
+      }
+    },
+    {
+      "t_ms": 262500,
+      "kind": "segment",
+      "data": {
+        "line": 14,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Jeg anbefaler, men styret sier ja. Styreleder er ikke med i dag.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 262500,
+        "end_ms": 267100
+      }
+    },
+    {
+      "t_ms": 262500,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Vi må ha færre uventede stopp i ysteriet før påske.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Torleif Moen",
+                  "title": "Daglig leder, Fjellbro Meieri"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Færre uventede stopp i ysteriet før påske.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Uventede stopp",
+              "baseline": "for mange",
+              "target": "færre",
+              "by_when": "påske"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Skiftlederne må se feilen samme dag, ikke uken etter.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Skiftlederne ser feilen samme dag",
+              "owner_lob": "Produksjon",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Feilmeldingene ligger i en perm og i hodet på den som var på vakt.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Torleif Moen",
+                      "title": "Daglig leder, Fjellbro Meieri"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Feilmeldingene ligger i en perm og i hodet på vakta.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "Linjen står et helt skift."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Ett skjema som begge skift fyller ut ved vaktskifte.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Ingrid Solberg",
+                      "title": "Rådgiver, Harbor"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "Ett skjema ved vaktskifte",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "Det må virke på tavlen i ysteriet. Ingen ny innlogging.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Torleif Moen",
+                        "title": "Daglig leder, Fjellbro Meieri"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Virk på tavlen i ysteriet, uten ny innlogging."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "Vi har rundt åtte uventede stopp i måneden. Tre ville vært et annet meieri.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Torleif Moen",
+                          "title": "Daglig leder, Fjellbro Meieri"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Uventede stopp",
+                    "baseline": "åtte i måneden",
+                    "target": "tre i måneden"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Jeg anbefaler, men styret sier ja. Styreleder er ikke med i dag.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "Styret sier ja. Styreleder er ikke med i dag."
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "En slik endring går til styret etter at produksjonen har sett den.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "Produksjonen ser endringen før den går til styret."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Jeg sender en uke med meldinger til Ingrid på fredag, og vi møtes igjen med skiftlederne.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Torleif Moen",
+                    "title": "Daglig leder, Fjellbro Meieri"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "Torleif sender en uke med meldinger på fredag. Neste møte er med skiftlederne.",
+              "owner": "Torleif Moen",
+              "date": "fredag"
+            },
+            "mutual_plan": [
+              {
+                "id": "mut1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Jeg sender en uke med meldinger til Ingrid på fredag, og vi møtes igjen med skiftlederne.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Torleif Moen",
+                      "title": "Daglig leder, Fjellbro Meieri"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Skiftlederne er med neste gang."
+              }
+            ],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 2,
+            "plan": 3,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "bh",
+              "text": "Hvem som betaler er fortsatt åpent.",
+              "question": "Hva må styreleder se før et ja?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "Skjemaet ved vaktskifte er fortsatt vår hypotese.",
+              "question": "Er ett felles skjema det dere faktisk vil ha?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "Fredagen er avtalt. Dato for styret er ikke det.",
+              "question": "Når må styret ta stilling?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "must1": "confirmed",
+          "met1": "confirmed",
+          "dm": "confirmed",
+          "next": "confirmed",
+          "mut1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "bh",
+            "text": "Hvem som betaler er fortsatt åpent.",
+            "question": "Hva må styreleder se før et ja?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "Skjemaet ved vaktskifte er fortsatt vår hypotese.",
+            "question": "Er ett felles skjema det dere faktisk vil ha?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "Fredagen er avtalt. Dato for styret er ikke det.",
+            "question": "Når må styret ta stilling?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Mål for selskapet",
+          "mission_critical_priorities": "Prioriteringer",
+          "power": "Hvem som bestemmer",
+          "plan": "Planen"
+        }
+      }
+    },
+    {
+      "t_ms": 275000,
+      "kind": "segment",
+      "data": {
+        "line": 15,
+        "speaker": "Ingrid Solberg",
+        "side": "seller",
+        "text": "Da er neste steg en uke med meldinger, ikke et tilbud. Passer fredag, og et møte med skiftlederne etter det?",
+        "lang": "nb",
+        "voice": {
+          "spk": "ingrid",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 275000,
+        "end_ms": 282700
+      }
+    },
+    {
+      "t_ms": 287500,
+      "kind": "segment",
+      "data": {
+        "line": 16,
+        "speaker": "Torleif Moen",
+        "side": "client",
+        "text": "Jeg sender en uke med meldinger til Ingrid på fredag, og vi møtes igjen med skiftlederne.",
+        "lang": "nb",
+        "voice": {
+          "spk": "torleif",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 287500,
+        "end_ms": 293900
+      }
+    },
+    {
+      "t_ms": 287500,
+      "kind": "coach",
+      "data": {
+        "say": "Han eier fredagen og neste møte. Bekreft det, og avslutt.",
+        "why": "Planen er bekreftet. Styredatoen er fortsatt åpen.",
+        "type": "close",
+        "alternatives": [],
+        "phase": "Neste steg"
+      }
+    }
+  ]
+}

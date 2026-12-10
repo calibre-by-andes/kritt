@@ -1,0 +1,19 @@
+# id: verksted
+# lang: nb
+# title: Verksted Øst
+# Fictional role-play. Norwegian with a little English. Not a real client.
+
+[0.0-6.2] client-1: Ja, det er greit at samtalen skrives ned slik at vi kan bygge planen sammen.
+[6.8-12.0] seller: Hva må være annerledes hos dere innen påske?
+[12.6-22.4] client-1: Vi vil ha mer omsetning på dekk og service, omtrent tjue prosent mer før påske.
+[23.0-33.5] client-1: I dag ringer kundene, og vi mister bookinger fordi kalenderen ligger i en mappe på pulten.
+[34.0-42.8] client-1: Roten er at ingen ser ledige timer på mobil. Vi taper kveldstimer hver uke.
+[43.4-52.0] client-1: Det koster oss rundt tretti tusen kroner i måneden når heisen står og folk ikke booker.
+[52.6-62.4] client-1: En god løsning må vise ledige timer på mobil og la kunden booke selv.
+[63.0-70.5] seller: Så dere vil ha tjue prosent mer før påske, og i dag forsvinner timer fordi kalenderen ikke er på mobil. Stemmer det?
+[71.0-74.0] client-1: Ja, det stemmer.
+[74.6-82.0] client-1: Jeg bestemmer verktøy og systemer. Formannen påvirker, men han blander seg ikke i avtalen.
+[82.6-92.5] client-1: Jeg kan sende bookinglisten på fredag, og vi kan møtes neste uke.
+[93.0-101.5] client-1: Jeg er usikker på om gutta i hallen gidder å bruke enda et system.
+[102.0-110.4] seller: Det vi gjør annerledes er at timelisten ligger på deres eget navn, ikke i en portal.
+[111.0-116.2] client-1: Ja, det er det jeg vil ha.

@@ -1,0 +1,2397 @@
+{
+  "id": "en-discovery-calderwell",
+  "lang": "en",
+  "lang_label": "English",
+  "display_lang": "en",
+  "title": "Discovery call with Calderwell Clinics (fictional)",
+  "industry": "Day-surgery clinics, fictional",
+  "duration_ms": 330000,
+  "meeting_min": 6,
+  "audio": false,
+  "surface": "live",
+  "llm": "precomputed",
+  "fictional": true,
+  "speakers": [
+    {
+      "id": "mara",
+      "name": "Mara Ellison",
+      "title": "Account lead, Harbor",
+      "side": "seller",
+      "eleven_voice": "Mel - Warm, Professional, Educational, Informative",
+      "eleven_voice_id": "S4nguEX1VTAu3fNbnGzT"
+    },
+    {
+      "id": "jon",
+      "name": "Jon Park",
+      "title": "Clinic operations, Harbor",
+      "side": "seller",
+      "eleven_voice": "Chris - Charming, Down-to-Earth",
+      "eleven_voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    {
+      "id": "helen",
+      "name": "Helen Crowe",
+      "title": "Chief operating officer, Calderwell Clinics",
+      "side": "client",
+      "eleven_voice": "Ria - Studio Quality",
+      "eleven_voice_id": "nVNTDFWUnYkCOXkCfwNc"
+    },
+    {
+      "id": "adeel",
+      "name": "Adeel Rahman",
+      "title": "Head of clinic operations, Calderwell Clinics",
+      "side": "client",
+      "eleven_voice": "Eric - Smooth, Trustworthy",
+      "eleven_voice_id": "cjVigY5qzO86Huf0OWal"
+    }
+  ],
+  "meeting": {
+    "type": "first",
+    "slot_min": 30,
+    "compressed": true,
+    "company": "Calderwell Clinics"
+  },
+  "prep": null,
+  "events": [
+    {
+      "t_ms": 0,
+      "kind": "segment",
+      "data": {
+        "line": 1,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "Helen, Adeel, thank you. I am Mara Ellison from Harbor, and Jon Park is with me. May we keep a written note of this call?",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 0,
+        "end_ms": 8600
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "hypothesis",
+            "sources": [
+              {
+                "prep_case_id": "prep",
+                "quote": "Same-day discharge for every day-surgery patient.",
+                "date": "2026-11-01",
+                "label": "Prep notes"
+              }
+            ],
+            "last_confirmed_at": null,
+            "text": "Same-day discharge for every day-surgery patient.",
+            "flavour": "",
+            "kpi": {
+              "metric": "",
+              "baseline": "",
+              "target": "",
+              "by_when": ""
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Recovery rooms turn around faster between cases.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The challenge is not in their words yet.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {},
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The challenge is not in their words yet.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "coach",
+      "data": {
+        "say": "Ask for a note of the call, then wait. Do not open the case until she answers.",
+        "why": "Start of a first meeting.",
+        "type": "open",
+        "alternatives": [],
+        "phase": "Purpose"
+      }
+    },
+    {
+      "t_ms": 0,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Your objective",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Same-day discharge for every day-surgery patient.",
+                    "state": "draft",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 11000,
+      "kind": "segment",
+      "data": {
+        "line": 2,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "Yes, a note is fine.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 11000,
+        "end_ms": 13100
+      }
+    },
+    {
+      "t_ms": 22000,
+      "kind": "segment",
+      "data": {
+        "line": 3,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "I look after the account. Jon sits with clinic operations.",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 22000,
+        "end_ms": 26100
+      }
+    },
+    {
+      "t_ms": 35800,
+      "kind": "segment",
+      "data": {
+        "line": 4,
+        "speaker": "Jon Park",
+        "side": "seller",
+        "text": "Jon Park. I will mostly listen until we get to how a ward actually runs.",
+        "lang": "en",
+        "voice": {
+          "spk": "jon",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 35800,
+        "end_ms": 40900
+      }
+    },
+    {
+      "t_ms": 49500,
+      "kind": "segment",
+      "data": {
+        "line": 5,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "Helen Crowe. I am chief operating officer for Calderwell Clinics.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 49500,
+        "end_ms": 54100
+      }
+    },
+    {
+      "t_ms": 63300,
+      "kind": "segment",
+      "data": {
+        "line": 6,
+        "speaker": "Adeel Rahman",
+        "side": "client",
+        "text": "Adeel Rahman. I run clinic operations, the wards and the recovery rooms.",
+        "lang": "en",
+        "voice": {
+          "spk": "adeel",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 63300,
+        "end_ms": 68400
+      }
+    },
+    {
+      "t_ms": 77000,
+      "kind": "segment",
+      "data": {
+        "line": 7,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "We drafted an objective from your public report. It stays a hypothesis until you say it. Helen, what does this year have to show?",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 77000,
+        "end_ms": 86200
+      }
+    },
+    {
+      "t_ms": 103400,
+      "kind": "segment",
+      "data": {
+        "line": 8,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 103400,
+        "end_ms": 109300
+      }
+    },
+    {
+      "t_ms": 103400,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "Recovery rooms turn around faster between cases.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The challenge is not in their words yet.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The challenge is not in their words yet.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 103400,
+      "kind": "coach",
+      "data": {
+        "say": "The objective is hers now. Ask Adeel which programme has to move for the list to stop growing.",
+        "why": "Confirmed objective. Priority is still a hypothesis.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Discovery"
+      }
+    },
+    {
+      "t_ms": 103400,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "objective",
+          "index": 0,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Your objective",
+            "groups": [
+              {
+                "id": "objective",
+                "title": "",
+                "items": [
+                  {
+                    "id": "obj",
+                    "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "Measure",
+                        "value": "Waiting list, growing to flat, by this year"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 129800,
+      "kind": "segment",
+      "data": {
+        "line": 9,
+        "speaker": "Adeel Rahman",
+        "side": "client",
+        "text": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+        "lang": "en",
+        "voice": {
+          "spk": "adeel",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 129800,
+        "end_ms": 135900
+      }
+    },
+    {
+      "t_ms": 129800,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Adeel Rahman",
+                    "title": "Head of clinic operations, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The challenge is not in their words yet.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The challenge is not in their words yet.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 156200,
+      "kind": "segment",
+      "data": {
+        "line": 10,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "What makes that turnaround hard today?",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 156200,
+        "end_ms": 158900
+      }
+    },
+    {
+      "t_ms": 182600,
+      "kind": "segment",
+      "data": {
+        "line": 11,
+        "speaker": "Adeel Rahman",
+        "side": "client",
+        "text": "Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.",
+        "lang": "en",
+        "voice": {
+          "spk": "adeel",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 182600,
+        "end_ms": 189000
+      }
+    },
+    {
+      "t_ms": 182600,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Adeel Rahman",
+                    "title": "Head of clinic operations, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Adeel Rahman",
+                      "title": "Head of clinic operations, Calderwell Clinics"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Recovery notes sit in three systems, so the next patient waits on a retype.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "The list keeps growing."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": "",
+                "name": "",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 1,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The challenge is not in their words yet.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The challenge is not in their words yet.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 182600,
+      "kind": "coach",
+      "data": {
+        "say": "Stay with the retype. Do not pitch. When he has finished, Jon can offer one reading and ask if it is right.",
+        "why": "The challenge is confirmed. Fit is still open.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Discovery"
+      }
+    },
+    {
+      "t_ms": 209000,
+      "kind": "segment",
+      "data": {
+        "line": 12,
+        "speaker": "Jon Park",
+        "side": "seller",
+        "text": "One recovery note the ward and the clinic both see. That is our reading, not yours yet.",
+        "lang": "en",
+        "voice": {
+          "spk": "jon",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 209000,
+        "end_ms": 215200
+      }
+    },
+    {
+      "t_ms": 209000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Adeel Rahman",
+                    "title": "Head of clinic operations, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Adeel Rahman",
+                      "title": "Head of clinic operations, Calderwell Clinics"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Recovery notes sit in three systems, so the next patient waits on a retype.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "The list keeps growing."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "One recovery note the ward and the clinic both see.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Jon Park",
+                      "title": "Clinic operations, Harbor"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One recovery note for the ward and the clinic",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "A fix has to work on the ward screens we already have. Staff will not learn another login.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Adeel Rahman",
+                        "title": "Head of clinic operations, Calderwell Clinics"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Work on the ward screens they already have."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 1,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The shared note is still our hypothesis.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "must1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The shared note is still our hypothesis.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 231000,
+      "kind": "segment",
+      "data": {
+        "line": 13,
+        "speaker": "Adeel Rahman",
+        "side": "client",
+        "text": "A fix has to work on the ward screens we already have. Staff will not learn another login.",
+        "lang": "en",
+        "voice": {
+          "spk": "adeel",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 231000,
+        "end_ms": 237400
+      }
+    },
+    {
+      "t_ms": 231000,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "challenges",
+          "index": 2,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "challenges",
+            "heading": "What stands in the way, and what you are doing about it",
+            "groups": [
+              {
+                "id": "mcp1",
+                "title": "Faster turnaround of the recovery rooms",
+                "title_ref": "mcp1",
+                "items": [
+                  {
+                    "id": "ch1",
+                    "text": "Recovery notes sit in three systems, so the next patient waits on a retype.",
+                    "state": "confirmed",
+                    "facts": []
+                  },
+                  {
+                    "id": "in1",
+                    "text": "One recovery note for the ward and the clinic",
+                    "state": "draft",
+                    "facts": []
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 253000,
+      "kind": "segment",
+      "data": {
+        "line": 14,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "The median wait in recovery is forty minutes. Fifteen minutes would clear the list pressure.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 253000,
+        "end_ms": 259600
+      }
+    },
+    {
+      "t_ms": 253000,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Adeel Rahman",
+                    "title": "Head of clinic operations, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Adeel Rahman",
+                      "title": "Head of clinic operations, Calderwell Clinics"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Recovery notes sit in three systems, so the next patient waits on a retype.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "The list keeps growing."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "One recovery note the ward and the clinic both see.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Jon Park",
+                      "title": "Clinic operations, Harbor"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One recovery note for the ward and the clinic",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "A fix has to work on the ward screens we already have. Staff will not learn another login.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Adeel Rahman",
+                        "title": "Head of clinic operations, Calderwell Clinics"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Work on the ward screens they already have."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "The median wait in recovery is forty minutes. Fifteen minutes would clear the list pressure.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Helen Crowe",
+                          "title": "Chief operating officer, Calderwell Clinics"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Median wait in recovery",
+                    "baseline": "forty minutes",
+                    "target": "fifteen minutes"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": "",
+              "owner": "",
+              "date": ""
+            },
+            "mutual_plan": [],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 0,
+            "plan": 1,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "dm",
+              "text": "Who signs is still open.",
+              "question": "Who signs a change like this?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The shared note is still our hypothesis.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "No next step yet.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "must1": "confirmed",
+          "met1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "dm",
+            "text": "Who signs is still open.",
+            "question": "Who signs a change like this?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The shared note is still our hypothesis.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "No next step yet.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 253000,
+      "kind": "coach",
+      "data": {
+        "say": "She gave the number. Ask who signs before you propose the visit.",
+        "why": "Value is confirmed. Power is the weak score.",
+        "type": "probe",
+        "alternatives": [],
+        "phase": "Show"
+      }
+    },
+    {
+      "t_ms": 253000,
+      "kind": "present",
+      "data": {
+        "language": "en",
+        "brand": "harbor",
+        "mode": "live",
+        "blank": false,
+        "paused": false,
+        "whole": false,
+        "phase": {
+          "id": "value",
+          "index": 3,
+          "total": 5
+        },
+        "labels": {
+          "gap": "Not heard yet",
+          "heard": "What we have heard",
+          "draft": "Draft – is this right?",
+          "confirmed": "You said this",
+          "paused": "Paused",
+          "blank": "",
+          "nothing": "Nothing to show yet.",
+          "closed": "This link is closed",
+          "footer": "This is a summary of what was said. Tell us what is not right.",
+          "phase": "Step {n} of {m}"
+        },
+        "sections": [
+          {
+            "id": "value",
+            "heading": "What success looks like",
+            "groups": [
+              {
+                "id": "row1",
+                "title": "One recovery note for the ward and the clinic",
+                "title_ref": "in1",
+                "items": [
+                  {
+                    "id": "met1",
+                    "text": "Median wait in recovery",
+                    "state": "confirmed",
+                    "facts": [
+                      {
+                        "label": "From, to",
+                        "value": "forty minutes → fifteen minutes"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gap": false
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 275000,
+      "kind": "segment",
+      "data": {
+        "line": 15,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "Who signs a change like this, and who else has to be in the room?",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 275000,
+        "end_ms": 279600
+      }
+    },
+    {
+      "t_ms": 288800,
+      "kind": "segment",
+      "data": {
+        "line": 16,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "I recommend, but the clinical board signs. Doctor Shah chairs it, and she is not on this call.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 288800,
+        "end_ms": 295500
+      }
+    },
+    {
+      "t_ms": 288800,
+      "kind": "case",
+      "data": {
+        "bc": {
+          "corporate_objective": {
+            "id": "obj",
+            "status": "confirmed",
+            "sources": [
+              {
+                "meeting_board_id": "demo",
+                "quote": "Every day-surgery patient is home the same day, and the waiting list stops growing.",
+                "date": "2026-11-18",
+                "speaker": {
+                  "name": "Helen Crowe",
+                  "title": "Chief operating officer, Calderwell Clinics"
+                }
+              }
+            ],
+            "last_confirmed_at": "2026-11-18",
+            "text": "Every day-surgery patient home the same day, and the waiting list stops growing.",
+            "flavour": "quality_reliability",
+            "kpi": {
+              "metric": "Waiting list",
+              "baseline": "growing",
+              "target": "flat",
+              "by_when": "this year"
+            }
+          },
+          "mission_critical_priorities": [
+            {
+              "id": "mcp1",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "The recovery rooms have to turn around faster between cases, or the list never moves.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Adeel Rahman",
+                    "title": "Head of clinic operations, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "name": "Faster turnaround of the recovery rooms",
+              "owner_lob": "Clinic operations",
+              "kpi": {
+                "metric": "",
+                "baseline": "",
+                "target": "",
+                "by_when": ""
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "row1",
+              "mcp_id": "mcp1",
+              "challenge": {
+                "id": "ch1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Recovery notes sit in three systems, so the next patient waits while a nurse retypes them.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Adeel Rahman",
+                      "title": "Head of clinic operations, Calderwell Clinics"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Recovery notes sit in three systems, so the next patient waits on a retype.",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "consequence_of_inaction": "The list keeps growing."
+              },
+              "initiative": {
+                "id": "in1",
+                "status": "hypothesis",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "One recovery note the ward and the clinic both see.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Jon Park",
+                      "title": "Clinic operations, Harbor"
+                    }
+                  }
+                ],
+                "last_confirmed_at": null,
+                "name": "One recovery note for the ward and the clinic",
+                "kpi": {
+                  "metric": "",
+                  "baseline": "",
+                  "target": "",
+                  "by_when": ""
+                },
+                "milestone": {
+                  "text": "",
+                  "date": ""
+                },
+                "owner": "",
+                "timeline": ""
+              },
+              "our_resource_plan": {
+                "id": "res1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "anticipated_roi": {
+                "id": "roi1",
+                "status": "unknown",
+                "sources": [],
+                "last_confirmed_at": null,
+                "text": ""
+              },
+              "fix_picture": {
+                "must_do": {
+                  "id": "must1",
+                  "status": "confirmed",
+                  "sources": [
+                    {
+                      "meeting_board_id": "demo",
+                      "quote": "A fix has to work on the ward screens we already have. Staff will not learn another login.",
+                      "date": "2026-11-18",
+                      "speaker": {
+                        "name": "Adeel Rahman",
+                        "title": "Head of clinic operations, Calderwell Clinics"
+                      }
+                    }
+                  ],
+                  "last_confirmed_at": "2026-11-18",
+                  "text": "Work on the ward screens they already have."
+                },
+                "our_match": {
+                  "id": "match1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "why_us": {
+                  "id": "why1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                }
+              },
+              "value": {
+                "metrics": [
+                  {
+                    "id": "met1",
+                    "status": "confirmed",
+                    "sources": [
+                      {
+                        "meeting_board_id": "demo",
+                        "quote": "The median wait in recovery is forty minutes. Fifteen minutes would clear the list pressure.",
+                        "date": "2026-11-18",
+                        "speaker": {
+                          "name": "Helen Crowe",
+                          "title": "Chief operating officer, Calderwell Clinics"
+                        }
+                      }
+                    ],
+                    "last_confirmed_at": "2026-11-18",
+                    "name": "Median wait in recovery",
+                    "baseline": "forty minutes",
+                    "target": "fifteen minutes"
+                  }
+                ],
+                "figure": {
+                  "id": "fig1",
+                  "status": "unknown",
+                  "sources": [],
+                  "last_confirmed_at": null,
+                  "text": ""
+                },
+                "personal_value": []
+              }
+            }
+          ],
+          "power": {
+            "decision_maker": {
+              "id": "dm",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "I recommend, but the clinical board signs. Doctor Shah chairs it, and she is not on this call.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Helen Crowe",
+                    "title": "Chief operating officer, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "The clinical board signs. Doctor Shah chairs it."
+            },
+            "budget_holder": {
+              "id": "bh",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            },
+            "influencers": [],
+            "blockers": [],
+            "how_they_buy": {
+              "id": "buy",
+              "status": "hypothesis",
+              "sources": [
+                {
+                  "prep_case_id": "prep",
+                  "quote": "A clinical change is reviewed by the board after operations has tried it on one ward.",
+                  "date": "2026-11-01",
+                  "label": "Prep notes"
+                }
+              ],
+              "last_confirmed_at": null,
+              "text": "The board reviews a change after one ward has tried it."
+            }
+          },
+          "plan": {
+            "next_step": {
+              "id": "next",
+              "status": "confirmed",
+              "sources": [
+                {
+                  "meeting_board_id": "demo",
+                  "quote": "Jon visits one ward with Adeel next Tuesday, and I introduce Doctor Shah the week after.",
+                  "date": "2026-11-18",
+                  "speaker": {
+                    "name": "Helen Crowe",
+                    "title": "Chief operating officer, Calderwell Clinics"
+                  }
+                }
+              ],
+              "last_confirmed_at": "2026-11-18",
+              "text": "Jon visits one ward with Adeel next Tuesday. Helen introduces Doctor Shah the week after.",
+              "owner": "Helen Crowe",
+              "date": "next Tuesday"
+            },
+            "mutual_plan": [
+              {
+                "id": "mut1",
+                "status": "confirmed",
+                "sources": [
+                  {
+                    "meeting_board_id": "demo",
+                    "quote": "Jon visits one ward with Adeel next Tuesday, and I introduce Doctor Shah the week after.",
+                    "date": "2026-11-18",
+                    "speaker": {
+                      "name": "Helen Crowe",
+                      "title": "Chief operating officer, Calderwell Clinics"
+                    }
+                  }
+                ],
+                "last_confirmed_at": "2026-11-18",
+                "text": "Adeel walks one ward with Jon before Doctor Shah is introduced."
+              }
+            ],
+            "decision_timeline": {
+              "id": "when",
+              "status": "unknown",
+              "sources": [],
+              "last_confirmed_at": null,
+              "text": ""
+            }
+          },
+          "people": [],
+          "scores": {
+            "fit": 3,
+            "value": 3,
+            "power": 2,
+            "plan": 3,
+            "weakest": "power"
+          },
+          "tackle_next": [
+            {
+              "id": "tn1",
+              "level": "power",
+              "item_id": "bh",
+              "text": "Who pays is still open. Doctor Shah has not spoken.",
+              "question": "What does Doctor Shah need to see from the one ward?"
+            },
+            {
+              "id": "tn2",
+              "level": "challenge_initiative",
+              "item_id": "in1",
+              "text": "The shared note is still our hypothesis.",
+              "question": "Is one shared recovery note actually what you want?"
+            },
+            {
+              "id": "tn3",
+              "level": "plan",
+              "item_id": "next",
+              "text": "The visit is agreed. The decision date is not.",
+              "question": "When does the clinical board need to decide?"
+            }
+          ]
+        },
+        "marks": {
+          "obj": "confirmed",
+          "mcp1": "confirmed",
+          "ch1": "confirmed",
+          "in1": "heard",
+          "must1": "confirmed",
+          "met1": "confirmed",
+          "dm": "confirmed",
+          "next": "confirmed",
+          "mut1": "confirmed"
+        },
+        "tackle": [
+          {
+            "id": "tn1",
+            "level": "power",
+            "item_id": "bh",
+            "text": "Who pays is still open. Doctor Shah has not spoken.",
+            "question": "What does Doctor Shah need to see from the one ward?"
+          },
+          {
+            "id": "tn2",
+            "level": "challenge_initiative",
+            "item_id": "in1",
+            "text": "The shared note is still our hypothesis.",
+            "question": "Is one shared recovery note actually what you want?"
+          },
+          {
+            "id": "tn3",
+            "level": "plan",
+            "item_id": "next",
+            "text": "The visit is agreed. The decision date is not.",
+            "question": "When does the clinical board need to decide?"
+          }
+        ],
+        "titles": {
+          "corporate_objective": "Corporate objective",
+          "mission_critical_priorities": "Mission-critical priorities",
+          "power": "Power",
+          "plan": "Plan"
+        }
+      }
+    },
+    {
+      "t_ms": 302500,
+      "kind": "segment",
+      "data": {
+        "line": 17,
+        "speaker": "Mara Ellison",
+        "side": "seller",
+        "text": "Then the useful next step is a ward, not a proposal. What if Jon sits with Adeel on one ward, and you introduce Doctor Shah after that?",
+        "lang": "en",
+        "voice": {
+          "spk": "mara",
+          "side": "seller",
+          "guess": false
+        },
+        "start_ms": 302500,
+        "end_ms": 312100
+      }
+    },
+    {
+      "t_ms": 316300,
+      "kind": "segment",
+      "data": {
+        "line": 18,
+        "speaker": "Helen Crowe",
+        "side": "client",
+        "text": "Jon visits one ward with Adeel next Tuesday, and I introduce Doctor Shah the week after.",
+        "lang": "en",
+        "voice": {
+          "spk": "helen",
+          "side": "client",
+          "guess": false
+        },
+        "start_ms": 316300,
+        "end_ms": 322500
+      }
+    },
+    {
+      "t_ms": 316300,
+      "kind": "coach",
+      "data": {
+        "say": "She agreed the ward visit and the introduction. Confirm the owners and stop.",
+        "why": "Plan is confirmed. The decision date is still open.",
+        "type": "close",
+        "alternatives": [],
+        "phase": "Next step"
+      }
+    }
+  ]
+}

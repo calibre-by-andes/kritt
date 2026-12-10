@@ -1,0 +1,17 @@
+# id: present-whole-case
+# lang: en
+# title: Present the whole case at Myrvik Havn (fictional)
+
+[0.0-6.2] sigrid: Let us put what we heard on the screen, one part at a time. Tell us if a line is wrong.
+[14.0-17.2] eline: The berth line is right. That is what I said.
+[28.0-33.6] sigrid: Next, your priorities. The crane programme, and a draft about summer staffing.
+[42.0-46.4] eline: The cranes are ours. Summer staffing is your draft, not ours.
+[56.0-59.5] petter: The fault log is not agreed. Leave it as a draft.
+[70.0-74.1] sigrid: Value is empty on purpose. Petter, what number would move?
+[84.0-90.4] petter: Unplanned crane stops run at about six a month. Two a month would feel like a real change.
+[98.0-104.0] sigrid: I am switching to the whole case. The plan has not been said, so you will see a gap.
+[112.0-118.6] eline: I will send the crane log sample by Friday, and Petter will bring the shift leads next time.
+[126.0-132.1] sigrid: I will hide the draft fault log. It stays in our notes. The room just does not see it.
+[140.0-144.4] sigrid: Pausing the screen while we talk. What is up there stays put.
+[154.0-157.1] sigrid: Blanking it for a moment, between segments.
+[168.0-171.4] eline: Put it back. The whole case, without that draft.

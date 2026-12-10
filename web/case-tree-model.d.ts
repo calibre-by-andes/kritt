@@ -1,0 +1,27 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const UNPLACED: "unplaced";
+export const KINDS: string[];
+export const KIND_KEY: Record<string, string>;
+export const KIND_ONE: Record<string, string>;
+export const STATE_KEY: Record<string, string>;
+export const MARK_KEY: Record<string, string>;
+export const STATE_GLYPH: Record<string, string>;
+export const LINK_KEY: Record<string, string>;
+export const LINK_KEY_BY: Record<string, string>;
+export const LINK_TYPES: string[];
+export type TreeView = { id: string; kind: string; parent_id: string | null; text: string; state: string; evidence: any[]; owner: string; placed_by: string; label: string; children: TreeView[]; depth: number; [k: string]: any };
+export type TreeModel = { roots: TreeView[]; bucket: TreeView[]; byId: Map<string, TreeView>; links: any[]; people: any[] };
+export function isLeaf(kind: string): boolean;
+export function canParent(parentKind: string | null, kind: string): boolean;
+export function nodeText(node: any, people?: any[]): string;
+export function buildTree(tree: any): TreeModel;
+export function ancestorIds(model: TreeModel, id: string): string[];
+export function openIds(model: TreeModel, opts?: { focus?: string | null; depth?: number }): Set<string>;
+export function visibleNodes(model: TreeModel, open: Set<string>): TreeView[];
+export function validParents(model: TreeModel, id: string): { id: string | null; kind: string | null; label: string }[];
+export function parentsForKind(model: TreeModel, kind: string): { id: string | null; kind: string | null; label: string }[];
+export function linksOf(model: TreeModel, id: string): { id: string; type: string; outgoing: boolean; other_id: string; other_label: string }[];
+export function timeText(ms: unknown): string;
+export function fillText(tpl: string, vars?: Record<string, unknown>): string;
+export function rerunText(t: Record<string, string>, result: any): string;
+export function evidenceRows(node: any): { quote: string; speaker: string; time: string; date: string; label: string; source_id: string; is_meeting: boolean }[];
