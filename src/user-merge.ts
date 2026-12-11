@@ -47,7 +47,7 @@ export const MOVED_TABLES: { table: string; column: string }[] = [
  * pin removal queue, keyed by owner and path (a moved row could collide with the target's). A removal still queued for the source user is
  * dropped by a merge: the file it names stays on the NUC until it is deleted by hand.
  */
-export const REVOKED_TABLES: { table: string; column: string }[] = [{ table: "auth_sessions", column: "user_id" }, { table: "derived_pages", column: "owner_id" }, { table: "pin_removals", column: "owner_id" }, /* space memberships: the target keeps its own; add them to the spaces again if needed */ { table: "space_members", column: "user_id" }, { table: "workspace_partners", column: "user_id" }, /* the cached brief of a meeting is a cache, rebuilt from the target's own records */ { table: "meeting_briefs", column: "user_id" }];
+export const REVOKED_TABLES: { table: string; column: string }[] = [{ table: "auth_sessions", column: "user_id" }, { table: "derived_pages", column: "owner_id" }, { table: "pin_removals", column: "owner_id" }, /* space memberships: the target keeps its own; add them to the spaces again if needed */ { table: "space_members", column: "user_id" }, { table: "workspace_partners", column: "user_id" }, /* the cached brief of a meeting is a cache, rebuilt from the target's own records */ { table: "meeting_briefs", column: "user_id" }, /* a Salesforce link is sealed to its own account and never moves; the server revokes it first */ { table: "salesforce_links", column: "user_id" }];
 
 /** Rows that follow a moved parent, counted so the dry run shows the full picture. */
 const TRAVELS_WITH: { table: string; sql: string }[] = [

@@ -242,10 +242,56 @@ function connectorSection(mcp) {
         <h3>Recent assistant activity</h3>
         <p class="hint">The last 20 calls: who, which tool and which board. The content is not logged.</p>
         ${audit}
+        <div id="sfbox" hidden></div>
         <p class="error" id="cerr"></p>`;
 }
 
+const SF_OUTCOMES = {
+  linked: "Salesforce is linked.",
+  declined: "Salesforce was not linked: the sign-in was declined.",
+  org_mismatch: "That Salesforce org or user is not the one this Kritt server allows.",
+  scope_mismatch: "Salesforce granted different permissions than the read-only ones Kritt asks for.",
+  invalid_oauth_state: "That Salesforce sign-in expired or does not belong to this browser. Start again.",
+  not_available: "Salesforce is not available for this account.",
+  disconnect_before_relink: "Salesforce is already linked. Disconnect it first.",
+};
+
+/** Read-only Salesforce for an owner's own seat. The routes answer 404 while the server has it off, and the box stays hidden. */
+async function wireSalesforce() {
+  const box = app.querySelector("#sfbox");
+  if (!box) return;
+  let status;
+  try {
+    status = await api("/api/salesforce/status");
+  } catch {
+    return;
+  }
+  if (!status.linked && !status.can_link) return;
+  const outcome = new URLSearchParams(location.search).get("salesforce");
+  const h = Object.assign(document.createElement("h3"), { textContent: "Salesforce (read-only)" });
+  const p = Object.assign(document.createElement("p"), { className: "hint" });
+  p.textContent = (outcome && Object.hasOwn(SF_OUTCOMES, outcome) && SF_OUTCOMES[outcome]) || (status.linked ? "Linked. Assistants on the connector can read your accounts and open opportunities. Kritt never writes to Salesforce." : "Link your Salesforce so assistants on the connector can read your accounts and open opportunities. Read-only; you can disconnect at any time.");
+  box.replaceChildren(h, p);
+  if (status.linked) {
+    const off = Object.assign(document.createElement("button"), { className: "btn tiny", type: "button", textContent: "Disconnect Salesforce" });
+    off.onclick = async () => {
+      try {
+        const r = await api("/api/salesforce/disconnect", { method: "POST", body: {} });
+        p.textContent = r.revocation_confirmed === false ? "Disconnected from Kritt. Salesforce did not confirm the revoke: revoke the grant in Salesforce too." : "Disconnected.";
+        off.remove();
+      } catch (error) {
+        app.querySelector("#cerr").textContent = error.message;
+      }
+    };
+    box.append(off);
+  } else {
+    box.append(Object.assign(document.createElement("a"), { className: "btn tiny", href: "/salesforce/connect", textContent: "Connect Salesforce" }));
+  }
+  box.hidden = false;
+}
+
 function wireConnector(mcp) {
+  void wireSalesforce();
   const fail = (error) => {
     app.querySelector("#cerr").textContent = error.message;
   };

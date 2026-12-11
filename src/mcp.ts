@@ -13,6 +13,8 @@ import { WORKSTREAM_KINDS, WORKSTREAM_STATUSES } from "./workstream-model.ts";
 import { meetingDay, notesForFields, type CrmFieldsSource } from "./crm-fields.ts";
 import { boardRow, boardShape, crmUpdate, meetingSummary, nextStepItem, transcriptShape } from "./crm-shape.ts";
 import { isCoreReadonlyTool, MCP_CORE_PROFILE } from "./mcp-profile.ts";
+import type { Salesforce } from "./salesforce.ts";
+import { registerSalesforceTools } from "./salesforce-tools.ts";
 import { gated, Limiter, readBody, resourceUrl, sendJson, sessionUser, origin, type OauthDeps } from "./oauth.ts";
 import type { Principal, Scope } from "./oauth-store.ts";
 import { sha256 } from "./ids.ts";
@@ -23,7 +25,7 @@ import { logPersonalTokenRefusal, requestRoute } from "./personal-tokens.ts";
 import { FIELDS } from "./types.ts";
 import { isWorkspace } from "./workspaces.ts";
 
-export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null };
+export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null; /** The read-only Salesforce link and reads (src/salesforce.ts). Unset or null: KRITT_SF_ENABLED is off and the sf_* tools do not exist. */ salesforce?: () => Salesforce | null };
 
 const BOT_PREFIX = "kritt_";
 const boardId = z.string().trim().min(1).max(64).describe("The board id from list_boards.");
@@ -38,6 +40,14 @@ export function mountMcp(deps: McpDeps) {
   const limiter = new Limiter(60, 60_000);
   // Separate bucket so calls to /mcp/core do not consume the /mcp quota.
   const coreLimiter = new Limiter(60, 60_000);
+  // Salesforce meters the org's API calls: KRITT_SF_CALLS_PER_MIN sf_* calls a minute per person (8 by default), on top of the 60.
+  const salesforceLimiter = new Limiter(config.salesforce.callsPerMinute, 60_000);
+  /** Whether this caller gets the sf_* tools: the feature is on, they are a person (not a bot, not a directory reviewer) and their link is usable now. */
+  const salesforceFor = (principal: Principal): Salesforce | null => {
+    const sf = deps.salesforce?.() ?? null;
+    if (!sf || principal.bot || store.spaces.isReviewer(principal.user.id)) return null;
+    return sf.usable(principal.user.id) ? sf : null;
+  };
 
   const challenge = (req: http.IncomingMessage, error?: string, mode: "full" | "core" = "full") => {
     const metadata = mode === "core" ? `/.well-known/oauth-protected-resource${MCP_CORE_PROFILE.resourcePath}` : "/.well-known/oauth-protected-resource";
@@ -534,6 +544,11 @@ export function mountMcp(deps: McpDeps) {
           "kritt.write",
         ),
     );
+    // Read-only Salesforce: registered on /mcp only, and only for a person whose own link is usable now. Anyone else never sees the tools.
+    if (!core) {
+      const sf = salesforceFor(principal);
+      if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter });
+    }
     return server;
   }
 
