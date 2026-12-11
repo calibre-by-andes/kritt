@@ -66,7 +66,9 @@ import { createBotTools, type BotTools } from "./bot-tools.ts";
 import { createPages } from "./page-builder.ts";
 import { twentySources, type PersonSources } from "./person-lookup.ts";
 import { mountMcp } from "./mcp.ts";
-import { isMachineEndpoint, mountOauth } from "./oauth.ts";
+import { clientIp, isMachineEndpoint, mountOauth } from "./oauth.ts";
+import { createSalesforce } from "./salesforce.ts";
+import { createSalesforceRoutes } from "./salesforce-routes.ts";
 import { OauthStore } from "./oauth-store.ts";
 import { authorizeUrl, decodeFlow, encodeFlow, exchangeCode, FLOW_COOKIE, FLOW_MAX_AGE_S, metadata, newFlow, safeNext, sameValue, verifyIdToken } from "./oidc.ts";
 import { buildZip } from "./zip.ts";
@@ -292,7 +294,7 @@ class Extractor {
 export type App = ReturnType<typeof createApp>;
 
 /** overrides: tests inject a CRM-fields source instead of the model call. */
-export function createApp(config: AppConfig, overrides: { now?: () => number; personSources?: PersonSources; reconcile?: { sources?: PersonSources; now?: () => number }; crmFields?: CrmFieldsSource; demosDir?: string; caseBuilder?: CaseBuilder; askClient?: AskClient; businessCaseCaller?: CaseCaller; listenerModels?: ListenDeps["models"]; workModels?: (who: { userId: string; ws: string }) => WorkModels; llm?: Llm; resume?: { graceMs?: number; now?: () => number } } = {}) {
+export function createApp(config: AppConfig, overrides: { now?: () => number; personSources?: PersonSources; reconcile?: { sources?: PersonSources; now?: () => number }; crmFields?: CrmFieldsSource; demosDir?: string; caseBuilder?: CaseBuilder; askClient?: AskClient; businessCaseCaller?: CaseCaller; listenerModels?: ListenDeps["models"]; workModels?: (who: { userId: string; ws: string }) => WorkModels; llm?: Llm; resume?: { graceMs?: number; now?: () => number }; /** Test hooks for the Salesforce connector: the fetch that stands in for Salesforce, the clock and the log. */ salesforce?: { fetch?: typeof fetch; now?: () => number; log?: (line: string) => void } } = {}) {
   /** Guided demos: folders found at start. The demo routes read only these, never the database. */
   const demos = scanDemos(overrides.demosDir ?? path.join(ROOT, "demos"));
   const store = openStore(config.dbPath, config.sqliteJournal);
@@ -651,7 +653,30 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   on("HEAD", "/.well-known/openai-apps-challenge", openaiAppsChallenge);
   /** The bot tools (whoami, check_opportunity, report_activity, lookup_person) need the CRM routes, which are built further down. */
   let botTools: BotTools | null = null;
-  mountMcp({ on, store, oauth, config, privacyVersion: PRIVACY_VERSION, stationView: (boardId) => station.view(boardId), changed: (boardId) => hub.board(boardId), crmFields: crmFieldsSource, botTools: () => botTools });
+  // Read-only Salesforce (src/salesforce.ts), off unless KRITT_SF_ENABLED=1 and complete. Only an active owner of this server may link and use it, on their own
+  // seat: never a directory reviewer or a person held to the space wall (the same walls /mcp applies). Eligibility is asked again on every use.
+  if (config.salesforce.offReason) console.log(`salesforce connector is off: ${config.salesforce.offReason}`);
+  const salesforceEligible = (userId: string): boolean => {
+    const person = store.userById(userId);
+    if (!person || person.status !== "active" || person.consent_version !== PRIVACY_VERSION || !isOwner(person)) return false;
+    return !store.spaces.isReviewer(userId) && !store.spaces.scoped(userId);
+  };
+  const salesforce = config.salesforce.enabled && config.secretsKey
+    ? createSalesforce({
+        cfg: config.salesforce,
+        publicUrl: config.publicUrl,
+        db: store.database,
+        key: config.secretsKey,
+        eligible: salesforceEligible,
+        fetch: overrides.salesforce?.fetch,
+        now: overrides.salesforce?.now,
+        log: overrides.salesforce?.log,
+      })
+    : null;
+  // A person removed from KRITT_OWNER_EMAILS since the last start loses their link now, and Kritt asks Salesforce to revoke it.
+  void salesforce?.sweep().catch(() => undefined);
+  mountMcp({ on, store, oauth, config, privacyVersion: PRIVACY_VERSION, stationView: (boardId) => station.view(boardId), changed: (boardId) => hub.board(boardId), crmFields: crmFieldsSource, botTools: () => botTools, salesforce: () => salesforce });
+  createSalesforceRoutes({ salesforce, clientIp: (req) => clientIp(req, config), log: overrides.salesforce?.log }).mount({ on, requireSession, send, redirect });
 
   /** The meeting findings of the business case are read once per meeting, as soon as it ends. Set below, once the model plumbing exists. */
   let afterMeeting: (userId: string, boardId: string) => void = () => {};
@@ -852,7 +877,10 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
     },
     jobRunning: (ws, dealId) => caseRoutes.busy(ws, dealId) || intake.busy(ws, dealId) || store.transcribingOnDeal(ws, dealId),
     isOwnerEmail: (email) => config.ownerEmails.includes(normEmail(email)),
-    dropStreams: (userId) => hub.drop(userId),
+    dropStreams: (userId) => {
+      hub.drop(userId);
+      void salesforce?.dropIfIneligible(userId);
+    },
   }).mount({ on, requireUser, requireOwnerSession, readJson, send });
 
   on("POST", "/api/auth/register", async (req, res) => {
@@ -966,6 +994,8 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
       send(res, 409, { error: "Confirm to merge. Nothing has moved yet.", dry_run: true, from_email: fromUser.email, to_email: toUser.email, ...countMerge(store.database, fromUser.id) });
       return;
     }
+    // The source account's Salesforce link is sealed to that account and never moves: ask Salesforce to revoke it, then the merge deletes the row.
+    await salesforce?.disconnect(fromUser.id).catch(() => undefined);
     const result = mergeUsers(store, me.email, fromUser.id, toUser.id, canOriginate);
     console.log(`accounts merged by owner: ${fromUser.id} -> ${toUser.id}`);
     send(res, 200, { merged: true, from_email: fromUser.email, to_email: toUser.email, ...result });
@@ -1024,6 +1054,8 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
     const body = await readJson<{ confirm?: string }>(req);
     if (String(body.confirm || "").trim().toLowerCase() !== me.email.toLowerCase()) throw new HttpError(400, "Type your email to confirm.");
     const sessionIds = store.sessionIdsForUser(me.id);
+    // Ask Salesforce to revoke a linked token first; the row itself goes with the account either way.
+    await salesforce?.disconnect(me.id).catch(() => undefined);
     const paths = store.deleteUserData(me.id);
     const files = unlinkAudio(paths, sessionIds);
     res.setHeader("set-cookie", `kritt_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${process.env.KRITT_COOKIE_SECURE === "1" ? "; Secure" : ""}`);

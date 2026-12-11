@@ -53,3 +53,25 @@ export const MCP_CORE_PROFILE: McpCoreProfile = {
   scopes: ["kritt.read"],
   legacyResourcePaths: ["/mcp"],
 };
+
+/** One Salesforce tool: its name, title, OAuth scope, MCP annotations, and what it sends outside Kritt. */
+export type SfToolSpec = {
+  name: string;
+  title: string;
+  scope: Scope;
+  annotations: { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean };
+  sends: string;
+};
+
+/**
+ * The Salesforce tools (src/salesforce-tools.ts). They exist on /mcp only when KRITT_SF_ENABLED is on AND the caller is a person with a usable
+ * Salesforce link, so every other caller's tool list is unchanged. Never on /mcp/core. All four are read-only and reach Salesforce.
+ */
+const sfReads = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } as const;
+export const SF_TOOL_SPECS: readonly SfToolSpec[] = [
+  { name: "sf_whoami", title: "Salesforce connection and quota", scope: "kritt.read", annotations: sfReads, sends: "Nothing is sent to Salesforce: it reads the stored link and the last quota Salesforce reported." },
+  { name: "sf_search_accounts", title: "Search Salesforce accounts", scope: "kritt.read", annotations: sfReads, sends: "A read-only SOQL query with the company name you give goes to your Salesforce org, under your own Salesforce grant." },
+  { name: "sf_account_overview", title: "Salesforce account overview", scope: "kritt.read", annotations: sfReads, sends: "Three read-only SOQL queries about one account id go to your Salesforce org." },
+  { name: "sf_open_opportunities", title: "My open Salesforce opportunities", scope: "kritt.read", annotations: sfReads, sends: "A read-only SOQL query for opportunities you own goes to your Salesforce org." },
+] as const;
+export const isSfTool = (name: string): boolean => SF_TOOL_SPECS.some((s) => s.name === name);

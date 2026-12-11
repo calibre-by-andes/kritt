@@ -431,6 +431,16 @@ CREATE TABLE IF NOT EXISTS ask_usage (
 );
 CREATE INDEX IF NOT EXISTS ask_usage_time ON ask_usage(created_at);
 CREATE TABLE IF NOT EXISTS ask_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+-- The linked Salesforce of one Kritt user (src/salesforce-store.ts). refresh_enc is AES-256-GCM under KRITT_SECRETS_KEY, bound to every other column.
+CREATE TABLE IF NOT EXISTS salesforce_links (
+  user_id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL,
+  sf_user TEXT NOT NULL,
+  instance_origin TEXT NOT NULL,
+  refresh_enc TEXT NOT NULL,
+  linked_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 `;
 
 export function openStore(dbPath: string, journal = "WAL"): Store {
@@ -632,8 +642,9 @@ export class Store {
     return this.db;
   }
 
-  /** Remove every connector grant, token and audit row of one user. */
+  /** Remove every connector grant, token and audit row of one user, and the Salesforce link kept for them (the stored refresh token goes; revoke the grant in Salesforce too). */
   purgeConnector(userId: string) {
+    this.db.prepare("DELETE FROM salesforce_links WHERE user_id = ?").run(userId);
     this.db.prepare("DELETE FROM oauth_tokens WHERE grant_id IN (SELECT id FROM oauth_grants WHERE user_id = ?)").run(userId);
     this.db.prepare("DELETE FROM oauth_grants WHERE user_id = ?").run(userId);
     this.db.prepare("DELETE FROM oauth_codes WHERE user_id = ?").run(userId);

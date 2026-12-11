@@ -1,6 +1,8 @@
 import path from "node:path";
 import { parsePersonalTokens, type PersonalTokensMode } from "./personal-tokens.ts";
 import { docusealFrom, type DocusealConfig } from "./docuseal.ts";
+import { salesforceFrom, type SalesforceConfig } from "./salesforce-config.ts";
+import { secretsKeyFrom } from "./seal.ts";
 import { WORKSPACES, configureWorkspaces, loadWorkspaceDefs, workspaceDefs } from "./workspaces.ts";
 
 export type AppConfig = {
@@ -137,6 +139,10 @@ export type AppConfig = {
   twentyMaxPerMinute: number;
   /** Contracts and e-signature through DocuSeal (src/docuseal.ts). Null switches the feature off. */
   docuseal: DocusealConfig | null;
+  /** KRITT_SECRETS_KEY: 32 bytes as base64. It seals secrets Kritt stores (src/seal.ts), today the Salesforce refresh tokens. Null when unset or not 32 bytes. */
+  secretsKey: Buffer | null;
+  /** Read-only Salesforce connector (src/salesforce-config.ts): off unless KRITT_SF_ENABLED=1 with the app key and secret, the allowed org ids, KRITT_PUBLIC_URL and KRITT_SECRETS_KEY. */
+  salesforce: SalesforceConfig;
   /** Where signed contracts and audit logs are written. KRITT_CONTRACTS_DIR; a folder beside the database by default. */
   contractsDir: string;
 };
@@ -219,6 +225,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     twenty: twentyFrom(env),
     twentyMaxPerMinute: Math.max(1, Number(env.KRITT_TWENTY_MAX_PER_MIN) || 85),
     docuseal: docusealFrom(env),
+    secretsKey: secretsKeyFrom(env.KRITT_SECRETS_KEY),
+    salesforce: salesforceFrom(env, { publicUrl: (env.KRITT_PUBLIC_URL || "").trim().replace(/\/$/, ""), secretsKey: secretsKeyFrom(env.KRITT_SECRETS_KEY) }),
     contractsDir: env.KRITT_CONTRACTS_DIR || path.join(path.dirname(env.KRITT_DB || "./data/kritt.sqlite"), "contracts"),
     sqliteJournal: /^(WAL|DELETE|TRUNCATE|PERSIST)$/i.test(env.KRITT_SQLITE_JOURNAL || "") ? (env.KRITT_SQLITE_JOURNAL as string).toUpperCase() : "WAL",
   };

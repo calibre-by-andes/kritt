@@ -56,6 +56,11 @@ export const POLICY: Record<string, Scope> = {
   "GET /api/mcp": "platform",
   "POST /api/mcp/transcripts": "platform",
   "DELETE /api/mcp/connections/:id": "platform",
+  // Read-only Salesforce (src/salesforce-routes.ts): an owner links their own. The handlers answer 404 while the connector is off and check eligibility themselves.
+  "GET /salesforce/connect": "platform",
+  "GET /salesforce/callback": "platform",
+  "GET /api/salesforce/status": "platform",
+  "POST /api/salesforce/disconnect": "platform",
   "GET /api/crm/:ws/companies": "partner",
   "POST /api/crm/:ws/companies": "partner",
   "GET /api/crm/:ws/companies/:cid/opportunities": "partner",

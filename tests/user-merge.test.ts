@@ -115,7 +115,7 @@ test("dry run answers 409 with counts and moves nothing", async () => {
   assert.equal(res.json.dry_run, true);
   assert.deepEqual(res.json.moves, { boards: 2, case_notes: 0, bots: 0, mandate_checks: 0, bot_activity: 0, case_events: 0, reconcile_posts: 0, erasure_log: 0, event_source_pins: 0, lane_proposals: 0, shelf_entries: 0, "shelf_entries.added_by_user_id": 0, shelf_versions: 0, cases: 1, deal_cases: 0, deal_origin: 0, rehearsals: 0, live_meetings: 0, person_corrections: 0, workstream_proposals: 0, workstreams: 0, workstream_changes: 0, api_tokens: 1, oauth_grants: 1, oauth_codes: 1, crm_audit: 1, mcp_audit: 1, change_log: 0, ask_usage: 0 });
   assert.deepEqual(res.json.travels_with, { sessions: 0, items: 0, events: 0, station_state: 1, board_prep: 1, crm_notes: 0, case_files: 1, case_scripts: 0, rehearsal_turns: 0, case_models: 1, business_case: 0, case_attendees: 0 });
-  assert.deepEqual(res.json.revoked, { auth_sessions: 1, derived_pages: 0, pin_removals: 0, space_members: 0, workspace_partners: 0, meeting_briefs: 0 });
+  assert.deepEqual(res.json.revoked, { auth_sessions: 1, derived_pages: 0, pin_removals: 0, space_members: 0, workspace_partners: 0, meeting_briefs: 0, salesforce_links: 0 });
   assert.equal((await merge(owner.cookie, { from_email: "dry-from@example.com", to_email: "dry-to@example.com", confirm: "yes" })).status, 409);
   assert.equal(count("SELECT COUNT(*) AS n FROM boards WHERE owner_id = ?", from.user.id), 2);
   assert.equal(count("SELECT COUNT(*) AS n FROM boards WHERE owner_id = ?", to.user.id), 2);
