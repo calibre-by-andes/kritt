@@ -25,7 +25,7 @@ import { logPersonalTokenRefusal, requestRoute } from "./personal-tokens.ts";
 import { FIELDS } from "./types.ts";
 import { isWorkspace } from "./workspaces.ts";
 
-export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null; /** The read-only Salesforce link and reads (src/salesforce.ts). Unset or null: KRITT_SF_ENABLED is off and the sf_* tools do not exist. */ salesforce?: () => Salesforce | null };
+export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null; /** The optional Salesforce connector (src/salesforce.ts). Unset or null: KRITT_SF_ENABLED is off and the sf_* tools do not exist. */ salesforce?: () => Salesforce | null };
 
 const BOT_PREFIX = "kritt_";
 const boardId = z.string().trim().min(1).max(64).describe("The board id from list_boards.");
@@ -43,6 +43,7 @@ export function mountMcp(deps: McpDeps) {
   // Salesforce meters the org's API calls: KRITT_SF_CALLS_PER_MIN sf_* calls a minute per person (8 by default), on top of the 60.
   const salesforceLimiter = new Limiter(config.salesforce.callsPerMinute, 60_000);
   /** Whether this caller gets the sf_* tools: the feature is on, they are a person (not a bot, not a directory reviewer) and their link is usable now. */
+  const canPropose = (principal: Principal) => Boolean(principal.resource && !principal.bot && principal.grantedScopes.includes("kritt.write"));
   const salesforceFor = (principal: Principal): Salesforce | null => {
     const sf = deps.salesforce?.() ?? null;
     if (!sf || principal.bot || store.spaces.isReviewer(principal.user.id)) return null;
@@ -130,12 +131,19 @@ export function mountMcp(deps: McpDeps) {
     const core = mode === "core";
     /** On core, only the pinned allowlist is registered. On /mcp every tool below is registered, as before. */
     const want = (name: string) => !core || isCoreReadonlyTool(name);
+    const sf = !core ? salesforceFor(principal) : null;
+    const sfProposals = Boolean(sf?.proposals) && canPropose(principal);
+    const crmGuidance = sfProposals
+      ? "For linked Salesforce records, use sf_propose_* and wait for the seller to approve in Kritt under Account → Salesforce. Never apply a proposal with a second connector. For another CRM, confirm with the user before writing."
+      : "Use your CRM connector to apply this. Confirm with the user before writing.";
     const server = new McpServer(
       { name: "kritt", version: "1.0.0" },
       {
-        instructions: core
-          ? "Kritt core is read-only and stays in-process. Read meeting boards with whoami, list_boards, get_board and get_transcript. This profile cannot add notes or change records. Kritt does not write to a CRM."
-          : "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. Kritt does not write to a CRM: use your own CRM connector, and confirm with the user before writing.",
+        instructions: sfProposals
+          ? "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. " + crmGuidance
+          : core
+            ? "Kritt core is read-only and stays in-process. Read meeting boards with whoami, list_boards, get_board and get_transcript. This profile cannot add notes or change records. Kritt does not write to a CRM."
+            : "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. Kritt does not write to a CRM: use your own CRM connector, and confirm with the user before writing.",
       },
     );
 
@@ -491,7 +499,7 @@ export function mountMcp(deps: McpDeps) {
       {
         title: "CRM update payload",
         description:
-          "A CRM-neutral payload for one meeting, made for mapping onto HubSpot or Salesforce: deal_name, suggested_stage with a reason, next_step {text, owner_role, due_date}, amount_mentioned and close_date_mentioned (only if someone said one, with the note it came from), contacts (roles only), notes_md (a meeting note ready to paste) and open_questions. Use your CRM connector to apply this. Confirm with the user before writing.",
+          "A CRM-neutral payload for one meeting, made for mapping onto HubSpot or Salesforce: deal_name, suggested_stage with a reason, next_step {text, owner_role, due_date}, amount_mentioned and close_date_mentioned (only if someone said one, with the note it came from), contacts (roles only), notes_md (a meeting note ready to paste) and open_questions. " + crmGuidance,
         inputSchema: { board_id: boardId },
         annotations: readOnly,
       },
@@ -500,7 +508,7 @@ export function mountMcp(deps: McpDeps) {
           const bundle = store.bundle(user.id, board_id);
           const extracted = await fieldsFor(bundle);
           const data = crmUpdate(bundle, deps.stationView(board_id), extracted.fields, visibility(), extracted.available);
-          return ok(`CRM update for ${data.deal_name}, stage suggestion: ${data.suggested_stage.stage}. Use your CRM connector to apply this. Confirm with the user before writing.`, data);
+          return ok(`CRM update for ${data.deal_name}, stage suggestion: ${data.suggested_stage.stage}. ${crmGuidance}`, data);
         }),
     );
 
@@ -544,11 +552,7 @@ export function mountMcp(deps: McpDeps) {
           "kritt.write",
         ),
     );
-    // Read-only Salesforce: registered on /mcp only, and only for a person whose own link is usable now. Anyone else never sees the tools.
-    if (!core) {
-      const sf = salesforceFor(principal);
-      if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter });
-    }
+    if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter, canPropose: sfProposals });
     return server;
   }
 

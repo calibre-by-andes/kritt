@@ -340,7 +340,11 @@ export function mountOauth(deps: OauthDeps) {
     const host = new URL(pending.redirect_uri).host;
     const app = DEFAULT_MCP_REDIRECT_URIS[pending.redirect_uri] ?? host;
     const scopes = parseScopes(pending.scope) ?? ["kritt.read"];
-    const items = scopes.map((s) => `<li>${esc(SCOPE_TEXT[s])}${s === "kritt.write" ? ` <label class="hint"><input type="checkbox" name="write" value="1"> Allow</label>` : ""}</li>`).join("");
+    const salesforce = config.salesforce.writesEnabled;
+    const writeText = salesforce
+      ? "Add notes to your boards. Propose Salesforce activities, tasks and opportunity changes for your approval in Kritt."
+      : SCOPE_TEXT["kritt.write"];
+    const items = scopes.map((s) => `<li>${esc(s === "kritt.write" ? writeText : SCOPE_TEXT[s])}${s === "kritt.write" ? ` <label class="hint"><input type="checkbox" name="write" value="1"> Allow</label>` : ""}</li>`).join("");
     page(
       res,
       200,
@@ -349,7 +353,7 @@ export function mountOauth(deps: OauthDeps) {
 <p>Signed in as ${esc(user.email)}. After you allow this, the app that returns to <code>${esc(pending.redirect_uri.length > 80 ? host : pending.redirect_uri)}</code> can:</p>
 <form method="post" action="/oauth/consent/${esc(id)}"><ul>${items}</ul>
 <p class="hint">The app says it is "${esc(client.name)}". Kritt has not verified that name; only the address above is checked.</p>
-<p class="hint">It cannot read transcripts unless you switch that on at your Kritt account page. It never changes a CRM through Kritt. You can disconnect at any time on the same page.</p>
+<p class="hint">It cannot read transcripts unless you switch that on at your Kritt account page. ${salesforce ? "Only you can approve a Salesforce write in Account." : "It never changes a CRM through Kritt."} You can disconnect at any time on the same page.</p>
 <p class="hint">If you connect Kritt to an AI assistant (for example Claude or ChatGPT), the data you let it read is sent to that assistant's provider under your account with them.</p>
 <div class="row"><button class="primary" type="submit" name="decision" value="allow">Allow</button><button type="submit" name="decision" value="deny">Deny</button></div></form>`,
       // A browser sends "Origin: null" on a form POST from a page served with no-referrer, which the same-origin write guard

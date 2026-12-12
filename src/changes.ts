@@ -10,7 +10,7 @@ export const UNDO_DAYS = 30;
 /** Writes to a prep case that are logged for the record but cannot be undone from the log. */
 const CASE_FILE_OPS = new Set(["create_case", "add_file", "add_note", "delete_file", "delete_case", "set_owner", "case_note_add", "case_note_delete", "case_attendee_add", "case_attendee_edit", "case_attendee_remove", "case_attendee_move"]);
 export type ChangeSource = "ask" | "ui" | "bot" | "service";
-export type ChangeRecordType = "deal" | "board" | "note" | "company" | "case" | "postit" | "bot" | "shelf" | "person";
+export type ChangeRecordType = "deal" | "board" | "note" | "company" | "case" | "postit" | "bot" | "shelf" | "person" | "salesforce";
 
 export type ChangeRow = {
   id: string;
@@ -57,6 +57,7 @@ export function dealFields(deal: DealRef, keys: (keyof DealPatch)[]): DealPatch 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 export type ChangeDeps = {
+  undoSalesforce?: (userId: string, proposalId: string) => Promise<ChangeRow>;
   store: Store;
   /** The Twenty client for one user and workspace, or null when that workspace is not switched on for them. */
   clientFor: (userId: string, ws: Workspace) => TwentyClient | null;
@@ -169,7 +170,7 @@ export function createChanges(deps: ChangeDeps) {
    * Put the "before" back. Throws 404 (not yours, unknown, or the workspace is off), 410 (older than 30 days), 409 (already undone, or the
    * record changed since; pass force to overwrite). Returns the log row of the undo itself.
    */
-  async function undo(me: { id: string }, id: string, force = false): Promise<{ undone: ChangeRow; entry: ChangeRow }> {
+  async function undo(me: { id: string; via?: string }, id: string, force = false): Promise<{ undone: ChangeRow; entry: ChangeRow }> {
     const row = get(id);
     if (!row || (row.user_id !== me.id && !deps.isOwner(me.id))) throw new HttpError(404, "Change not found.");
     // A bot may take back only what its own bot did.
@@ -177,6 +178,12 @@ export function createChanges(deps: ChangeDeps) {
     if (actor && row.bot_id !== actor.bot_id) throw new HttpError(403, "A bot may undo only its own changes.");
     if (row.undone_at) throw new HttpError(409, "That change was already undone.");
     if (now() - Date.parse(row.created_at) > UNDO_DAYS * 86_400_000) throw new HttpError(410, `Changes can be undone for ${UNDO_DAYS} days.`);
+    // A workspace owner or token cannot stand in for the seller. There is no force override.
+    if (row.record_type === "salesforce") {
+      if (!deps.undoSalesforce || actor || row.user_id !== me.id || me.via !== "session" || row.op.startsWith("undo:")) throw new HttpError(404, "Change not found.");
+      const entry = await deps.undoSalesforce(me.id, row.record_id);
+      return { undone: get(row.id)!, entry };
+    }
     if (!isWorkspace(row.workspace)) throw new HttpError(404, "Change not found.");
     // Post-its, new prep cases, files and notes added to a case are not something Kritt can take back for you.
     if (row.record_type === "postit" || row.record_type === "shelf" || row.op === "set_owner" || row.op === "escalation_postit" || row.op === "report_activity" || (row.record_type === "case" && CASE_FILE_OPS.has(row.op))) throw new HttpError(409, "This kind of change cannot be undone here. Tick off the post-it or remove the case file yourself.");

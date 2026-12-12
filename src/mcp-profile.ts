@@ -74,4 +74,12 @@ export const SF_TOOL_SPECS: readonly SfToolSpec[] = [
   { name: "sf_account_overview", title: "Salesforce account overview", scope: "kritt.read", annotations: sfReads, sends: "Three read-only SOQL queries about one account id go to your Salesforce org." },
   { name: "sf_open_opportunities", title: "My open Salesforce opportunities", scope: "kritt.read", annotations: sfReads, sends: "A read-only SOQL query for opportunities you own goes to your Salesforce org." },
 ] as const;
-export const isSfTool = (name: string): boolean => SF_TOOL_SPECS.some((s) => s.name === name);
+// These tools store pending proposals in Kritt. They cannot approve or undo a write.
+const propose = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true } as const;
+export const SF_PROPOSAL_SPECS: readonly SfToolSpec[] = [
+  { name: "sf_propose_activity", title: "Propose logging an activity", scope: "kritt.write", annotations: propose, sends: "Read the account or contact name. The completed activity waits for your approval in Kritt." },
+  { name: "sf_propose_task", title: "Propose a Salesforce task", scope: "kritt.write", annotations: propose, sends: "Read the account or contact name. The new task waits for your approval in Kritt." },
+  { name: "sf_propose_opportunity", title: "Propose an opportunity update", scope: "kritt.write", annotations: propose, sends: "Read the opportunity name and the fields to change. The update waits for your approval in Kritt." },
+];
+export const isSfTool = (name: string, proposals = false): boolean =>
+  SF_TOOL_SPECS.some((s) => s.name === name) || (proposals && SF_PROPOSAL_SPECS.some((s) => s.name === name));

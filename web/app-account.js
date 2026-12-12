@@ -1,5 +1,6 @@
 // The sign-in, access request, consent, Account and Admin screens of the board app.
 import { setNavUser } from "/nav.js";
+import { wireSalesforce } from "/salesforce-review.js";
 import { LANGS, CONSENT, nativeName, displayLang, isRtl, browserLang, isLang } from "/i18n.js";
 import { app, state, esc, api, boot, navBar, footer } from "/app-core.js";
 
@@ -157,6 +158,7 @@ export async function renderAccount() {
     <header class="ph"><div class="ph-row"><h1>Account</h1><div class="ph-actions"><button class="btn" id="out">Sign out</button></div></div><p class="ph-sub hint">Signed in as ${esc(me.email)}.</p></header>
     <div class="list">
       ${member ? "" : `<p class="mark">Kritt</p>`}
+      ${member ? '<section class="panel" id="sfbox" hidden></section>' : ""}
       <div class="panel">
         ${member ? tokenSection(tokens) : ""}
         ${ask ? askSpendSection(ask) : ""}
@@ -177,6 +179,7 @@ export async function renderAccount() {
   app.querySelector("#out").onclick = signOut;
   if (ask?.owner) wireAskCaps();
   if (member) wireTokens();
+  if (member) void wireSalesforce(app.querySelector("#sfbox"), api, mcp?.connector_url);
   if (mcp) wireConnector(mcp);
   app.querySelector("#del").onsubmit = async (event) => {
     event.preventDefault();
@@ -226,7 +229,7 @@ function connectorSection(mcp) {
     : `<p class="hint">No assistant calls yet.</p>`;
   return `
         <h2>Connect Kritt to Claude or ChatGPT</h2>
-        <p class="lede">Your assistant reads the meeting from Kritt and uses its own CRM connector, such as HubSpot or Salesforce, to update the CRM under your permissions. Kritt never writes to a CRM.</p>
+        <p class="lede">Your assistant can read meeting details from Kritt. If it updates a CRM through its own connector, you control access there.</p>
         <p>Connector URL: ${mcp.connector_url ? `<code id="curl">${esc(mcp.connector_url)}</code> <button class="btn tiny" id="ccopy" type="button">Copy</button>` : `<span class="hint" id="curl">Not available: this server has no public address configured.</span>`}</p>
         <ol class="plain">
           <li><strong>Claude:</strong> Settings, Connectors, Add custom connector, paste the URL.</li>
@@ -242,56 +245,10 @@ function connectorSection(mcp) {
         <h3>Recent assistant activity</h3>
         <p class="hint">The last 20 calls: who, which tool and which board. The content is not logged.</p>
         ${audit}
-        <div id="sfbox" hidden></div>
         <p class="error" id="cerr"></p>`;
 }
 
-const SF_OUTCOMES = {
-  linked: "Salesforce is linked.",
-  declined: "Salesforce was not linked: the sign-in was declined.",
-  org_mismatch: "That Salesforce org or user is not the one this Kritt server allows.",
-  scope_mismatch: "Salesforce granted different permissions than the read-only ones Kritt asks for.",
-  invalid_oauth_state: "That Salesforce sign-in expired or does not belong to this browser. Start again.",
-  not_available: "Salesforce is not available for this account.",
-  disconnect_before_relink: "Salesforce is already linked. Disconnect it first.",
-};
-
-/** Read-only Salesforce for an owner's own seat. The routes answer 404 while the server has it off, and the box stays hidden. */
-async function wireSalesforce() {
-  const box = app.querySelector("#sfbox");
-  if (!box) return;
-  let status;
-  try {
-    status = await api("/api/salesforce/status");
-  } catch {
-    return;
-  }
-  if (!status.linked && !status.can_link) return;
-  const outcome = new URLSearchParams(location.search).get("salesforce");
-  const h = Object.assign(document.createElement("h3"), { textContent: "Salesforce (read-only)" });
-  const p = Object.assign(document.createElement("p"), { className: "hint" });
-  p.textContent = (outcome && Object.hasOwn(SF_OUTCOMES, outcome) && SF_OUTCOMES[outcome]) || (status.linked ? "Linked. Assistants on the connector can read your accounts and open opportunities. Kritt never writes to Salesforce." : "Link your Salesforce so assistants on the connector can read your accounts and open opportunities. Read-only; you can disconnect at any time.");
-  box.replaceChildren(h, p);
-  if (status.linked) {
-    const off = Object.assign(document.createElement("button"), { className: "btn tiny", type: "button", textContent: "Disconnect Salesforce" });
-    off.onclick = async () => {
-      try {
-        const r = await api("/api/salesforce/disconnect", { method: "POST", body: {} });
-        p.textContent = r.revocation_confirmed === false ? "Disconnected from Kritt. Salesforce did not confirm the revoke: revoke the grant in Salesforce too." : "Disconnected.";
-        off.remove();
-      } catch (error) {
-        app.querySelector("#cerr").textContent = error.message;
-      }
-    };
-    box.append(off);
-  } else {
-    box.append(Object.assign(document.createElement("a"), { className: "btn tiny", href: "/salesforce/connect", textContent: "Connect Salesforce" }));
-  }
-  box.hidden = false;
-}
-
 function wireConnector(mcp) {
-  void wireSalesforce();
   const fail = (error) => {
     app.querySelector("#cerr").textContent = error.message;
   };
