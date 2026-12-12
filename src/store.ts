@@ -343,6 +343,7 @@ CREATE TABLE IF NOT EXISTS oauth_requests (
   scope TEXT NOT NULL,
   state TEXT,
   resource TEXT NOT NULL,
+  sf_consent_hash TEXT,
   expires_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS oauth_codes (
@@ -355,7 +356,8 @@ CREATE TABLE IF NOT EXISTS oauth_codes (
   resource TEXT NOT NULL,
   expires_at TEXT NOT NULL,
   used_at TEXT,
-  grant_id TEXT
+  grant_id TEXT,
+  sf_consent_version INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS oauth_grants (
   id TEXT PRIMARY KEY,
@@ -364,7 +366,8 @@ CREATE TABLE IF NOT EXISTS oauth_grants (
   scope TEXT NOT NULL,
   resource TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  last_used_at TEXT
+  last_used_at TEXT,
+  sf_consent_version INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS oauth_tokens (
   token_hash TEXT PRIMARY KEY,
@@ -541,6 +544,12 @@ function migrate(db: DatabaseSync) {
   const codeCols = new Set((db.prepare("PRAGMA table_info(oauth_codes)").all() as { name: string }[]).map((row) => row.name));
   if (!codeCols.has("used_at")) db.exec("ALTER TABLE oauth_codes ADD COLUMN used_at TEXT");
   if (!codeCols.has("grant_id")) db.exec("ALTER TABLE oauth_codes ADD COLUMN grant_id TEXT");
+  // Existing codes and grants predate the Salesforce write disclosure. Never upgrade them on exchange or refresh.
+  const requestCols = new Set((db.prepare("PRAGMA table_info(oauth_requests)").all() as { name: string }[]).map((row) => row.name));
+  if (!requestCols.has("sf_consent_hash")) db.exec("ALTER TABLE oauth_requests ADD COLUMN sf_consent_hash TEXT");
+  if (!codeCols.has("sf_consent_version")) db.exec("ALTER TABLE oauth_codes ADD COLUMN sf_consent_version INTEGER NOT NULL DEFAULT 0");
+  const grantCols = new Set((db.prepare("PRAGMA table_info(oauth_grants)").all() as { name: string }[]).map((row) => row.name));
+  if (!grantCols.has("sf_consent_version")) db.exec("ALTER TABLE oauth_grants ADD COLUMN sf_consent_version INTEGER NOT NULL DEFAULT 0");
   const sessionCols = new Set((db.prepare("PRAGMA table_info(sessions)").all() as { name: string }[]).map((row) => row.name));
   for (const name of ["transcribe_status", "transcribe_error"]) if (!sessionCols.has(name)) db.exec(`ALTER TABLE sessions ADD COLUMN ${name} TEXT`);
   if (!sessionCols.has("transcribe_at")) db.exec("ALTER TABLE sessions ADD COLUMN transcribe_at INTEGER");

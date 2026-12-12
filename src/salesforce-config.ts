@@ -39,13 +39,15 @@ const ORG = /^00D[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/;
 export function salesforceFrom(env: NodeJS.ProcessEnv, ctx: { publicUrl: string; secretsKey: Buffer | null }): SalesforceConfig {
   const asked = (env.KRITT_SF_ENABLED || "").trim() === "1";
   const clientId = (env.KRITT_SF_CLIENT_ID || "").trim();
+  // The public app ID pins stored grants. Confirmed merges still need it to revoke a source grant while the connector is off.
+  const validClientId = clientId.length > 0 && clientId.length <= 200 && !/\s/.test(clientId);
   const clientSecret = (env.KRITT_SF_CLIENT_SECRET || "").trim();
   const orgs = (env.KRITT_SF_ORG_IDS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const loginUrl = (env.KRITT_SF_LOGIN_URL || DEFAULT_SF_LOGIN_URL).trim().replace(/\/$/, "");
   const apiVersion = (env.KRITT_SF_API_VERSION || DEFAULT_SF_API_VERSION).trim();
   let offReason = "";
   if (asked) {
-    if (!clientId || /\s/.test(clientId) || clientId.length > 200) offReason = "KRITT_SF_CLIENT_ID is missing";
+    if (!validClientId) offReason = "KRITT_SF_CLIENT_ID is missing";
     else if (!clientSecret || clientSecret.length > 200) offReason = "KRITT_SF_CLIENT_SECRET is missing";
     else if (!orgs.length || orgs.length > 20 || orgs.some((o) => !ORG.test(o))) offReason = "KRITT_SF_ORG_IDS must list one or more Salesforce org ids (00D...)";
     else if (!sfOrigin(loginUrl)) offReason = "KRITT_SF_LOGIN_URL must be https://login.salesforce.com, https://test.salesforce.com or an https My Domain origin";
@@ -54,5 +56,5 @@ export function salesforceFrom(env: NodeJS.ProcessEnv, ctx: { publicUrl: string;
     else if (!ctx.secretsKey) offReason = "KRITT_SECRETS_KEY is not set (it encrypts the stored Salesforce tokens)";
   }
   const enabled = asked && offReason === "";
-  return { enabled, writesEnabled: enabled && env.KRITT_SF_WRITES_ENABLED === "1", offReason, clientId: enabled ? clientId : "", clientSecret: enabled ? clientSecret : "", orgIds: enabled ? [...new Set(orgs.map((o) => o.slice(0, 15)))] : [], loginUrl, apiVersion, callsPerMinute: Math.min(600, Math.max(1, Math.floor(Number(env.KRITT_SF_CALLS_PER_MIN)) || 8)) };
+  return { enabled, writesEnabled: enabled && env.KRITT_SF_WRITES_ENABLED === "1", offReason, clientId: validClientId ? clientId : "", clientSecret: enabled ? clientSecret : "", orgIds: enabled ? [...new Set(orgs.map((o) => o.slice(0, 15)))] : [], loginUrl, apiVersion, callsPerMinute: Math.min(600, Math.max(1, Math.floor(Number(env.KRITT_SF_CALLS_PER_MIN)) || 8)) };
 }

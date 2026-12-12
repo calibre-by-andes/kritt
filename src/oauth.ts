@@ -6,7 +6,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { DEFAULT_MCP_REDIRECT_URIS, type AppConfig } from "./config.ts";
 import { secret } from "./ids.ts";
 import { MCP_CORE_PROFILE } from "./mcp-profile.ts";
-import { OauthStore, parseScopes, pkceMatches, type Scope } from "./oauth-store.ts";
+import { OauthStore, parseScopes, pkceMatches, SF_CONSENT_VERSION, type Scope } from "./oauth-store.ts";
 import { HttpError, type Store, type User } from "./store.ts";
 
 export type Handler = (req: http.IncomingMessage, res: http.ServerResponse, url: URL, params: Record<string, string>, user: User | null) => Promise<void>;
@@ -340,7 +340,8 @@ export function mountOauth(deps: OauthDeps) {
     const host = new URL(pending.redirect_uri).host;
     const app = DEFAULT_MCP_REDIRECT_URIS[pending.redirect_uri] ?? host;
     const scopes = parseScopes(pending.scope) ?? ["kritt.read"];
-    const salesforce = config.salesforce.writesEnabled;
+    const salesforce = pending.resource === resourceUrl(req, config) && config.salesforce.writesEnabled && scopes.includes("kritt.write");
+    const disclosure = salesforce ? `<input type="hidden" name="sf_consent" value="${oauth.offerSalesforceConsent(id, user.id)}">` : "";
     const writeText = salesforce
       ? "Add notes to your boards. Propose Salesforce activities, tasks and opportunity changes for your approval in Kritt."
       : SCOPE_TEXT["kritt.write"];
@@ -351,7 +352,7 @@ export function mountOauth(deps: OauthDeps) {
       "Connect Kritt",
       `<h1>Allow <em>${esc(app)}</em> to read your Kritt boards?</h1>
 <p>Signed in as ${esc(user.email)}. After you allow this, the app that returns to <code>${esc(pending.redirect_uri.length > 80 ? host : pending.redirect_uri)}</code> can:</p>
-<form method="post" action="/oauth/consent/${esc(id)}"><ul>${items}</ul>
+<form method="post" action="/oauth/consent/${esc(id)}">${disclosure}<ul>${items}</ul>
 <p class="hint">The app says it is "${esc(client.name)}". Kritt has not verified that name; only the address above is checked.</p>
 <p class="hint">It cannot read transcripts unless you switch that on at your Kritt account page. ${salesforce ? "Only you can approve a Salesforce write in Account." : "It never changes a CRM through Kritt."} You can disconnect at any time on the same page.</p>
 <p class="hint">If you connect Kritt to an AI assistant (for example Claude or ChatGPT), the data you let it read is sent to that assistant's provider under your account with them.</p>
@@ -369,11 +370,16 @@ export function mountOauth(deps: OauthDeps) {
     const user = sessionUser(req, store);
     if (!user || !eligible(user, pending.resource)) return page(res, 403, "Not allowed", `<h1>Not allowed</h1><p>Sign in with an approved Kritt account that has accepted the privacy notice.</p>`);
     const form = new URLSearchParams(await readBody(req));
-    oauth.dropRequest(id);
+    const consent = oauth.consumeRequest(id, user.id, form.get("sf_consent"));
+    if (!consent) return page(res, 400, "Request expired", `<h1>This request has expired</h1><p>Go back to the assistant and add the connector again.</p>`);
     const iss = issuer(req);
     if (form.get("decision") !== "allow") return bounce(res, pending.redirect_uri, { error: "access_denied", error_description: "The user denied the request.", state: pending.state, iss });
     const scopes = (parseScopes(pending.scope) ?? ["kritt.read"]).filter((s) => s !== "kritt.write" || form.get("write") === "1");
-    const code = oauth.createCode({ client_id: pending.client_id, user_id: user.id, redirect_uri: pending.redirect_uri, challenge: pending.challenge, scope: scopes.join(" "), resource: pending.resource });
+    const salesforce = consent.salesforceOffered && pending.resource === resourceUrl(req, config) && config.salesforce.writesEnabled && scopes.includes("kritt.write");
+    const code = oauth.createCode({
+      client_id: pending.client_id, user_id: user.id, redirect_uri: pending.redirect_uri, challenge: pending.challenge,
+      scope: scopes.join(" "), resource: pending.resource, sf_consent_version: salesforce ? SF_CONSENT_VERSION : 0,
+    });
     bounce(res, pending.redirect_uri, { code, state: pending.state, iss });
   });
 
@@ -425,7 +431,7 @@ export function mountOauth(deps: OauthDeps) {
       if (asked && asked.replace(/\/$/, "") !== row.resource) return oauthError(res, 400, "invalid_target", "Unknown resource.");
       const user = store.userById(row.user_id);
       if (!user || !eligible(user, row.resource)) return oauthError(res, 400, "invalid_grant", "The account no longer has access.");
-      const grant = oauth.createGrant({ client_id: client.id, user_id: user.id, scope: row.scope, resource: row.resource });
+      const grant = oauth.createGrant(row);
       oauth.linkCodeGrant(form.get("code") || "", grant);
       return sendJson(res, 200, { token_type: "Bearer", ...oauth.issueTokens(grant, row.scope) }, {}, true);
     }
