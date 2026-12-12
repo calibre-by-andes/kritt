@@ -80,6 +80,7 @@ test("only a linked, eligible seller with approved writes enabled gets a feed", 
   assert.doesNotMatch(box.text, /Allow|kritt\.write/, "no setup link when the server has no public URL");
   assert.match(box.text, /Demo <b>account<\/b>/);
   assert.match(box.text, /Discovery Review/);
+  assert.match(box.text, /probability and forecast category.*Undo restores/i);
   assert.match(box.text, /No value <script>quoted<\/script>/);
   const approve = box.button("Approve")!;
   await Promise.all([approve.onclick(), approve.onclick()]);

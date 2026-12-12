@@ -68,6 +68,9 @@ function proposal(row, decide) {
   card.append(table);
   const actions = element("div", "", "actions");
   if (pending) {
+    if (update && Object.hasOwn(row.after, "StageName")) {
+      card.append(element("p", "Salesforce may recalculate probability and forecast category. Undo restores their previous values if nobody has changed them since.", "hint"));
+    }
     if (row.op === "activity") card.append(element("p", "This logs a completed activity. It sends no email or invitation.", "hint"));
     actions.append(button("Approve", () => decide(row, "approve"), true), button("Reject", () => decide(row, "reject")));
   } else if (undoable) {

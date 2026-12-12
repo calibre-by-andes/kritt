@@ -6,8 +6,9 @@ import { Fault, discard, readJson } from "./salesforce-net.ts";
 const target = z.string().regex(/^(?:001|003)[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/);
 const opportunity = z.string().regex(/^006[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/);
 const task = z.string().regex(/^00T[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/);
-const line = z.string().trim().min(1).max(255).regex(/^[^\p{Cc}\p{Cs}]+$/u);
-const description = z.string().trim().min(1).max(4000).regex(/^[^\x00-\x08\x0b\x0c\x0e-\x1f\x7f\p{Cs}]+$/u);
+// Check before trimming so a leading format control such as U+FEFF cannot disappear.
+const line = z.string().regex(/^[^\p{Cc}\p{Cf}\p{Cs}]+$/u).trim().min(1).max(255);
+const description = z.string().regex(/^[^\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\p{Cf}\p{Cs}]+$/u).trim().min(1).max(4000);
 const common = { target_id: target, subject: line, description: description.optional() };
 const kinds = { call: "Call", meeting: "Meeting", email: "Email" } as const;
 export const activityInput = z.strictObject({ ...common, kind: z.enum(["call", "meeting", "email"]), date: z.iso.date().optional() });
@@ -23,8 +24,15 @@ const mutationSchema = z.discriminatedUnion("op", [
 ]);
 export type Mutation = z.infer<typeof mutationSchema>;
 type Fields = Record<string, string | null>;
-export type Prepared = { op: Mutation["op"]; targetId: string; targetName: string; before: Fields; after: Fields };
-export type Applied = { recordId: string };
+// Only Salesforce supplies these values. Keep both snapshots in the sealed record,
+// separate from the set of fields an agent may propose.
+const forecastFields = z.strictObject({
+  Probability: z.number().min(0).max(100),
+  ForecastCategoryName: z.string().min(1).max(255).regex(/^[^\p{Cf}]+$/u).nullable(),
+});
+type Forecast = z.infer<typeof forecastFields>;
+export type Prepared = { op: Mutation["op"]; targetId: string; targetName: string; before: Fields; after: Fields; forecast?: Forecast };
+export type Applied = { recordId: string; forecast?: Forecast };
 export type SfRest = (method: "GET" | "POST" | "PATCH" | "DELETE", path: string, body?: Record<string, unknown>, headers?: Record<string, string>) => Promise<Response>;
 
 const invalid = () => new Fault("invalid_input", 400);
@@ -65,7 +73,7 @@ async function get(rest: SfRest, object: "Account" | "Contact" | "Opportunity" |
 }
 
 function name(row: Row) {
-  if (typeof row.Name !== "string" || !row.Name.trim() || row.Name.length > 255) throw new Fault("upstream_invalid");
+  if (typeof row.Name !== "string" || !row.Name.trim() || row.Name.length > 255 || /\p{Cf}/u.test(row.Name)) throw new Fault("upstream_invalid");
   return row.Name;
 }
 
@@ -77,12 +85,20 @@ function timestamp(value: unknown) {
 }
 
 const opportunityFields = z.strictObject({
-  NextStep: z.string().max(255).nullable().optional(),
+  NextStep: z.string().max(255).regex(/^[^\p{Cf}]*$/u).nullable().optional(),
   CloseDate: z.iso.date().optional(),
-  StageName: z.string().min(1).max(255).optional(),
+  StageName: z.string().min(1).max(255).regex(/^[^\p{Cf}]+$/u).optional(),
 });
 async function opportunityRow(rest: SfRest, id: string, fields: string[]) {
-  const row = await get(rest, "Opportunity", id, ["Name", "LastModifiedDate", ...fields]);
+  const stage = fields.includes("StageName");
+  const row = await get(rest, "Opportunity", id, ["Name", "LastModifiedDate", ...fields,
+    ...(stage ? ["Probability", "ForecastCategoryName"] : [])]);
+  let forecast: Forecast | undefined;
+  if (stage) {
+    const result = forecastFields.safeParse({ Probability: row.Probability, ForecastCategoryName: row.ForecastCategoryName });
+    if (!result.success) throw new Fault("upstream_invalid");
+    forecast = result.data;
+  }
   const values: Fields = {};
   for (const field of fields) {
     const value = row[field];
@@ -90,12 +106,12 @@ async function opportunityRow(rest: SfRest, id: string, fields: string[]) {
     values[field] = value; // Preserve the exact preimage, including nulls, spaces and case.
   }
   if (!opportunityFields.safeParse(values).success) throw new Fault("upstream_invalid");
-  return { name: name(row), modified: timestamp(row.LastModifiedDate), values };
+  return { name: name(row), modified: timestamp(row.LastModifiedDate), values, forecast };
 }
 
 const parentName = async (rest: SfRest, id: string) => name(await get(rest, id.startsWith("001") ? "Account" : "Contact", id, ["Name"]));
 
-/** Proposals are read-only. Read only the target's name and fields the seller will see in the diff. */
+/** Read the proposed fields and any stage-dependent values needed to undo. */
 export async function prepare(rest: SfRest, mutation: Mutation): Promise<Prepared> {
   const parsed = mutationSchema.safeParse(mutation);
   if (!parsed.success) throw invalid();
@@ -108,7 +124,7 @@ export async function prepare(rest: SfRest, mutation: Mutation): Promise<Prepare
     if (stage !== undefined) after.StageName = stage;
     const row = await opportunityRow(rest, targetId, Object.keys(after));
     if (Object.keys(after).every((k) => row.values[k] === after[k])) throw invalid();
-    return { op: m.op, targetId, targetName: row.name, before: row.values, after };
+    return { op: m.op, targetId, targetName: row.name, before: row.values, after, ...(row.forecast && { forecast: row.forecast }) };
   }
   const { target_id: targetId, subject, description } = m.input;
   // Activity history is a completed Task. There is no email delivery, calendar event or invitation.
@@ -134,24 +150,37 @@ function checkTask(p: Prepared) {
       !(p.op === "task" && a.Status === "Not Started" && !a.Type || p.op === "activity" && a.Status === "Completed" && a.Type)) throw invalid();
 }
 
-async function patch(rest: SfRest, p: Prepared, undo: boolean) {
+function sameForecast(a: Forecast | undefined, b: Forecast | undefined) {
+  return a?.Probability === b?.Probability && a?.ForecastCategoryName === b?.ForecastCategoryName;
+}
+
+async function patch(rest: SfRest, p: Prepared, undo?: Applied): Promise<Applied> {
   const expected = undo ? p.after : p.before;
   const values = undo ? p.before : p.after;
   const fields = Object.keys(expected);
   if (!opportunity.safeParse(p.targetId).success || !opportunityFields.safeParse(expected).success || !opportunityFields.safeParse(values).success ||
       !fields.length || fields.length !== Object.keys(values).length || fields.some((k) => values[k] === undefined)) throw invalid();
+  const stage = fields.includes("StageName");
+  if (stage && (!forecastFields.safeParse(p.forecast).success || (undo && !forecastFields.safeParse(undo.forecast).success))) throw invalid();
   const row = await opportunityRow(rest, p.targetId, fields);
-  if (row.name !== p.targetName || fields.some((k) => row.values[k] !== expected[k])) throw changed();
-  const r = await send(rest, "PATCH", "/sobjects/Opportunity/" + p.targetId, values, { "If-Unmodified-Since": row.modified.toUTCString() });
+  if (row.name !== p.targetName || fields.some((k) => row.values[k] !== expected[k]) ||
+      !sameForecast(row.forecast, undo ? undo.forecast : p.forecast)) throw changed();
+  const body = stage && undo ? { ...values, ...p.forecast } : values;
+  const r = await send(rest, "PATCH", "/sobjects/Opportunity/" + p.targetId, body, { "If-Unmodified-Since": row.modified.toUTCString() });
   discard(r);
   if (r.status !== 204) throw uncertain();
+  if (!stage) return { recordId: p.targetId };
+
+  // Stage defaults vary by org. Read the actual postimage for drift checks on undo,
+  // and verify that undo really restored any manual forecast overrides.
+  const saved = await opportunityRow(rest, p.targetId, fields).catch(() => { throw uncertain(); });
+  if (saved.name !== p.targetName || fields.some((k) => saved.values[k] !== values[k]) ||
+      (undo && !sameForecast(saved.forecast, p.forecast))) throw uncertain();
+  return { recordId: p.targetId, forecast: saved.forecast };
 }
 
 export async function apply(rest: SfRest, prepared: Prepared): Promise<Applied> {
-  if (prepared.op === "opportunity") {
-    await patch(rest, prepared, false);
-    return { recordId: prepared.targetId };
-  }
+  if (prepared.op === "opportunity") return patch(rest, prepared);
   checkTask(prepared);
   if (await parentName(rest, prepared.targetId) !== prepared.targetName) throw changed();
   const r = await send(rest, "POST", "/sobjects/Task", prepared.after);
@@ -167,7 +196,8 @@ export async function apply(rest: SfRest, prepared: Prepared): Promise<Applied> 
 export async function reverse(rest: SfRest, prepared: Prepared, result: Applied): Promise<void> {
   if (prepared.op === "opportunity") {
     if (result.recordId !== prepared.targetId) throw invalid();
-    return patch(rest, prepared, true);
+    await patch(rest, prepared, result);
+    return;
   }
   checkTask(prepared);
   if (!task.safeParse(result.recordId).success) throw invalid();

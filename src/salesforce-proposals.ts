@@ -34,6 +34,9 @@ export function createSalesforceProposals({ db, key, now, usable, session, journ
     CREATE UNIQUE INDEX IF NOT EXISTS salesforce_pending ON salesforce_proposals(user_id, fingerprint)
       WHERE status IN ('pending','applying');
     CREATE INDEX IF NOT EXISTS salesforce_feed ON salesforce_proposals(user_id, created_at DESC);
+    -- A previous process may have dispatched these writes before it stopped.
+    -- The seller must check Salesforce. Never retry an uncertain decision.
+    UPDATE salesforce_proposals SET status='failed' WHERE status IN ('applying','undoing');
   `);
   const time = () => new Date(now()).toISOString();
   const missing = () => new Fault("proposal_not_found", 404);

@@ -283,7 +283,8 @@ test("linking Salesforce and granting kritt.write still leaves write-back off by
 test("only the seller can approve, reject and undo proposals made with a write-scoped connection", async (ctx) => {
   const stamp = "2026-12-10T01:02:03.000+0000";
   const taskId = "00T" + "T".repeat(12);
-  const opportunity: Json = { Id: OPP, Name: "Trial", LastModifiedDate: stamp, NextStep: null, StageName: "Discovery", CloseDate: "2027-01-31" };
+  const originalForecast = { Probability: 23, ForecastCategoryName: "Pipeline" };
+  const opportunity: Json = { Id: OPP, Name: "Trial", LastModifiedDate: stamp, NextStep: null, StageName: "Discovery", CloseDate: "2027-01-31", ...originalForecast };
   const writes: { method: string; object: string; body: Json | null }[] = [];
   let task: Json | null = null;
   const fetchMock = (async (input: URL | string, init: RequestInit = {}) => {
@@ -308,6 +309,7 @@ test("only the seller can approve, reject and undo proposals made with a write-s
       }
       if (method === "PATCH" && object === "Opportunity/" + OPP) {
         assert.equal(headers.get("if-unmodified-since"), new Date(stamp).toUTCString());
+        if (body.StageName) Object.assign(opportunity, { Probability: 70, ForecastCategoryName: "Best Case" });
         Object.assign(opportunity, body);
         return new Response(null, { status: 204 });
       }
@@ -411,7 +413,9 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   assert.equal((await undoFromLog(seller)).status, 200);
   assert.equal(await decide(update, "undo"), 409);
   assert.ok(app.store.database.prepare("SELECT id FROM change_log WHERE id=? AND undone_at IS NOT NULL").get(entry.id));
-  assert.deepEqual(writes[3].body, snapshot.before);
+  assert.deepEqual(writes[3].body, { ...snapshot.before, ...originalForecast });
+  assert.equal(opportunity.Probability, originalForecast.Probability);
+  assert.equal(opportunity.ForecastCategoryName, originalForecast.ForecastCategoryName);
 
   const stale = await propose("opportunity", { opportunity_id: OPP, stage: "Review" });
   opportunity.StageName = "Negotiation";

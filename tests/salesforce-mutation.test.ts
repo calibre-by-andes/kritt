@@ -16,7 +16,9 @@ const change: Mutation = { op: "opportunity", input: { opportunity_id: opp, next
 const newTask = { Subject: subject, Status: "Not Started", WhoId: contact, ActivityDate: "2027-03-01" };
 const old = { NextStep: null, CloseDate: "2027-01-01", StageName: "Discovery" };
 const next = { NextStep: "Visit team", CloseDate: "2027-09-17", StageName: "Proposal" };
-const entry = { Id: opp, Name: "Pilot", LastModifiedDate: stamp, ...old, Amount: 900 };
+const initialForecast = { Probability: 24, ForecastCategoryName: "Pipeline" };
+const resetForecast = { Probability: 65, ForecastCategoryName: "Best Case" };
+const entry = { Id: opp, Name: "Pilot", LastModifiedDate: stamp, ...old, ...initialForecast, Amount: 900 };
 const person = { Id: contact, Name: "Buyer" };
 const created = () => Response.json({ id: task, success: true, errors: [] }, { status: 201 });
 const noContent = () => new Response(null, { status: 204 });
@@ -43,6 +45,21 @@ test("reject invalid dates, unsupported fields, invalid target types and paths b
     { target_id: opp, subject }, { target_id: contact + "/../../User", subject },
     { target_id: contact, subject, OwnerId: account }, { target_id: account, subject: "   " },
   ]) await assert.rejects(prepare(rest, { op: "task", input }), failure("invalid_input"));
+  assert.equal(trace.length, 0);
+});
+
+test("invisible format controls and agent-supplied forecast fields are rejected before I/O", async () => {
+  const { rest, trace } = fixture();
+  for (const ch of ["\u202E", "\u2066", "\u200b", "\ufeff"]) {
+    assert.equal(taskInput.safeParse({ target_id: contact, subject: ch + subject }).success, false);
+    assert.equal(activityInput.safeParse({ target_id: account, subject, kind: "call", description: "Notes" + ch }).success, false);
+    for (const field of ["stage", "next_step"]) {
+      assert.equal(opportunityInput.safeParse({ opportunity_id: opp, [field]: "Change" + ch + "me" }).success, false);
+    }
+  }
+  for (const extra of [{ Probability: 85 }, { ForecastCategoryName: "Commit" }]) {
+    await assert.rejects(prepare(rest, { op: "opportunity", input: { opportunity_id: opp, stage: "Proposal", ...extra } }), failure("invalid_input"));
+  }
   assert.equal(trace.length, 0);
 });
 
@@ -89,9 +106,9 @@ test("stale names, field edits and later Task changes block mutation", async () 
   }
 });
 
-test("opportunity approval and undo conditionally touch only approved fields, preserving the exact preimage", async () => {
-  const updated = { ...entry, ...next, Amount: 1200, LastModifiedDate: later };
-  const { rest, trace } = fixture(entry, entry, noContent(), updated, noContent());
+test("stage approval lets Salesforce set the forecast, undo restores the seller's exact overrides", async () => {
+  const updated = { ...entry, ...next, ...resetForecast, Amount: 1200, LastModifiedDate: later };
+  const { rest, trace } = fixture(entry, entry, noContent(), updated, updated, noContent(), entry);
   const p = await prepare(rest, change);
   assert.deepEqual(p.before, old);
   assert.deepEqual(p.after, next);
@@ -99,9 +116,34 @@ test("opportunity approval and undo conditionally touch only approved fields, pr
   const result = await apply(rest, p);
   await reverse(rest, p, result);
   const path = "/sobjects/Opportunity/" + opp;
-  assert.equal(trace[0][1], path + "?fields=Id,Name,LastModifiedDate,NextStep,CloseDate,StageName");
+  assert.equal(trace[0][1], path + "?fields=Id,Name,LastModifiedDate,NextStep,CloseDate,StageName,Probability,ForecastCategoryName");
   assert.deepEqual(trace[2], ["PATCH", path, next, { "If-Unmodified-Since": "Thu, 10 Dec 2026 01:02:03 GMT" }]);
-  assert.deepEqual(trace[4], ["PATCH", path, old, { "If-Unmodified-Since": "Thu, 10 Dec 2026 02:02:03 GMT" }]);
+  assert.deepEqual(trace[5], ["PATCH", path, { ...old, ...initialForecast }, { "If-Unmodified-Since": "Thu, 10 Dec 2026 02:02:03 GMT" }]);
+});
+
+test("a forecast edit blocks both stage approval and undo", async () => {
+  const updated = { ...entry, ...next, ...resetForecast };
+  for (const edit of [{ Probability: 0 }, { ForecastCategoryName: "Commit" }]) {
+    const { rest, trace } = fixture(entry, { ...entry, ...edit }, entry, noContent(), updated, { ...updated, ...edit });
+    const p = await prepare(rest, change);
+    await assert.rejects(apply(rest, p), failure("record_changed"));
+    const result = await apply(rest, p);
+    await assert.rejects(reverse(rest, p, result), failure("record_changed"));
+    assert.equal(trace.filter(([method]) => method === "PATCH").length, 1);
+  }
+});
+
+test("reject a missing forecast, and fail closed when the post-write forecast cannot be verified", async () => {
+  for (const missing of [{ Probability: undefined }, { ForecastCategoryName: undefined }, { Probability: "5" }]) {
+    await assert.rejects(prepare(fixture({ ...entry, ...missing }).rest, change), failure("upstream_invalid"));
+  }
+  const updated = { ...entry, ...next, ...resetForecast };
+  const { rest, trace } = fixture(entry, entry, noContent(), forbidden(503));
+  const p = await prepare(rest, change);
+  await assert.rejects(apply(rest, p), failure("write_uncertain"));
+  assert.equal(trace.filter(([method]) => method === "PATCH").length, 1);
+  const undo = fixture(entry, noContent(), updated, updated, noContent(), { ...entry, Probability: 90 });
+  await assert.rejects(reverse(undo.rest, p, await apply(undo.rest, p)), failure("write_uncertain"));
 });
 
 test("a single-field clear preserves whitespace and never writes an unrequested field", async () => {
@@ -119,7 +161,7 @@ test("drift before approval, concurrent edits during PATCH and later edits befor
   const p = await prepare(rest, change);
   await assert.rejects(apply(rest, p), failure("record_changed"));
   await assert.rejects(apply(rest, p), failure("record_changed"));
-  await assert.rejects(reverse(rest, p, { recordId: opp }), failure("record_changed"));
+  await assert.rejects(reverse(rest, p, { recordId: opp, forecast: resetForecast }), failure("record_changed"));
   assert.deepEqual(trace.map(([m]) => m), ["GET", "GET", "GET", "PATCH", "GET"]);
 });
 
