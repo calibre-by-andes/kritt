@@ -336,6 +336,13 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   assert.equal((await api.raw("/api/salesforce/status", { cookie: seller })).json!.writes_enabled, true);
   assert.deepEqual(await listWriteTools(api, writer), writeTools);
   assert.deepEqual(await listWriteTools(api, reader), []);
+  const instructions = async (token: string) => (await api.rpc(token, "initialize", {
+    protocolVersion: "2025-03-26", clientInfo: { name: "review-test", version: "1" }, capabilities: {},
+  })).json!.result.instructions as string;
+  assert.match(await instructions(writer), /sf_propose_.*seller.*approve/i);
+  assert.doesNotMatch(await instructions(reader), /sf_propose_/);
+  const crmDraft = ((await api.rpc(writer, "tools/list")).json!.result.tools as Json[]).find(t => t.name === "get_crm_update");
+  assert.match(crmDraft!.description, /sf_propose_/);
   const denied = await api.tool(reader, "sf_propose_task", taskArgs);
   assert.ok(denied.json?.error || denied.json?.result?.isError);
 

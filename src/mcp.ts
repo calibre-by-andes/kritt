@@ -131,12 +131,19 @@ export function mountMcp(deps: McpDeps) {
     const core = mode === "core";
     /** On core, only the pinned allowlist is registered. On /mcp every tool below is registered, as before. */
     const want = (name: string) => !core || isCoreReadonlyTool(name);
+    const sf = !core ? salesforceFor(principal) : null;
+    const sfProposals = Boolean(sf?.proposals) && canPropose(principal);
+    const crmGuidance = sfProposals
+      ? "For linked Salesforce records, use sf_propose_* and wait for the seller to approve in Kritt under Account → Salesforce. Never apply a proposal with a second connector. For another CRM, confirm with the user before writing."
+      : "Use your CRM connector to apply this. Confirm with the user before writing.";
     const server = new McpServer(
       { name: "kritt", version: "1.0.0" },
       {
-        instructions: core
-          ? "Kritt core is read-only and stays in-process. Read meeting boards with whoami, list_boards, get_board and get_transcript. This profile cannot add notes or change records. Kritt does not write to a CRM."
-          : "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. Kritt does not write to a CRM: use your own CRM connector, and confirm with the user before writing.",
+        instructions: sfProposals
+          ? "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. " + crmGuidance
+          : core
+            ? "Kritt core is read-only and stays in-process. Read meeting boards with whoami, list_boards, get_board and get_transcript. This profile cannot add notes or change records. Kritt does not write to a CRM."
+            : "Kritt holds a seller's meeting boards. Read with list_boards, get_meeting_summary and get_crm_update. Kritt does not write to a CRM: use your own CRM connector, and confirm with the user before writing.",
       },
     );
 
@@ -492,7 +499,7 @@ export function mountMcp(deps: McpDeps) {
       {
         title: "CRM update payload",
         description:
-          "A CRM-neutral payload for one meeting, made for mapping onto HubSpot or Salesforce: deal_name, suggested_stage with a reason, next_step {text, owner_role, due_date}, amount_mentioned and close_date_mentioned (only if someone said one, with the note it came from), contacts (roles only), notes_md (a meeting note ready to paste) and open_questions. Use your CRM connector to apply this. Confirm with the user before writing.",
+          "A CRM-neutral payload for one meeting, made for mapping onto HubSpot or Salesforce: deal_name, suggested_stage with a reason, next_step {text, owner_role, due_date}, amount_mentioned and close_date_mentioned (only if someone said one, with the note it came from), contacts (roles only), notes_md (a meeting note ready to paste) and open_questions. " + crmGuidance,
         inputSchema: { board_id: boardId },
         annotations: readOnly,
       },
@@ -501,7 +508,7 @@ export function mountMcp(deps: McpDeps) {
           const bundle = store.bundle(user.id, board_id);
           const extracted = await fieldsFor(bundle);
           const data = crmUpdate(bundle, deps.stationView(board_id), extracted.fields, visibility(), extracted.available);
-          return ok(`CRM update for ${data.deal_name}, stage suggestion: ${data.suggested_stage.stage}. Use your CRM connector to apply this. Confirm with the user before writing.`, data);
+          return ok(`CRM update for ${data.deal_name}, stage suggestion: ${data.suggested_stage.stage}. ${crmGuidance}`, data);
         }),
     );
 
@@ -545,11 +552,7 @@ export function mountMcp(deps: McpDeps) {
           "kritt.write",
         ),
     );
-    // Read-only Salesforce: registered on /mcp only, and only for a person whose own link is usable now. Anyone else never sees the tools.
-    if (!core) {
-      const sf = salesforceFor(principal);
-      if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter, canPropose: canPropose(principal) });
-    }
+    if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter, canPropose: sfProposals });
     return server;
   }
 

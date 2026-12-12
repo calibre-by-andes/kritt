@@ -35,7 +35,8 @@ class Element {
 
 test("Account opens the seller's Salesforce review panel", () => {
   const app = readFileSync(new URL("../web/app-account.js", import.meta.url), "utf8");
-  assert.match(app, /wireSalesforce\(app\.querySelector\("#sfbox"\), api\)/);
+  assert.match(app, /wireSalesforce\(app\.querySelector\("#sfbox"\), api, mcp\?\.connector_url\)/);
+  assert.match(app, /writeText\(mcp\.connector_url\)/, "the generic connector URL is unchanged");
   assert.doesNotMatch(app, /Kritt never writes to a CRM/);
 });
 
@@ -46,12 +47,18 @@ test("only a linked, eligible seller with approved writes enabled gets a feed", 
   for (const status of [{ linked: true, usable: true }, { ...linked, writes_enabled: false }, { ...linked, usable: false }, { ...linked, linked: false, can_link: true }]) {
     const box = new Element();
     const calls: string[] = [];
-    await wireSalesforce(box, async (url: string) => { calls.push(url); return status; });
+    await wireSalesforce(box, async (url: string) => { calls.push(url); return status; }, "https://demo.example/mcp");
+    assert.doesNotMatch(box.text, /Allow|kritt\.write|demo\.example/);
     assert.deepEqual(calls, ["/api/salesforce/status"]);
     if (!("writes_enabled" in status) || !status.writes_enabled) assert.match(box.text, /read-only/);
     assert.equal(box.button("Approve"), undefined);
   }
   const box = new Element();
+  const configured = new Element();
+  await wireSalesforce(configured, async (url: string) => url === path ? { proposals: [] } : linked, "https://demo.example/mcp");
+  assert.equal(configured.querySelectorAll("code")[0].text, "https://demo.example/mcp");
+  assert.match(configured.text, /kritt\.write.*Allow/);
+  assert.ok(configured.button("Copy URL"));
   const writes: unknown[] = [];
   let state = "pending";
   let offline = false;
@@ -70,6 +77,7 @@ test("only a linked, eligible seller with approved writes enabled gets a feed", 
     if (url.endsWith("/reject")) state = "rejected";
     return {};
   });
+  assert.doesNotMatch(box.text, /Allow|kritt\.write/, "no setup link when the server has no public URL");
   assert.match(box.text, /Demo <b>account<\/b>/);
   assert.match(box.text, /Discovery Review/);
   assert.match(box.text, /No value <script>quoted<\/script>/);

@@ -179,7 +179,7 @@ export async function renderAccount() {
   app.querySelector("#out").onclick = signOut;
   if (ask?.owner) wireAskCaps();
   if (member) wireTokens();
-  if (member) void wireSalesforce(app.querySelector("#sfbox"), api);
+  if (member) void wireSalesforce(app.querySelector("#sfbox"), api, mcp?.connector_url);
   if (mcp) wireConnector(mcp);
   app.querySelector("#del").onsubmit = async (event) => {
     event.preventDefault();

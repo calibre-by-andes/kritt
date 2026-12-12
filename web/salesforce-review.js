@@ -82,7 +82,7 @@ function proposal(row, decide) {
   return card;
 }
 
-export async function wireSalesforce(box, api) {
+export async function wireSalesforce(box, api, connectorUrl) {
   let status;
   try {
     status = await api("/api/salesforce/status");
@@ -101,6 +101,22 @@ export async function wireSalesforce(box, api) {
   if (enabled && (!status.linked || review)) detail.textContent += " Kritt writes to Salesforce with your login only when you approve a proposal here.";
   if (review && status.org_id) detail.append(element("span", " · Org " + status.org_id, "hint"));
   box.replaceChildren(heading, detail, note);
+  if (review && connectorUrl) {
+    const url = connectorUrl;
+    const setup = element("p", "Use this connector for Salesforce proposals. ");
+    setup.style.overflowWrap = "anywhere";
+    const copy = button("Copy URL", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Select the URL to copy it";
+      }
+    });
+    copy.className = "btn tiny";
+    setup.append(element("code", url), " ", copy, element("br"), "If your assistant requests write access (kritt.write), select ", element("strong", "Allow"), " to let it propose changes.");
+    box.append(setup);
+  }
   box.hidden = false;
   if (!status.linked) {
     box.append(Object.assign(element("a", "Connect Salesforce", "btn"), { href: "/salesforce/connect" }));
