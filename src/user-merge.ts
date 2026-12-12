@@ -111,6 +111,9 @@ export function mergeUsers(store: Store, actorEmail: string, fromId: string, toI
   try {
     const seen = new Set<string>();
     const actorId = (db.prepare("SELECT id FROM users WHERE email = ?").get(actorEmail) as { id: string } | undefined)?.id ?? null;
+    // Assistant access moves, but the source seller cannot give consent for the destination's Salesforce account.
+    db.prepare("UPDATE oauth_codes SET sf_consent_version = 0 WHERE user_id = ?").run(fromId);
+    db.prepare("UPDATE oauth_grants SET sf_consent_version = 0 WHERE user_id = ?").run(fromId);
     for (const { table, column } of MOVED_TABLES) {
       // The originator of a deal is moved by the deal share, which refreshes the label and logs each move with the merge as the reason.
       const result = table === "deal_origin" ? { changes: store.dealShare.moveOrigins(fromId, toId, { user_id: actorId, via: "account merge" }, "Accounts merged by the owner.", canOriginate ?? ((userId, ws) => store.spaces.mine(userId).some((sp) => sp.workspace === ws && sp.role !== "viewer"))) } : db.prepare(`UPDATE OR IGNORE ${table} SET ${column} = ? WHERE ${column} = ?`).run(toId, fromId);

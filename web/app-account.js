@@ -310,7 +310,7 @@ export async function renderAdmin() {
       </div>
       <div class="panel">
         <h2>Merge accounts</h2>
-        <p class="lede">Move every board, prep case, CRM link, bot token and assistant grant from one account to another. Nothing is copied or changed except who owns it. The source account is suspended and signed out.</p>
+        <p class="lede">Move boards, prep cases, bot tokens and assistant grants to another account. Kritt signs out and suspends the source account and disconnects its Salesforce link. The new owner must reconnect transferred assistants to allow Salesforce proposals.</p>
         <form id="merge" class="stack">
           <label>From (source email) <input name="from" type="email" required autocomplete="off" /></label>
           <label>To (target email) <input name="to" type="email" required autocomplete="off" /></label>
@@ -339,8 +339,7 @@ function wireMerge() {
   const form = app.querySelector("#merge");
   const out = app.querySelector("#mergeOut");
   const table = (title, counts) => `<h2>${esc(title)}</h2><table class="access"><tbody>${Object.entries(counts).map(([name, n]) => `<tr><td>${esc(name)}</td><td>${esc(String(n))}</td></tr>`).join("")}</tbody></table>`;
-  const post = async (confirm) => {
-    const data = new FormData(form);
+  const post = async (data, confirm) => {
     const res = await fetch("/api/admin/users/merge", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -353,21 +352,25 @@ function wireMerge() {
     event.preventDefault();
     out.innerHTML = "";
     try {
-      const { status, body } = await post(false);
+      // Revoke only the source grant the owner previewed, even if the form changes before confirmation.
+      const data = new FormData(form);
+      const { status, body } = await post(data, false);
       if (status !== 409 || !body.dry_run) throw new Error(body.error || "Could not check the merge.");
       out.innerHTML = `
         <p class="lede">Dry run. ${esc(body.from_email)} to ${esc(body.to_email)}. Nothing has moved yet.</p>
         ${table("Rows that change owner", body.moves)}
         ${table("Rows that move with them", body.travels_with)}
-        ${table("Removed (sign-ins)", body.revoked)}
+        ${table("Removed connections and sign-ins", body.revoked)}
         <p><button class="btn clay" id="mergeGo">Merge now</button></p>
         <p class="error" id="mergeErr"></p>`;
       out.querySelector("#mergeGo").onclick = async () => {
         if (!window.confirm(`Merge ${body.from_email} into ${body.to_email}? ${body.from_email} will be suspended.`)) return;
         try {
-          const done = await post(true);
+          const done = await post(data, true);
           if (done.status !== 200) throw new Error(done.body.error || "Merge failed.");
-          out.innerHTML = `<p class="lede">Merged. ${esc(body.from_email)} is suspended.</p>${table("Rows moved", done.body.moves)}`;
+          const warning = done.body.salesforce_revocation_confirmed === false
+            ? `<p class="error" role="alert">Kritt could not confirm that Salesforce revoked access. Ask the source account's Salesforce admin to revoke Kritt's access for that user.</p>` : "";
+          out.innerHTML = `<p class="lede">Merged. ${esc(done.body.from_email)} is suspended.</p>${warning}${table("Rows moved", done.body.moves)}`;
         } catch (error) {
           out.querySelector("#mergeErr").textContent = error.message;
         }

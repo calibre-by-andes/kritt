@@ -117,7 +117,7 @@ export async function wireSalesforce(box, api, connectorUrl) {
       }
     });
     copy.className = "btn tiny";
-    setup.append(element("code", url), " ", copy, element("br"), "If your assistant requests write access (kritt.write), select ", element("strong", "Allow"), " to let it propose changes.");
+    setup.append(element("code", url), " ", copy, element("br"), "If you connected before Salesforce proposals were available, reconnect Kritt in your assistant. For write access (kritt.write), select ", element("strong", "Allow"), " next to the Salesforce proposal option.");
     box.append(setup);
   }
   box.hidden = false;

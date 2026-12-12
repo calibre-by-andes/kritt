@@ -16,7 +16,7 @@ import { isCoreReadonlyTool, MCP_CORE_PROFILE } from "./mcp-profile.ts";
 import type { Salesforce } from "./salesforce.ts";
 import { registerSalesforceTools } from "./salesforce-tools.ts";
 import { gated, Limiter, readBody, resourceUrl, sendJson, sessionUser, origin, type OauthDeps } from "./oauth.ts";
-import type { Principal, Scope } from "./oauth-store.ts";
+import { SF_CONSENT_VERSION, type Principal, type Scope } from "./oauth-store.ts";
 import { sha256 } from "./ids.ts";
 import { runAs } from "./actor.ts";
 import type { stationView } from "./station.ts";
@@ -42,8 +42,10 @@ export function mountMcp(deps: McpDeps) {
   const coreLimiter = new Limiter(60, 60_000);
   // Salesforce meters the org's API calls: KRITT_SF_CALLS_PER_MIN sf_* calls a minute per person (8 by default), on top of the 60.
   const salesforceLimiter = new Limiter(config.salesforce.callsPerMinute, 60_000);
+  // Older grants have the same scope but promised that writes stayed inside Kritt.
+  const canPropose = (principal: Principal) => Boolean(principal.resource && !principal.bot &&
+    principal.grantedScopes.includes("kritt.write") && principal.sfConsentVersion === SF_CONSENT_VERSION);
   /** Whether this caller gets the sf_* tools: the feature is on, they are a person (not a bot, not a directory reviewer) and their link is usable now. */
-  const canPropose = (principal: Principal) => Boolean(principal.resource && !principal.bot && principal.grantedScopes.includes("kritt.write"));
   const salesforceFor = (principal: Principal): Salesforce | null => {
     const sf = deps.salesforce?.() ?? null;
     if (!sf || principal.bot || store.spaces.isReviewer(principal.user.id)) return null;

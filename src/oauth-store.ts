@@ -7,6 +7,8 @@ import type { Bot } from "./bot-store.ts";
 import type { Store, User } from "./store.ts";
 
 export const SCOPES = ["kritt.read", "kritt.write"] as const;
+/** Bump when the Salesforce permissions disclosed on the connector change. Zero means Kritt-only writes. */
+export const SF_CONSENT_VERSION = 1;
 export type Scope = (typeof SCOPES)[number];
 export const ACCESS_TTL_S = 3600;
 export const REFRESH_TTL_S = 30 * 86400;
@@ -28,14 +30,15 @@ export const MAX_UNUSED_CLIENTS = 1000;
 
 export type OauthClient = { id: string; name: string; redirect_uris: string[]; secret_hash: string | null; created_at: string };
 export type PendingRequest = { id: string; client_id: string; redirect_uri: string; challenge: string; scope: string; state: string | null; resource: string };
-export type CodeRow = { client_id: string; user_id: string; redirect_uri: string; challenge: string; scope: string; resource: string };
+type GrantInput = { client_id: string; user_id: string; scope: string; resource: string; sf_consent_version?: number };
+export type CodeRow = GrantInput & { redirect_uri: string; challenge: string };
 export type TokenPair = { access_token: string; refresh_token: string; expires_in: number; scope: string };
 /**
  * `bot` is set when the caller used a bot token: the tools then apply that bot's locked lane.
  * `scopes` is what /mcp enforces (parseScopes always includes kritt.read).
  * `grantedScopes` is what the grant or bot token actually names, with no implicit scope. /mcp/core requires kritt.read here.
  */
-export type Principal = { user: User; scopes: Scope[]; grantedScopes: Scope[]; client: string; key: string; resource: string | null; bot?: Bot | null };
+export type Principal = { user: User; scopes: Scope[]; grantedScopes: Scope[]; client: string; key: string; resource: string | null; bot?: Bot | null; sfConsentVersion?: number };
 
 /** Scopes named in a grant, with no implicit kritt.read. Unknown names are dropped. Order follows SCOPES. */
 export function namedScopes(value: string | null | undefined): Scope[] {
@@ -111,8 +114,23 @@ export class OauthStore {
     return rest;
   }
 
-  dropRequest(id: string) {
-    this.db.prepare("DELETE FROM oauth_requests WHERE id = ?").run(id);
+  /** Tie the new disclosure to this page, person and version. A form left open across rollout has no proof. */
+  offerSalesforceConsent(id: string, userId: string): string {
+    const nonce = secret();
+    this.db.prepare("UPDATE oauth_requests SET sf_consent_hash = ? WHERE id = ?").run(this.consentHash(id, userId, nonce), id);
+    return nonce;
+  }
+
+  private consentHash(id: string, userId: string, nonce: string) {
+    return sha256(JSON.stringify([id, userId, SF_CONSENT_VERSION, nonce]));
+  }
+
+  consumeRequest(id: string, userId: string, nonce: string | null) {
+    const row = this.db.prepare("DELETE FROM oauth_requests WHERE id = ? AND expires_at >= ? RETURNING sf_consent_hash")
+      .get(id, iso(this.clock())) as { sf_consent_hash: string | null } | undefined;
+    // A legacy form has no nonce. A mismatched one can mean the signed-in account changed since the page opened.
+    if (!row || (nonce !== null && row.sf_consent_hash !== this.consentHash(id, userId, nonce))) return null;
+    return { salesforceOffered: nonce !== null };
   }
 
   // Codes -------------------------------------------------------------------
@@ -120,8 +138,8 @@ export class OauthStore {
     const code = secret(32);
     this.db.prepare("DELETE FROM oauth_codes WHERE expires_at < ? AND (used_at IS NULL OR used_at < ?)").run(iso(this.clock()), iso(this.clock() - SPENT_CODE_KEEP_S * 1000));
     this.db
-      .prepare("INSERT INTO oauth_codes (code_hash, client_id, user_id, redirect_uri, challenge, scope, resource, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-      .run(sha256(code), input.client_id, input.user_id, input.redirect_uri, input.challenge, input.scope, input.resource, iso(this.clock() + CODE_TTL_S * 1000));
+      .prepare("INSERT INTO oauth_codes (code_hash, client_id, user_id, redirect_uri, challenge, scope, resource, expires_at, sf_consent_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .run(sha256(code), input.client_id, input.user_id, input.redirect_uri, input.challenge, input.scope, input.resource, iso(this.clock() + CODE_TTL_S * 1000), input.sf_consent_version ?? 0);
     return code;
   }
 
@@ -149,11 +167,11 @@ export class OauthStore {
   }
 
   // Grants and tokens -------------------------------------------------------
-  createGrant(input: { client_id: string; user_id: string; scope: string; resource: string }): string {
+  createGrant(input: GrantInput): string {
     const id = nid("grt");
     this.db
-      .prepare("INSERT INTO oauth_grants (id, client_id, user_id, scope, resource, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(id, input.client_id, input.user_id, input.scope, input.resource, iso(this.clock()));
+      .prepare("INSERT INTO oauth_grants (id, client_id, user_id, scope, resource, created_at, sf_consent_version) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .run(id, input.client_id, input.user_id, input.scope, input.resource, iso(this.clock()), input.sf_consent_version ?? 0);
     return id;
   }
 
@@ -214,18 +232,18 @@ export class OauthStore {
   lookupAccess(token: string): Principal | null {
     const row = this.db
       .prepare(
-        `SELECT t.expires_at, g.id AS grant_id, g.user_id, g.scope, g.resource, c.name AS client_name
+        `SELECT t.expires_at, g.id AS grant_id, g.user_id, g.scope, g.resource, g.sf_consent_version, c.name AS client_name
          FROM oauth_tokens t JOIN oauth_grants g ON g.id = t.grant_id JOIN oauth_clients c ON c.id = g.client_id
          WHERE t.token_hash = ? AND t.kind = 'access'`,
       )
-      .get(sha256(token)) as { expires_at: string; grant_id: string; user_id: string; scope: string; resource: string; client_name: string } | undefined;
+      .get(sha256(token)) as { expires_at: string; grant_id: string; user_id: string; scope: string; resource: string; sf_consent_version: number; client_name: string } | undefined;
     if (!row || this.grantExpired(row.grant_id) || row.expires_at < iso(this.clock())) return null;
     const user = this.db
       .prepare("SELECT u.id, u.email, u.name, u.created_at, u.status, u.consent_version, u.consent_at FROM users u WHERE u.id = ?")
       .get(row.user_id) as User | undefined;
     if (!user) return null;
     this.db.prepare("UPDATE oauth_grants SET last_used_at = ? WHERE id = ?").run(iso(this.clock()), row.grant_id);
-    return { user, scopes: parseScopes(row.scope) ?? ["kritt.read"], grantedScopes: namedScopes(row.scope), client: row.client_name, key: row.grant_id, resource: row.resource };
+    return { user, scopes: parseScopes(row.scope) ?? ["kritt.read"], grantedScopes: namedScopes(row.scope), client: row.client_name, key: row.grant_id, resource: row.resource, sfConsentVersion: row.sf_consent_version };
   }
 
   /** Revoke the grant behind an access or refresh token (RFC 7009). Unknown tokens are ignored. */

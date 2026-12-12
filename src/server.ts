@@ -67,7 +67,7 @@ import { createPages } from "./page-builder.ts";
 import { twentySources, type PersonSources } from "./person-lookup.ts";
 import { mountMcp } from "./mcp.ts";
 import { clientIp, isMachineEndpoint, mountOauth } from "./oauth.ts";
-import { createSalesforce } from "./salesforce.ts";
+import { createSalesforce, prepareMergeRevocation } from "./salesforce.ts";
 import { createSalesforceRoutes, asSalesforceError } from "./salesforce-routes.ts";
 import { OauthStore } from "./oauth-store.ts";
 import { authorizeUrl, decodeFlow, encodeFlow, exchangeCode, FLOW_COOKIE, FLOW_MAX_AGE_S, metadata, newFlow, safeNext, sameValue, verifyIdToken } from "./oidc.ts";
@@ -1003,11 +1003,22 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
       send(res, 409, { error: "Confirm to merge. Nothing has moved yet.", dry_run: true, from_email: fromUser.email, to_email: toUser.email, ...countMerge(store.database, fromUser.id) });
       return;
     }
-    // The source account's Salesforce link is sealed to that account and never moves: ask Salesforce to revoke it, then the merge deletes the row.
-    await salesforce?.disconnect(fromUser.id).catch(() => undefined);
+    // Revoke only the source seller's grant, after explicit confirmation. A busy link must finish first.
+    let revocation: boolean | null = null;
+    if (salesforce) {
+      try {
+        revocation = (await salesforce.disconnect(fromUser.id)).revocation_confirmed;
+      } catch (error) {
+        throw asSalesforceError(error);
+      }
+    }
+    const revoke = salesforce ? null : prepareMergeRevocation(fromUser.id, {
+      cfg: config.salesforce, db: store.database, key: config.secretsKey, fetch: overrides.salesforce?.fetch,
+    });
     const result = mergeUsers(store, me.email, fromUser.id, toUser.id, canOriginate);
+    if (!salesforce && result.revoked.salesforce_links) revocation = revoke ? await revoke() : false;
     console.log(`accounts merged by owner: ${fromUser.id} -> ${toUser.id}`);
-    send(res, 200, { merged: true, from_email: fromUser.email, to_email: toUser.email, ...result });
+    send(res, 200, { merged: true, from_email: fromUser.email, to_email: toUser.email, salesforce_revocation_confirmed: revocation, ...result });
   });
 
   // First-login privacy consent.

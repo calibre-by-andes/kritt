@@ -36,13 +36,13 @@ export class SalesforceLinkStore {
     return link;
   }
 
-  /** The link and its refresh token. A row that does not open is deleted and reported as lost (null token). */
-  open(userId: string): { link: SalesforceLink; refresh: string } | "lost" | null {
+  /** A failed open normally drops the lost grant. During a merge only the merge transaction may remove it. */
+  open(userId: string, { dropLost = true } = {}): { link: SalesforceLink; refresh: string } | "lost" | null {
     const r = this.row(userId);
     if (!r) return null;
     const refresh = openSecret(r.sealed, this.key, this.aad(r));
     if (!refresh) {
-      this.delete(userId);
+      if (dropLost) this.delete(userId);
       return "lost";
     }
     const { sealed: _sealed, ...link } = r;

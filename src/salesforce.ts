@@ -10,7 +10,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { createSalesforceProposals } from "./salesforce-proposals.ts";
 import type { ChangeInput, ChangeRow } from "./changes.ts";
 import { z } from "zod";
-import { isInstanceOrigin, SF_CALLBACK_PATH, SF_SCOPE, type SalesforceConfig } from "./salesforce-config.ts";
+import { isInstanceOrigin, sfOrigin, SF_CALLBACK_PATH, SF_SCOPE, type SalesforceConfig } from "./salesforce-config.ts";
 import { Fault, discard, readJson, request, type Fetch } from "./salesforce-net.ts";
 import { SalesforceLinkStore, type SalesforceLink } from "./salesforce-store.ts";
 
@@ -102,6 +102,27 @@ export function parseLimitsHeader(header: string | null): Limits | null {
 }
 const below = (cap: Limits | null) => cap !== null && cap.remaining * 10 < cap.max;
 
+async function revoke(io: Fetch, loginOrigin: string, token: string): Promise<boolean> {
+  try {
+    const r = await request(io, new URL("/services/oauth2/revoke", loginOrigin), { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token }) });
+    discard(r);
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** While disabled, open only a source grant sealed for this app and host. Wait for the merge to commit before revoking it. */
+export function prepareMergeRevocation(userId: string, deps: Pick<SalesforceDeps, "cfg" | "db" | "fetch"> & { key: Buffer | null }) {
+  const { cfg, db, key } = deps;
+  const loginOrigin = cfg.loginUrl;
+  if (!key || !cfg.clientId || !sfOrigin(loginOrigin)) return null;
+  const links = new SalesforceLinkStore(db, key, { loginOrigin, clientId: cfg.clientId });
+  const opened = links.open(userId, { dropLost: false });
+  if (!opened || opened === "lost") return null;
+  return () => revoke(deps.fetch ?? fetch, loginOrigin, opened.refresh);
+}
+
 export function createSalesforce(deps: SalesforceDeps) {
   const { cfg } = deps;
   const io = deps.fetch ?? fetch;
@@ -113,6 +134,7 @@ export function createSalesforce(deps: SalesforceDeps) {
   const allowedOrgs = new Set(cfg.orgIds);
   const states = new Map<string, { userId: string; verifier: string; cookie: string; until: number }>();
   const busy = new Set<string>();
+  const deferredDrops = new Set<string>();
   const lastQuota = new Map<string, { cap: Limits; at: number }>();
   const quota = (orgId: string) => {
     const sample = lastQuota.get(orgId.slice(0, 15));
@@ -126,6 +148,9 @@ export function createSalesforce(deps: SalesforceDeps) {
       return await fn();
     } finally {
       busy.delete(userId);
+      // Decide records the receipt just after its session resolves. Let that continuation
+      // commit before unlinking cascades to the sealed proposal. Recheck the seat on retry.
+      if (deferredDrops.delete(userId)) setImmediate(() => void dropIfIneligible(userId));
     }
   }
 
@@ -236,14 +261,7 @@ export function createSalesforce(deps: SalesforceDeps) {
       if (opened === null) return { disconnected: true as const, revocation_confirmed: null };
       if (opened === "lost") return { disconnected: true as const, revocation_confirmed: false };
       links.delete(userId);
-      let revoked = false;
-      try {
-        const r = await request(io, new URL("/services/oauth2/revoke", loginOrigin), { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: opened.refresh }) });
-        revoked = r.ok;
-        discard(r);
-      } catch {
-        revoked = false;
-      }
+      const revoked = await revoke(io, loginOrigin, opened.refresh);
       log(`salesforce disconnected user=${userId} revoked=${revoked}`);
       return { disconnected: true as const, revocation_confirmed: revoked };
     });
@@ -251,11 +269,19 @@ export function createSalesforce(deps: SalesforceDeps) {
 
   /** A person who may no longer use their link (no longer an owner, suspended, seat changed): delete it and try to revoke. Safe to call at any time. */
   async function dropIfIneligible(userId: string): Promise<boolean> {
-    const link = links.meta(userId);
-    if (!link || deps.eligible(userId)) return false;
-    await disconnect(userId).catch(() => undefined);
-    links.delete(userId);
-    return true;
+    if (busy.has(userId)) {
+      deferredDrops.add(userId);
+      return false;
+    }
+    try {
+      const link = links.meta(userId);
+      if (!link || deps.eligible(userId)) return false;
+      await disconnect(userId);
+      return true;
+    } catch {
+      log(`salesforce cleanup failed user=${userId}`);
+      return false;
+    }
   }
 
   // ---- reads ----

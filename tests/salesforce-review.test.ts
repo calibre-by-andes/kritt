@@ -58,6 +58,7 @@ test("only a linked, eligible seller with approved writes enabled gets a feed", 
   await wireSalesforce(configured, async (url: string) => url === path ? { proposals: [] } : linked, "https://demo.example/mcp");
   assert.equal(configured.querySelectorAll("code")[0].text, "https://demo.example/mcp");
   assert.match(configured.text, /kritt\.write.*Allow/);
+  assert.match(configured.text, /reconnect Kritt in your assistant/);
   assert.ok(configured.button("Copy URL"));
   const writes: unknown[] = [];
   let state = "pending";

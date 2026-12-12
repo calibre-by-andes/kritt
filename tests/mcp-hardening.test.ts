@@ -317,6 +317,47 @@ test("reusing an authorization code revokes the grant it produced", async () => 
   assert.equal(refresh.status, 400, "refresh token revoked");
 });
 
+test("migrating legacy approvals preserves Kritt writes without granting Salesforce consent", (ctx) => {
+  const file = path.join(dir, `unit-${dbCount++}.sqlite`);
+  const before = openStore(file);
+  const oauth = new OauthStore(before);
+  const user = before.createUser("migration@example.com", "Seller", "long-password-1", "active");
+  const client = oauth.registerClient("Assistant", ["https://example.com/callback"], null);
+  const input = { user_id: user.id, client_id: client.id, resource: "https://example.com/mcp", scope: "kritt.read kritt.write", redirect_uri: client.redirect_uris[0], challenge: "x" };
+  const pair = oauth.issueTokens(oauth.createGrant(input), input.scope);
+  const code = oauth.createCode(input);
+  const pending = oauth.createRequest({ ...input, state: null });
+  // Recreate the previous schema with a live grant, an unspent code and an open form.
+  before.database.exec(`ALTER TABLE oauth_requests DROP COLUMN sf_consent_hash;
+    ALTER TABLE oauth_codes DROP COLUMN sf_consent_version;
+    ALTER TABLE oauth_grants DROP COLUMN sf_consent_version;`);
+  before.close();
+
+  const after = openStore(file);
+  ctx.after(() => after.close());
+  const upgraded = new OauthStore(after);
+  const existing = upgraded.lookupAccess(pair.access_token)!;
+  assert.deepEqual(existing.grantedScopes, ["kritt.read", "kritt.write"]);
+  assert.equal(existing.sfConsentVersion, 0);
+  const redeemed = upgraded.redeemCode(code)!;
+  assert.equal(redeemed.sf_consent_version, 0);
+  const exchanged = upgraded.issueTokens(upgraded.createGrant(redeemed), redeemed.scope);
+  assert.equal(upgraded.lookupAccess(exchanged.access_token)!.sfConsentVersion, 0);
+  assert.equal(upgraded.consumeRequest(pending, user.id, null)!.salesforceOffered, false);
+});
+
+test("the Salesforce disclosure is single-use and bound to the signed-in seller and request", (ctx) => {
+  const store = openStore(":memory:");
+  ctx.after(() => store.close());
+  const oauth = new OauthStore(store);
+  const request = () => oauth.createRequest({ client_id: "c", redirect_uri: "r", challenge: "x", scope: "kritt.read kritt.write", resource: "r", state: null });
+  const id = request();
+  const proof = oauth.offerSalesforceConsent(id, "a");
+  assert.equal(oauth.consumeRequest(request(), "a", proof), null);
+  assert.equal(oauth.consumeRequest(id, "b", proof), null);
+  assert.equal(oauth.consumeRequest(id, "a", proof), null);
+});
+
 test("code lifetime is 60 seconds", () => {
   assert.equal(CODE_TTL_S, 60);
   const store = openStore(path.join(dir, `unit-${dbCount++}.sqlite`), "WAL");

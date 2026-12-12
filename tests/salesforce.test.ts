@@ -4,7 +4,12 @@
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import test from "node:test";
+import { createChanges } from "../src/changes.ts";
 import { loadConfig } from "../src/config.ts";
+import { OauthStore } from "../src/oauth-store.ts";
+import { createSalesforce } from "../src/salesforce.ts";
+import { SalesforceLinkStore } from "../src/salesforce-store.ts";
+import { openStore } from "../src/store.ts";
 import { SF_TOOL_SPECS } from "../src/mcp-profile.ts";
 import { openSecret, sealSecret, secretsKeyFrom } from "../src/seal.ts";
 import { setup } from "./bot-fixture.ts";
@@ -124,7 +129,7 @@ function requests(base: string, writesEnabled = false) {
   }
 
   /** authorize -> consent -> token for /mcp. Null when the consent page refuses the account. */
-  async function connector(cookie: string, write = false): Promise<string | null> {
+  async function connect(cookie: string, write: boolean, opts: { oldForm?: boolean; submitAs?: string } = {}) {
     const client = (await jpost("/oauth/register", { client_name: "Claude", redirect_uris: [REDIRECT] })).json!;
     const verifier = randomBytes(40).toString("base64url");
     const q = new URLSearchParams({ response_type: "code", client_id: client.client_id, redirect_uri: REDIRECT, code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256", state: "s", scope: write ? "kritt.read kritt.write" : "kritt.read", resource: MCP });
@@ -137,16 +142,27 @@ function requests(base: string, writesEnabled = false) {
       assert.equal(page.text.includes("Propose Salesforce activities"), writesEnabled);
       assert.equal(page.text.includes("It never changes a CRM"), !writesEnabled);
     }
-    const done = await raw(consent, { method: "POST", cookie, headers: { "content-type": "application/x-www-form-urlencoded" }, body: write ? "decision=allow&write=1" : "decision=allow" });
+    const form = new URLSearchParams({ decision: "allow" });
+    if (write) form.set("write", "1");
+    const proof = /name="sf_consent" value="([^"]+)"/.exec(page.text)?.[1];
+    if (proof && !opts.oldForm) form.set("sf_consent", proof);
+    const done = await raw(consent, { method: "POST", cookie: opts.submitAs ?? cookie, headers: { "content-type": "application/x-www-form-urlencoded" }, body: form.toString() });
+    if (opts.submitAs) assert.equal(done.status, 400, "switching sellers invalidates the displayed disclosure");
     if (done.status !== 302) return null;
     const code = new URL(done.headers.get("location")!).searchParams.get("code")!;
     const tokens = await raw("/oauth/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: REDIRECT, client_id: client.client_id, code_verifier: verifier }).toString() });
-    return tokens.status === 200 ? (tokens.json!.access_token as string) : null;
+    return tokens.status === 200 ? { access: tokens.json!.access_token as string, refresh: tokens.json!.refresh_token as string, client: client.client_id as string, scope: tokens.json!.scope as string } : null;
+  }
+  async function connector(cookie: string, write = false): Promise<string | null> {
+    return (await connect(cookie, write))?.access ?? null;
   }
   let rid = 1;
   const rpc = (token: string, method: string, params: Json = {}, path = "/mcp") => raw(path, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${token}` }, body: JSON.stringify({ jsonrpc: "2.0", id: rid++, method, params }) });
   const tool = (token: string, name: string, args: Json = {}) => rpc(token, "tools/call", { name, arguments: args });
-  return { raw, disconnect, link, connector, rpc, tool };
+  const instructions = async (token: string) => (await rpc(token, "initialize", {
+    protocolVersion: "2025-03-26", clientInfo: { name: "review-test", version: "1" }, capabilities: {},
+  })).json!.result.instructions as string;
+  return { raw, disconnect, link, connect, connector, rpc, tool, instructions };
 }
 const { raw, disconnect, link, connector, rpc, tool } = requests(base);
 const result = (r: Awaited<ReturnType<typeof tool>>) => r.json!.result as { isError?: boolean; content: { text: string }[] };
@@ -215,6 +231,55 @@ test("while the connector is off the routes answer 404", async () => {
   }
 });
 
+test("with the connector off, a confirmed merge still revokes only the source seller's refresh token", async (ctx) => {
+  const off = await setup({
+    localOnly: true, legacy: false, env: { ...SF_ENV, KRITT_SF_ENABLED: "0", KRITT_SF_CLIENT_SECRET: "" },
+    overrides: { salesforce: { fetch: sfFetch } },
+  });
+  ctx.after(() => off.close());
+  const admin = await off.signUp("owner@example.com");
+  const to = off.store.userByEmail("owner@example.com")!;
+  const from = off.store.createUser("owner2@example.com", "Source", "long-password");
+  const links = new SalesforceLinkStore(off.store.database, secretsKeyFrom(secretsKey)!, {
+    loginOrigin: "https://login.salesforce.com", clientId: SF_ENV.KRITT_SF_CLIENT_ID,
+  });
+  for (const [user, c] of [[from, "F"], [to, "T"]] as const) {
+    links.put({ userId: user.id, orgId: ORG, sfUserId: sfUser(c), instanceOrigin: INSTANCE }, "rt-" + c);
+  }
+  const merge = (confirm: boolean, source = from) => off.call(admin, "/api/admin/users/merge", "POST", {
+    from_email: source.email, to_email: to.email, confirm,
+  });
+  const before = trace.length;
+  assert.equal((await off.call(admin, "/api/salesforce/status")).status, 404);
+  assert.equal((await merge(false)).json.revoked.salesforce_links, 1);
+  assert.equal(trace.length, before);
+  off.store.database.exec("CREATE TRIGGER block_merge BEFORE INSERT ON admin_audit BEGIN SELECT RAISE(ABORT, 'blocked'); END");
+  try {
+    assert.equal((await merge(true)).status, 500);
+    assert.equal(links.meta(from.id)?.sfUserId, sfUser("F"));
+    assert.equal(trace.length, before, "a rolled-back merge cannot revoke a live grant");
+  } finally {
+    off.store.database.exec("DROP TRIGGER block_merge");
+  }
+  const confirmed = await merge(true);
+  assert.equal(confirmed.status, 200);
+  assert.equal(confirmed.json.salesforce_revocation_confirmed, true);
+  assert.deepEqual(trace.slice(before).map(r => [r.method, r.url, r.body]), [
+    ["POST", "https://login.salesforce.com/services/oauth2/revoke", { token: "rt-F" }],
+  ]);
+  assert.equal(links.meta(from.id), null);
+  assert.equal(links.meta(to.id)?.sfUserId, sfUser("T"));
+
+  const old = off.store.createUser("old@example.com", "Old", "long-password");
+  new SalesforceLinkStore(off.store.database, secretsKeyFrom(secretsKey)!, {
+    loginOrigin: "https://login.salesforce.com", clientId: "previous-client",
+  }).put({ userId: old.id, orgId: ORG, sfUserId: sfUser("U"), instanceOrigin: INSTANCE }, "rt-U");
+  const unconfirmed = await merge(true, old);
+  assert.equal(unconfirmed.status, 200);
+  assert.equal(unconfirmed.json.salesforce_revocation_confirmed, false);
+  assert.equal(trace.length, before + 1, "never send a token that no longer matches the app");
+});
+
 // ---- the link flow ----
 
 test("connect sends PKCE S256 and exactly the read scopes, from a same-origin signed-in owner session only", async () => {
@@ -279,6 +344,45 @@ test("linking Salesforce and granting kritt.write still leaves write-back off by
   assert.equal(trace.length, count);
 });
 
+test("a pre-Salesforce write grant stays limited through refresh and another grant's consent", async (ctx) => {
+  const app = await setup({
+    localOnly: true, legacy: false, mcp: true,
+    env: { ...SF_ENV, KRITT_SF_WRITES_ENABLED: "1" },
+    overrides: { salesforce: { fetch: sfFetch } },
+  });
+  ctx.after(() => app.close());
+  const api = requests(app.base, true);
+  const seller = await app.signUp("owner@example.com");
+  assert.equal(reason((await api.link(seller, "ok-Y")).done!), "linked");
+  // A tab opened before rollout only posts decision=allow&write=1.
+  const old = (await api.connect(seller, true, { oldForm: true }))!;
+  assert.equal(old.scope, "kritt.read kritt.write");
+  assert.deepEqual(await listWriteTools(api, old.access), []);
+  const fresh = (await api.connect(seller, true))!;
+  assert.deepEqual(await listWriteTools(api, fresh.access), writeTools);
+  const rotate = async (grant: typeof old) => {
+    const res = await api.raw("/oauth/token", {
+      method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "refresh_token", client_id: grant.client, refresh_token: grant.refresh }).toString(),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.json!.scope, old.scope);
+    return res.json!.access_token as string;
+  };
+  assert.deepEqual(await listWriteTools(api, await rotate(fresh)), writeTools);
+  const count = trace.length;
+  for (const token of [old.access, await rotate(old)]) {
+    const list = (await api.rpc(token, "tools/list")).json!.result.tools as Json[];
+    assert.ok(list.some(t => t.name === "sf_whoami"));
+    assert.ok(list.some(t => t.name === "add_note"));
+    assert.doesNotMatch(JSON.stringify(list), /sf_propose_/);
+    assert.doesNotMatch(await api.instructions(token), /sf_propose_/);
+    const call = await api.tool(token, "sf_propose_task", taskArgs);
+    assert.ok(call.json?.error || call.json?.result?.isError);
+  }
+  assert.equal(trace.length, count, "a direct call with old consent never reaches Salesforce");
+});
+
 // A separate server makes opt-in explicit. The default connector fixture stays read-only throughout.
 test("only the seller can approve, reject and undo proposals made with a write-scoped connection", async (ctx) => {
   const stamp = "2026-12-10T01:02:03.000+0000";
@@ -287,6 +391,7 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   const opportunity: Json = { Id: OPP, Name: "Trial", LastModifiedDate: stamp, NextStep: null, StageName: "Discovery", CloseDate: "2027-01-31", ...originalForecast };
   const writes: { method: string; object: string; body: Json | null }[] = [];
   let task: Json | null = null;
+  let busyMergeStatus: number | undefined;
   const fetchMock = (async (input: URL | string, init: RequestInit = {}) => {
     const url = new URL(String(input));
     if (url.origin !== INSTANCE) return sfFetch(input, init);
@@ -308,6 +413,8 @@ test("only the seller can approve, reject and undo proposals made with a write-s
         return Response.json({ success: true, id: taskId, errors: [] }, { status: 201 });
       }
       if (method === "PATCH" && object === "Opportunity/" + OPP) {
+        // A merge requested before Salesforce returns must leave the seller and link intact.
+        busyMergeStatus ??= (await merge(true)).status;
         assert.equal(headers.get("if-unmodified-since"), new Date(stamp).toUTCString());
         if (body.StageName) Object.assign(opportunity, { Probability: 70, ForecastCategoryName: "Best Case" });
         Object.assign(opportunity, body);
@@ -329,6 +436,11 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   const api = requests(app.base, true);
   const seller = await app.signUp("owner@example.com");
   const other = await app.signUp("owner2@example.com");
+  assert.equal(await api.connect(seller, true, { submitAs: other }), null);
+  const merge = (confirm: boolean) => api.raw("/api/admin/users/merge", {
+    cookie: other, method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ from_email: "owner@example.com", to_email: "owner2@example.com", confirm }),
+  });
   const writer = (await api.connector(seller, true))!;
   const reader = (await api.connector(seller))!;
   assert.ok(reader && writer);
@@ -338,11 +450,8 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   assert.equal((await api.raw("/api/salesforce/status", { cookie: seller })).json!.writes_enabled, true);
   assert.deepEqual(await listWriteTools(api, writer), writeTools);
   assert.deepEqual(await listWriteTools(api, reader), []);
-  const instructions = async (token: string) => (await api.rpc(token, "initialize", {
-    protocolVersion: "2025-03-26", clientInfo: { name: "review-test", version: "1" }, capabilities: {},
-  })).json!.result.instructions as string;
-  assert.match(await instructions(writer), /sf_propose_.*seller.*approve/i);
-  assert.doesNotMatch(await instructions(reader), /sf_propose_/);
+  assert.match(await api.instructions(writer), /sf_propose_.*seller.*approve/i);
+  assert.doesNotMatch(await api.instructions(reader), /sf_propose_/);
   const crmDraft = ((await api.rpc(writer, "tools/list")).json!.result.tools as Json[]).find(t => t.name === "get_crm_update");
   assert.match(crmDraft!.description, /sf_propose_/);
   const denied = await api.tool(reader, "sf_propose_task", taskArgs);
@@ -398,7 +507,12 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   const update = await propose("opportunity", args);
   const snapshot = (await feed()).find((r) => r.id === update)!;
   assert.deepEqual(snapshot.before, { NextStep: null, CloseDate: "2027-01-31", StageName: "Discovery" });
+  const beforeMerge = mock.revoked.length;
   assert.equal(await decide(update, "approve"), 200);
+  assert.equal(busyMergeStatus, 409);
+  assert.equal(app.store.userByEmail("owner@example.com")!.status, "active");
+  assert.equal(mock.revoked.length, beforeMerge);
+  assert.deepEqual(await listWriteTools(api, writer), writeTools);
   assert.deepEqual(writes[2].body, { NextStep: "Prepare quote", CloseDate: "2027-04-01", StageName: "Proposal" });
   const log = (await api.raw("/api/changes", { cookie: seller })).json!.changes as Json[];
   const entry = log.find((r) => r.request_id === update)!;
@@ -431,11 +545,66 @@ test("only the seller can approve, reject and undo proposals made with a write-s
   assert.equal((await feed()).find((r) => r.id === lost)!.status, "failed");
   assert.equal(await decide(lost, "approve"), 409, "a lost reply cannot turn into a second create");
   assert.deepEqual(writes.slice(5).map((x) => x.method), ["POST"]);
-  assert.equal((await api.raw("/api/salesforce/disconnect", { cookie: seller, method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status, 200);
+  // A preview cannot invalidate a live grant. A confirmed merge must remove the
+  // source seller's link and proposals without replacing the destination seller.
+  const destination = (await api.connector(other, true))!;
+  const oauth = new OauthStore(app.store);
+  const source = oauth.lookupAccess(writer)!;
+  const unspent = oauth.createCode({
+    ...oauth.grant(source.key)!, sf_consent_version: source.sfConsentVersion, redirect_uri: REDIRECT, challenge: "x",
+  });
+  assert.equal((await merge(false)).json!.revoked.salesforce_links, 1);
+  assert.deepEqual(await listWriteTools(api, writer), writeTools);
+  assert.ok((await feed()).some((r) => r.id === stale));
+  assert.equal((await merge(true)).status, 200);
+  assert.deepEqual(mock.revoked.slice(beforeMerge), ["rt-W"]);
+  assert.deepEqual(await listWriteTools(api, writer), [], "a moved grant cannot propose as the destination");
+  assert.equal(oauth.redeemCode(unspent)!.sf_consent_version, 0, "an unspent code cannot transfer consent either");
+  assert.deepEqual(await listWriteTools(api, destination), writeTools, "the destination keeps its own consent");
+  assert.deepEqual(await feed(other), []);
+  const remaining = app.store.database.prepare("SELECT sf_user FROM salesforce_links").all() as Json[];
+  assert.deepEqual(remaining.map((row) => row.sf_user), [sfUser("X")]);
   assert.equal(app.store.database.prepare("SELECT id FROM salesforce_proposals WHERE id=?").get(update), undefined);
   for (const secret of ["rt-W", "at-W", "rt-X", "at-X", SF_ENV.KRITT_SF_CLIENT_SECRET, "SECRET-PHONE"]) {
     assert.ok(![...responses, ...logs, ...printed].join("\n").includes(secret), "secrets stay out of responses and logs");
   }
+});
+
+test("an eligibility sweep during a PATCH defers revocation until Kritt saves the receipt", async (ctx) => {
+  const dbStore = openStore(":memory:");
+  ctx.after(() => dbStore.close());
+  const seller = dbStore.createUser("owner@example.com", "Owner", "long-password");
+  const changes = createChanges({ store: dbStore, clientFor: () => null, forget: () => {}, isOwner: () => true });
+  const config = loadConfig({ ...SF_ENV, KRITT_SF_WRITES_ENABLED: "1", KRITT_PUBLIC_URL: base });
+  let eligible = true;
+  let patches = 0;
+  const fetchMock = (async (input: URL | string, init: RequestInit = {}) => {
+    const url = new URL(String(input));
+    if (url.origin !== INSTANCE) return sfFetch(input, init);
+    if (!url.pathname.endsWith("/sobjects/Opportunity/" + OPP)) throw new Error("Unexpected Salesforce object");
+    if (init.method === "GET") return Response.json({ Id: OPP, Name: "Trial", NextStep: null, LastModifiedDate: "2026-12-10T01:02:03Z" });
+    if (init.method !== "PATCH") throw new Error("Unexpected Salesforce method");
+    patches++;
+    // Ownership changes after dispatch but before Salesforce returns the response.
+    eligible = false;
+    await sf.sweep();
+    assert.equal(sf.usable(seller.id), null);
+    assert.ok(sf.links.meta(seller.id), "the in-flight proposal still needs its link");
+    return new Response(null, { status: 204 });
+  }) as typeof fetch;
+  const sf = createSalesforce({
+    cfg: config.salesforce, publicUrl: base, db: dbStore.database, key: config.secretsKey!,
+    eligible: () => eligible, journal: changes.log, fetch: fetchMock,
+  });
+  refresh.Q = "rt-Q";
+  sf.links.put({ userId: seller.id, orgId: ORG, sfUserId: sfUser("Q"), instanceOrigin: INSTANCE }, refresh.Q);
+  const proposal = await sf.proposals!.propose(seller.id, { op: "opportunity", input: { opportunity_id: OPP, next_step: "Prepare quote" } });
+  const before = mock.revoked.length;
+  const receipt = await sf.proposals!.approve(seller.id, proposal.id);
+  await ctx.waitFor(() => assert.deepEqual(mock.revoked.slice(before), ["rt-Q"]));
+  assert.equal(patches, 1);
+  assert.equal(sf.links.meta(seller.id), null);
+  assert.ok(dbStore.prepare("SELECT id FROM change_log WHERE id=? AND request_id=?").get(receipt.id, proposal.id));
 });
 
 test("a state is single-use, expires after 5 minutes, and is bound to the browser cookie and the Kritt user", async () => {
