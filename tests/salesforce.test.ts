@@ -1,4 +1,4 @@
-// The read-only Salesforce connector inside Kritt (src/salesforce*.ts). Salesforce is a mock behind the app's injected fetch: no live call, no network.
+// The Salesforce connector inside Kritt (src/salesforce*.ts). Salesforce is a mock behind the app's injected fetch: no live call, no network.
 // Covers: the feature is off unless configured, the link flow (PKCE, state, cookie, scopes, org), per-person sealing of the stored tokens, the walls on /mcp,
 // read-only bounded SOQL, rotation and revoke, and that no token, code or state reaches a log line.
 import assert from "node:assert/strict";
@@ -85,10 +85,9 @@ const sfFetch = (async (input: unknown, init: RequestInit = {}) => {
 }) as typeof fetch;
 
 const clock = { offset: 0 };
-const t = await setup({ legacy: false, mcp: true, env: SF_ENV, overrides: { salesforce: { fetch: sfFetch, now: () => Date.now() + clock.offset, log: (line: string) => logs.push(line) } } });
+const t = await setup({ localOnly: true, legacy: false, mcp: true, env: SF_ENV, overrides: { salesforce: { fetch: sfFetch, now: () => Date.now() + clock.offset, log: (line: string) => logs.push(line) } } });
 const { store, base } = t;
 test.after(async () => { await t.close(); });
-const MCP = `${base}/mcp`;
 const REDIRECT = "https://claude.ai/api/mcp/auth_callback";
 const id = (email: string) => store.userByEmail(email)!.id;
 
@@ -99,47 +98,52 @@ const held = await t.signUp("held@example.com"); //     a non-owner held to the 
 store.database.prepare("UPDATE users SET status = 'active' WHERE id IN (?, ?)").run(id("legacy@example.com"), id("held@example.com"));
 store.database.prepare("UPDATE users SET seat = 'legacy' WHERE id = ?").run(id("legacy@example.com"));
 
-async function raw(p: string, init: { method?: string; headers?: Record<string, string>; body?: string; cookie?: string } = {}) {
-  const res = await fetch(`${base}${p}`, { method: init.method ?? "GET", headers: { ...(init.headers ?? {}), ...(init.cookie ? { cookie: init.cookie } : {}) }, body: init.body, redirect: "manual" });
-  const text = await res.text();
-  let json: Json | null = null;
-  try { json = text ? JSON.parse(text) : null; } catch { json = null; }
-  return { status: res.status, headers: res.headers, text, json };
-}
-const jpost = (p: string, body: unknown) => raw(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-const disconnect = (cookie: string) => raw("/api/salesforce/disconnect", { method: "POST", cookie, headers: { "content-type": "application/json" }, body: "{}" });
 const reason = (r: { headers: Headers }) => new URL(r.headers.get("location")!, base).searchParams.get("salesforce");
-
-/** GET /salesforce/connect, then the callback with a code. Returns what a browser would see at each step. */
-async function link(session: string, code: string) {
-  const start = await raw("/salesforce/connect", { cookie: session });
-  if (start.status !== 302 || !start.headers.get("location")!.startsWith("https://login.salesforce.com/")) return { start, authorize: null as URL | null, done: null as Awaited<ReturnType<typeof raw>> | null, sfCookie: "" };
-  const authorize = new URL(start.headers.get("location")!);
-  const sfCookie = (start.headers.get("set-cookie") || "").split(";")[0];
-  const cb = new URLSearchParams({ state: authorize.searchParams.get("state")!, code });
-  const done = await raw(`/salesforce/callback?${cb}`, { cookie: `${session}; ${sfCookie}` });
-  return { start, authorize, done, sfCookie };
-}
 const rowOf = (email: string) => store.database.prepare("SELECT * FROM salesforce_links WHERE user_id = ?").get(id(email)) as Json | undefined;
+function requests(base: string) {
+  const MCP = `${base}/mcp`;
+  async function raw(p: string, init: { method?: string; headers?: Record<string, string>; body?: string; cookie?: string } = {}) {
+    const res = await fetch(`${base}${p}`, { method: init.method ?? "GET", headers: { ...(init.headers ?? {}), ...(init.cookie ? { cookie: init.cookie } : {}) }, body: init.body, redirect: "manual" });
+    const text = await res.text();
+    let json: Json | null = null;
+    try { json = text ? JSON.parse(text) : null; } catch { json = null; }
+    return { status: res.status, headers: res.headers, text, json };
+  }
+  const jpost = (p: string, body: unknown) => raw(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const disconnect = (cookie: string) => raw("/api/salesforce/disconnect", { method: "POST", cookie, headers: { "content-type": "application/json" }, body: "{}" });
 
-/** authorize -> consent -> token for /mcp. Null when the consent page refuses the account. */
-async function connector(cookie: string): Promise<string | null> {
-  const client = (await jpost("/oauth/register", { client_name: "Claude", redirect_uris: [REDIRECT] })).json!;
-  const verifier = randomBytes(40).toString("base64url");
-  const q = new URLSearchParams({ response_type: "code", client_id: client.client_id, redirect_uri: REDIRECT, code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256", state: "s", scope: "kritt.read", resource: MCP });
-  const first = await raw(`/oauth/authorize?${q}`);
-  if (first.status !== 302) return null;
-  const consent = first.headers.get("location")!;
-  if ((await raw(consent, { cookie })).status !== 200) return null;
-  const done = await raw(consent, { method: "POST", cookie, headers: { "content-type": "application/x-www-form-urlencoded" }, body: "decision=allow" });
-  if (done.status !== 302) return null;
-  const code = new URL(done.headers.get("location")!).searchParams.get("code")!;
-  const tokens = await raw("/oauth/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: REDIRECT, client_id: client.client_id, code_verifier: verifier }).toString() });
-  return tokens.status === 200 ? (tokens.json!.access_token as string) : null;
+  /** GET /salesforce/connect, then the callback with a code. Returns what a browser would see at each step. */
+  async function link(session: string, code: string) {
+    const start = await raw("/salesforce/connect", { cookie: session });
+    if (start.status !== 302 || !start.headers.get("location")!.startsWith("https://login.salesforce.com/")) return { start, authorize: null as URL | null, done: null as Awaited<ReturnType<typeof raw>> | null, sfCookie: "" };
+    const authorize = new URL(start.headers.get("location")!);
+    const sfCookie = (start.headers.get("set-cookie") || "").split(";")[0];
+    const cb = new URLSearchParams({ state: authorize.searchParams.get("state")!, code });
+    const done = await raw(`/salesforce/callback?${cb}`, { cookie: `${session}; ${sfCookie}` });
+    return { start, authorize, done, sfCookie };
+  }
+
+  /** authorize -> consent -> token for /mcp. Null when the consent page refuses the account. */
+  async function connector(cookie: string, write = false): Promise<string | null> {
+    const client = (await jpost("/oauth/register", { client_name: "Claude", redirect_uris: [REDIRECT] })).json!;
+    const verifier = randomBytes(40).toString("base64url");
+    const q = new URLSearchParams({ response_type: "code", client_id: client.client_id, redirect_uri: REDIRECT, code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256", state: "s", scope: write ? "kritt.read kritt.write" : "kritt.read", resource: MCP });
+    const first = await raw(`/oauth/authorize?${q}`);
+    if (first.status !== 302) return null;
+    const consent = first.headers.get("location")!;
+    if ((await raw(consent, { cookie })).status !== 200) return null;
+    const done = await raw(consent, { method: "POST", cookie, headers: { "content-type": "application/x-www-form-urlencoded" }, body: write ? "decision=allow&write=1" : "decision=allow" });
+    if (done.status !== 302) return null;
+    const code = new URL(done.headers.get("location")!).searchParams.get("code")!;
+    const tokens = await raw("/oauth/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: REDIRECT, client_id: client.client_id, code_verifier: verifier }).toString() });
+    return tokens.status === 200 ? (tokens.json!.access_token as string) : null;
+  }
+  let rid = 1;
+  const rpc = (token: string, method: string, params: Json = {}, path = "/mcp") => raw(path, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${token}` }, body: JSON.stringify({ jsonrpc: "2.0", id: rid++, method, params }) });
+  const tool = (token: string, name: string, args: Json = {}) => rpc(token, "tools/call", { name, arguments: args });
+  return { raw, disconnect, link, connector, rpc, tool };
 }
-let rid = 1;
-const rpc = (token: string, method: string, params: Json = {}, path = "/mcp") => raw(path, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${token}` }, body: JSON.stringify({ jsonrpc: "2.0", id: rid++, method, params }) });
-const tool = (token: string, name: string, args: Json = {}) => rpc(token, "tools/call", { name, arguments: args });
+const { raw, disconnect, link, connector, rpc, tool } = requests(base);
 const result = (r: Awaited<ReturnType<typeof tool>>) => r.json!.result as { isError?: boolean; content: { text: string }[] };
 const data = (r: Awaited<ReturnType<typeof tool>>) => JSON.parse(result(r).content[1].text) as Json;
 /** A call to a tool that is not registered for this caller: a JSON-RPC error or a tool error, and never a result. */
@@ -247,6 +251,175 @@ test("the code exchange proves PKCE, pins org, user and instance, and stores onl
   assert.equal(status.callback_url, `${base}/salesforce/callback`);
   assert.ok(!JSON.stringify(status).includes("rt-A"));
   assert.equal(reason(await raw("/salesforce/connect", { cookie: owner })), "disconnect_before_relink");
+});
+
+const writeTools = ["sf_propose_activity", "sf_propose_opportunity", "sf_propose_task"];
+const listWriteTools = async (api: ReturnType<typeof requests>, token: string) =>
+  ((await api.rpc(token, "tools/list")).json!.result.tools as Json[]).map((x) => x.name as string).filter((n) => n.startsWith("sf_propose_")).sort();
+const taskArgs = { target_id: ACCOUNT, subject: "Arrange the trial", due_date: "2027-02-02" };
+const proposals = "/api/salesforce/proposals";
+
+test("linking Salesforce and granting kritt.write still leaves write-back off by default", async () => {
+  const api = requests(base);
+  const token = (await api.connector(owner, true))!;
+  assert.ok(token);
+  const status = (await raw("/api/salesforce/status", { cookie: owner })).json!;
+  assert.equal(status.usable, true);
+  assert.equal(status.writes_enabled, false);
+  assert.deepEqual(await listWriteTools(api, token), []);
+  const count = trace.length;
+  const call = await api.tool(token, "sf_propose_task", taskArgs);
+  assert.ok(call.json?.error || call.json?.result?.isError);
+  assert.equal((await raw(proposals, { cookie: owner })).status, 404);
+  assert.equal(trace.length, count);
+});
+
+// A separate server makes opt-in explicit. The default connector fixture stays read-only throughout.
+test("only the seller can approve, reject and undo proposals made with a write-scoped connection", async (ctx) => {
+  const stamp = "2026-12-10T01:02:03.000+0000";
+  const taskId = "00T" + "T".repeat(12);
+  const opportunity: Json = { Id: OPP, Name: "Trial", LastModifiedDate: stamp, NextStep: null, StageName: "Discovery", CloseDate: "2027-01-31" };
+  const writes: { method: string; object: string; body: Json | null }[] = [];
+  let task: Json | null = null;
+  const fetchMock = (async (input: URL | string, init: RequestInit = {}) => {
+    const url = new URL(String(input));
+    if (url.origin !== INSTANCE) return sfFetch(input, init);
+    const headers = new Headers(init.headers);
+    assert.equal(init.redirect, "error");
+    assert.equal(headers.get("authorization"), "Bearer at-W", "use the seller's Salesforce login");
+    const object = url.pathname.split("/sobjects/")[1];
+    const method = init.method ?? "GET";
+    if (method === "GET") {
+      if (object === "Account/" + ACCOUNT) return Response.json({ Id: ACCOUNT, Name: "Sample", Phone: "SECRET-PHONE" });
+      if (object === "Opportunity/" + OPP) return Response.json(opportunity);
+      if (object === "Task/" + taskId && task) return Response.json(task);
+    } else {
+      const body = init.body ? JSON.parse(String(init.body)) : null;
+      writes.push({ method, object, body });
+      if (method === "POST" && object === "Task") {
+        task = { ...body, Id: taskId, CreatedDate: stamp, LastModifiedDate: stamp };
+        if (body.Subject === "Lost response") throw new Error("Salesforce accepted this Task but the reply was lost");
+        return Response.json({ success: true, id: taskId, errors: [] }, { status: 201 });
+      }
+      if (method === "PATCH" && object === "Opportunity/" + OPP) {
+        assert.equal(headers.get("if-unmodified-since"), new Date(stamp).toUTCString());
+        Object.assign(opportunity, body);
+        return new Response(null, { status: 204 });
+      }
+      if (method === "DELETE" && object === "Task/" + taskId && task) {
+        task = null;
+        return new Response(null, { status: 204 });
+      }
+    }
+    throw new Error("Unexpected Salesforce operation");
+  }) as typeof fetch;
+  const app = await setup({
+    localOnly: true, legacy: false, mcp: true,
+    env: { ...SF_ENV, KRITT_OWNER_EMAILS: "owner@example.com,owner2@example.com", KRITT_SF_WRITES_ENABLED: "1" },
+    overrides: { salesforce: { fetch: fetchMock, log: (s: string) => logs.push(s) } },
+  });
+  ctx.after(() => app.close());
+  const api = requests(app.base);
+  const seller = await app.signUp("owner@example.com");
+  const other = await app.signUp("owner2@example.com");
+  const writer = (await api.connector(seller, true))!;
+  const reader = (await api.connector(seller))!;
+  assert.ok(reader && writer);
+  assert.deepEqual(await listWriteTools(api, writer), [], "no usable Salesforce link");
+  assert.equal(reason((await api.link(seller, "ok-W")).done!), "linked");
+  assert.equal(reason((await api.link(other, "ok-X")).done!), "linked");
+  assert.equal((await api.raw("/api/salesforce/status", { cookie: seller })).json!.writes_enabled, true);
+  assert.deepEqual(await listWriteTools(api, writer), writeTools);
+  assert.deepEqual(await listWriteTools(api, reader), []);
+  const denied = await api.tool(reader, "sf_propose_task", taskArgs);
+  assert.ok(denied.json?.error || denied.json?.result?.isError);
+
+  const responses: string[] = [];
+  const feed = async (cookie = seller) => {
+    const r = await api.raw(proposals, { cookie });
+    assert.equal(r.status, 200);
+    responses.push(r.text);
+    return r.json!.proposals as Json[];
+  };
+  const propose = async (op: string, args: Json): Promise<string> => {
+    const r = await api.tool(writer, "sf_propose_" + op, args);
+    assert.ok(r.json?.result && !r.json.result.isError);
+    responses.push(r.text);
+    const id = data(r).id;
+    assert.equal(typeof id, "string");
+    return id;
+  };
+  const decide = async (id: string, action: "approve" | "reject" | "undo", cookie = seller) => {
+    const r = await api.raw(proposals + "/" + id + "/" + action, { cookie, method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    responses.push(r.text);
+    return r.status;
+  };
+  assert.deepEqual(await feed(), []);
+  const rejected = await propose("task", taskArgs);
+  assert.equal(await propose("task", taskArgs), rejected, "one review card for a repeated proposal");
+  assert.deepEqual(await feed(other), []);
+  assert.equal(await decide(rejected, "approve", other), 404);
+  assert.equal(await decide(rejected, "reject"), 200);
+  assert.equal(await decide(rejected, "approve"), 409);
+  assert.equal((await feed())[0].status, "rejected");
+  const activity = await propose("activity", { target_id: ACCOUNT, kind: "email", subject: "Confirmed date" });
+  const pending = (await feed()).find((r) => r.id === activity)!;
+  assert.equal(pending.status, "pending");
+  assert.equal(pending.after.Subject, "Confirmed date");
+  const bearer = await api.raw(proposals + "/" + activity + "/approve", {
+    method: "POST", headers: { authorization: "Bearer " + writer, "content-type": "application/json" }, body: "{}",
+  });
+  assert.ok([401, 403].includes(bearer.status), "the agent has no web approval authority");
+  assert.equal(writes.length, 0);
+  assert.deepEqual((await Promise.all([decide(activity, "approve"), decide(activity, "approve")])).sort(), [200, 409]);
+  assert.deepEqual(writes, [{ method: "POST", object: "Task", body: { Subject: "Confirmed date", Status: "Completed", WhatId: ACCOUNT, Type: "Email" } }]);
+  assert.equal((await feed()).find((r) => r.id === activity)!.can_undo, true);
+  assert.equal(await decide(activity, "undo", other), 404);
+  assert.equal(await decide(activity, "undo"), 200);
+  assert.equal(await decide(activity, "undo"), 409);
+  assert.equal((await feed()).find((r) => r.id === activity)!.status, "undone");
+  assert.equal(writes[1].object, "Task/" + taskId);
+
+  const args = { opportunity_id: OPP, next_step: "Prepare quote", close_date: "2027-04-01", stage: "Proposal" };
+  const update = await propose("opportunity", args);
+  const snapshot = (await feed()).find((r) => r.id === update)!;
+  assert.deepEqual(snapshot.before, { NextStep: null, CloseDate: "2027-01-31", StageName: "Discovery" });
+  assert.equal(await decide(update, "approve"), 200);
+  assert.deepEqual(writes[2].body, { NextStep: "Prepare quote", CloseDate: "2027-04-01", StageName: "Proposal" });
+  const log = (await api.raw("/api/changes", { cookie: seller })).json!.changes as Json[];
+  const entry = log.find((r) => r.request_id === update)!;
+  assert.equal(entry.record_type, "salesforce");
+  assert.equal(JSON.stringify(entry).includes("Prepare quote"), false, "shared log holds only the receipt");
+  const sealed = app.store.database.prepare("SELECT payload FROM salesforce_proposals WHERE id=?").get(update) as Json;
+  assert.ok(!sealed.payload.includes("Prepare quote"), "proposal values sealed at rest");
+  const undoFromLog = (cookie: string) => api.raw("/api/changes/" + entry.id + "/undo", {
+    cookie, method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+  });
+  assert.equal((await undoFromLog(other)).status, 404, "even another owner cannot undo a seller's update");
+  assert.equal((await undoFromLog(seller)).status, 200);
+  assert.equal(await decide(update, "undo"), 409);
+  assert.ok(app.store.database.prepare("SELECT id FROM change_log WHERE id=? AND undone_at IS NOT NULL").get(entry.id));
+  assert.deepEqual(writes[3].body, snapshot.before);
+
+  const stale = await propose("opportunity", { opportunity_id: OPP, stage: "Review" });
+  opportunity.StageName = "Negotiation";
+  assert.equal(await decide(stale, "approve"), 409);
+  const later = await propose("opportunity", { opportunity_id: OPP, next_step: "Phone buyer" });
+  assert.equal(await decide(later, "approve"), 200);
+  opportunity.NextStep = "Another seller's edit";
+  assert.equal(await decide(later, "undo"), 409);
+  assert.equal(opportunity.NextStep, "Another seller's edit");
+  assert.deepEqual(writes.map((x) => x.method), ["POST", "DELETE", "PATCH", "PATCH", "PATCH"]);
+  const lost = await propose("task", { ...taskArgs, subject: "Lost response" });
+  assert.equal(await decide(lost, "approve"), 502);
+  assert.equal((await feed()).find((r) => r.id === lost)!.status, "failed");
+  assert.equal(await decide(lost, "approve"), 409, "a lost reply cannot turn into a second create");
+  assert.deepEqual(writes.slice(5).map((x) => x.method), ["POST"]);
+  assert.equal((await api.raw("/api/salesforce/disconnect", { cookie: seller, method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status, 200);
+  assert.equal(app.store.database.prepare("SELECT id FROM salesforce_proposals WHERE id=?").get(update), undefined);
+  for (const secret of ["rt-W", "at-W", "rt-X", "at-X", SF_ENV.KRITT_SF_CLIENT_SECRET, "SECRET-PHONE"]) {
+    assert.ok(![...responses, ...logs, ...printed].join("\n").includes(secret), "secrets stay out of responses and logs");
+  }
 });
 
 test("a state is single-use, expires after 5 minutes, and is bound to the browser cookie and the Kritt user", async () => {

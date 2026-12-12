@@ -172,7 +172,7 @@ const oauthError = (res: http.ServerResponse, status: number, error: string, des
 
 export const SCOPE_TEXT: Record<Scope, string> = {
   "kritt.read": "Read your boards: meeting summaries, notes, the board cards and the CRM update draft.",
-  "kritt.write": "Add notes to your boards. Nothing else is changed or deleted.",
+  "kritt.write": "Add notes to your boards. If Salesforce proposals are enabled, suggest changes that you review in Kritt. Only you can approve a Salesforce write.",
 };
 
 export function mountOauth(deps: OauthDeps) {

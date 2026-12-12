@@ -1,4 +1,4 @@
-// Read-only Salesforce connector: which settings it reads, and when it is on.
+// Salesforce connector (read-only by default): which settings it reads, and when it is on.
 // On only when KRITT_SF_ENABLED=1 with an External Client App key and secret, at least one allowed org id, KRITT_PUBLIC_URL
 // (the callback is its origin + /salesforce/callback) and KRITT_SECRETS_KEY (it encrypts the stored refresh tokens). Secret values are never logged.
 
@@ -9,6 +9,8 @@ export const DEFAULT_SF_API_VERSION = "v65.0";
 
 export type SalesforceConfig = {
   enabled: boolean;
+  /** A second opt-in. Only a person in Kritt can approve a proposed change. */
+  writesEnabled: boolean;
   /** Why the connector is off when KRITT_SF_ENABLED=1 was asked for (no secret text). Empty when on or not asked for. */
   offReason: string;
   clientId: string;
@@ -52,5 +54,5 @@ export function salesforceFrom(env: NodeJS.ProcessEnv, ctx: { publicUrl: string;
     else if (!ctx.secretsKey) offReason = "KRITT_SECRETS_KEY is not set (it encrypts the stored Salesforce tokens)";
   }
   const enabled = asked && offReason === "";
-  return { enabled, offReason, clientId: enabled ? clientId : "", clientSecret: enabled ? clientSecret : "", orgIds: enabled ? [...new Set(orgs.map((o) => o.slice(0, 15)))] : [], loginUrl, apiVersion, callsPerMinute: Math.min(600, Math.max(1, Math.floor(Number(env.KRITT_SF_CALLS_PER_MIN)) || 8)) };
+  return { enabled, writesEnabled: enabled && env.KRITT_SF_WRITES_ENABLED === "1", offReason, clientId: enabled ? clientId : "", clientSecret: enabled ? clientSecret : "", orgIds: enabled ? [...new Set(orgs.map((o) => o.slice(0, 15)))] : [], loginUrl, apiVersion, callsPerMinute: Math.min(600, Math.max(1, Math.floor(Number(env.KRITT_SF_CALLS_PER_MIN)) || 8)) };
 }

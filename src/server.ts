@@ -68,7 +68,7 @@ import { twentySources, type PersonSources } from "./person-lookup.ts";
 import { mountMcp } from "./mcp.ts";
 import { clientIp, isMachineEndpoint, mountOauth } from "./oauth.ts";
 import { createSalesforce } from "./salesforce.ts";
-import { createSalesforceRoutes } from "./salesforce-routes.ts";
+import { createSalesforceRoutes, asSalesforceError } from "./salesforce-routes.ts";
 import { OauthStore } from "./oauth-store.ts";
 import { authorizeUrl, decodeFlow, encodeFlow, exchangeCode, FLOW_COOKIE, FLOW_MAX_AGE_S, metadata, newFlow, safeNext, sameValue, verifyIdToken } from "./oidc.ts";
 import { buildZip } from "./zip.ts";
@@ -653,7 +653,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   on("HEAD", "/.well-known/openai-apps-challenge", openaiAppsChallenge);
   /** The bot tools (whoami, check_opportunity, report_activity, lookup_person) need the CRM routes, which are built further down. */
   let botTools: BotTools | null = null;
-  // Read-only Salesforce (src/salesforce.ts), off unless KRITT_SF_ENABLED=1 and complete. Only an active owner of this server may link and use it, on their own
+  // Salesforce (read-only by default, src/salesforce.ts), off unless KRITT_SF_ENABLED=1 and complete. Only an active owner of this server may link and use it, on their own
   // seat: never a directory reviewer or a person held to the space wall (the same walls /mcp applies). Eligibility is asked again on every use.
   if (config.salesforce.offReason) console.log(`salesforce connector is off: ${config.salesforce.offReason}`);
   const salesforceEligible = (userId: string): boolean => {
@@ -668,6 +668,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
         db: store.database,
         key: config.secretsKey,
         eligible: salesforceEligible,
+        journal: (input): import("./changes.ts").ChangeRow => changes.log(input),
         fetch: overrides.salesforce?.fetch,
         now: overrides.salesforce?.now,
         log: overrides.salesforce?.log,
@@ -712,6 +713,14 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   const crm = createCrm({ store, config, view: (boardId) => station.view(boardId), fields: crmFieldsSource, logChange: (i) => changes.log(i), forget: (ws) => deals.forget(ws) });
   crm.mount({ on, requireUser, readJson, send });
   const changes = createChanges({
+    undoSalesforce: async (userId, id) => {
+      if (!salesforce?.proposals) throw new HttpError(404, "Change not found.");
+      try {
+        return await salesforce.proposals.undo(userId, id);
+      } catch (error) {
+        throw asSalesforceError(error);
+      }
+    },
     store,
     clientFor: (userId, ws) => crm.clientFor(userId, null, ws),
     forget: (ws) => deals.forget(ws),

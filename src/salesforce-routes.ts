@@ -13,6 +13,15 @@ import { HttpError, type User } from "./store.ts";
 type Fn = (req: http.IncomingMessage, res: http.ServerResponse, url: URL, params: Record<string, string>, user: User | null) => Promise<void>;
 
 export const SF_MESSAGES: Record<string, string> = {
+  record_not_found: "The record could not be read in Salesforce.",
+  record_changed: "The record changed in Salesforce. Review it there before proposing a new change.",
+  salesforce_denied: "Salesforce denied this action for your account.",
+  salesforce_rejected: "Salesforce rejected the proposed fields. Check your organization's field values and rules.",
+  proposal_not_found: "Proposal not found.",
+  proposal_decided: "That decision is no longer available. Refresh the feed.",
+  undo_expired: "The undo period has ended.",
+  write_uncertain: "Salesforce did not confirm the outcome. Check the record there before making another proposal.",
+  too_many_proposals: "Review your pending Salesforce proposals before adding more.",
   not_available: "Salesforce is not available for this seat.",
   not_linked: "Salesforce is not linked for this account.",
   disconnect_before_relink: "Salesforce is already linked. Disconnect it before linking again.",
@@ -21,11 +30,15 @@ export const SF_MESSAGES: Record<string, string> = {
   account_not_found: "No readable Salesforce account matched that ID.",
   try_again: "A Salesforce operation is in progress. Try again shortly.",
   org_mismatch: "That Salesforce org or user is not the one this Kritt server allows.",
-  scope_mismatch: "Salesforce granted different permissions than the read-only ones Kritt asks for.",
+  scope_mismatch: "Salesforce granted different permissions than Kritt asks for.",
   invalid_oauth_state: "That Salesforce sign-in expired or does not belong to this browser. Start again.",
   invalid_input: "That input is not valid.",
 };
 export const sfMessage = (e: unknown): string => (e instanceof Fault && Object.hasOwn(SF_MESSAGES, e.code) ? SF_MESSAGES[e.code]! : "Kritt could not complete this Salesforce request.");
+
+export function asSalesforceError(error: unknown) {
+  return new HttpError(error instanceof Fault ? error.status : 502, sfMessage(error));
+}
 
 export type SalesforceRouteDeps = {
   /** Null while the feature is off. */
@@ -43,6 +56,7 @@ const clearCookie = `${SF_COOKIE}=; Max-Age=0${cookieAttrs}`;
 
 export function createSalesforceRoutes(deps: SalesforceRouteDeps) {
   const sf = deps.salesforce;
+  const decisionLimit = new Limiter(20, 60_000);
   const connectLimit = new Limiter(10, 60_000);
   const callbackLimit = new Limiter(30, 60_000);
   const log = deps.log ?? ((line: string) => console.log(line));
@@ -105,6 +119,33 @@ export function createSalesforceRoutes(deps: SalesforceRouteDeps) {
       const me = requireSession(user);
       send(res, 200, { ...sf.status(me.id), can_link: sf.canLink(me.id), callback_url: sf.callbackUrl });
     });
+
+    // The MCP surface only proposes. The browser supplies an id and a decision,
+    // never an identity, a token, a destination or a replacement patch.
+    on("GET", "/api/salesforce/proposals", async (_req, res, _url, _p, user) => {
+      if (!sf?.proposals) return off(res);
+      const me = requireSession(user);
+      try {
+        send(res, 200, { proposals: sf.proposals.list(me.id) });
+      } catch (error) {
+        throw asSalesforceError(error);
+      }
+    });
+    const decide = (action: "approve" | "reject" | "undo"): Fn => async (_req, res, _url, p, user) => {
+      if (!sf?.proposals) return off(res);
+      const me = requireSession(user);
+      const delay = decisionLimit.take(me.id);
+      if (delay) return wait(res, delay);
+      try {
+        await sf.proposals[action](me.id, p.id);
+        send(res, 200, { ok: true });
+      } catch (error) {
+        throw asSalesforceError(error);
+      }
+    };
+    on("POST", "/api/salesforce/proposals/:id/approve", decide("approve"));
+    on("POST", "/api/salesforce/proposals/:id/reject", decide("reject"));
+    on("POST", "/api/salesforce/proposals/:id/undo", decide("undo"));
 
     on("POST", "/api/salesforce/disconnect", async (_req, res, _url, _p, user) => {
       if (!sf) return off(res);

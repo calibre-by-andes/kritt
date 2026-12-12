@@ -25,7 +25,7 @@ import { logPersonalTokenRefusal, requestRoute } from "./personal-tokens.ts";
 import { FIELDS } from "./types.ts";
 import { isWorkspace } from "./workspaces.ts";
 
-export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null; /** The read-only Salesforce link and reads (src/salesforce.ts). Unset or null: KRITT_SF_ENABLED is off and the sf_* tools do not exist. */ salesforce?: () => Salesforce | null };
+export type McpDeps = OauthDeps & { stationView: (boardId: string) => ReturnType<typeof stationView>; changed: (boardId: string) => void; crmFields: CrmFieldsSource; /** The bot tools, set once the CRM routes exist. Null until then. */ botTools: () => BotTools | null; /** The optional Salesforce connector (src/salesforce.ts). Unset or null: KRITT_SF_ENABLED is off and the sf_* tools do not exist. */ salesforce?: () => Salesforce | null };
 
 const BOT_PREFIX = "kritt_";
 const boardId = z.string().trim().min(1).max(64).describe("The board id from list_boards.");
@@ -43,6 +43,7 @@ export function mountMcp(deps: McpDeps) {
   // Salesforce meters the org's API calls: KRITT_SF_CALLS_PER_MIN sf_* calls a minute per person (8 by default), on top of the 60.
   const salesforceLimiter = new Limiter(config.salesforce.callsPerMinute, 60_000);
   /** Whether this caller gets the sf_* tools: the feature is on, they are a person (not a bot, not a directory reviewer) and their link is usable now. */
+  const canPropose = (principal: Principal) => Boolean(principal.resource && !principal.bot && principal.grantedScopes.includes("kritt.write"));
   const salesforceFor = (principal: Principal): Salesforce | null => {
     const sf = deps.salesforce?.() ?? null;
     if (!sf || principal.bot || store.spaces.isReviewer(principal.user.id)) return null;
@@ -547,7 +548,7 @@ export function mountMcp(deps: McpDeps) {
     // Read-only Salesforce: registered on /mcp only, and only for a person whose own link is usable now. Anyone else never sees the tools.
     if (!core) {
       const sf = salesforceFor(principal);
-      if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter });
+      if (sf) registerSalesforceTools(server, { userId: user.id, sf, run, limiter: salesforceLimiter, canPropose: canPropose(principal) });
     }
     return server;
   }
