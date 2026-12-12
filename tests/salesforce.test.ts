@@ -100,7 +100,7 @@ store.database.prepare("UPDATE users SET seat = 'legacy' WHERE id = ?").run(id("
 
 const reason = (r: { headers: Headers }) => new URL(r.headers.get("location")!, base).searchParams.get("salesforce");
 const rowOf = (email: string) => store.database.prepare("SELECT * FROM salesforce_links WHERE user_id = ?").get(id(email)) as Json | undefined;
-function requests(base: string) {
+function requests(base: string, writesEnabled = false) {
   const MCP = `${base}/mcp`;
   async function raw(p: string, init: { method?: string; headers?: Record<string, string>; body?: string; cookie?: string } = {}) {
     const res = await fetch(`${base}${p}`, { method: init.method ?? "GET", headers: { ...(init.headers ?? {}), ...(init.cookie ? { cookie: init.cookie } : {}) }, body: init.body, redirect: "manual" });
@@ -131,7 +131,12 @@ function requests(base: string) {
     const first = await raw(`/oauth/authorize?${q}`);
     if (first.status !== 302) return null;
     const consent = first.headers.get("location")!;
-    if ((await raw(consent, { cookie })).status !== 200) return null;
+    const page = await raw(consent, { cookie });
+    if (page.status !== 200) return null;
+    if (write) {
+      assert.equal(page.text.includes("Propose Salesforce activities"), writesEnabled);
+      assert.equal(page.text.includes("It never changes a CRM"), !writesEnabled);
+    }
     const done = await raw(consent, { method: "POST", cookie, headers: { "content-type": "application/x-www-form-urlencoded" }, body: write ? "decision=allow&write=1" : "decision=allow" });
     if (done.status !== 302) return null;
     const code = new URL(done.headers.get("location")!).searchParams.get("code")!;
@@ -319,7 +324,7 @@ test("only the seller can approve, reject and undo proposals made with a write-s
     overrides: { salesforce: { fetch: fetchMock, log: (s: string) => logs.push(s) } },
   });
   ctx.after(() => app.close());
-  const api = requests(app.base);
+  const api = requests(app.base, true);
   const seller = await app.signUp("owner@example.com");
   const other = await app.signUp("owner2@example.com");
   const writer = (await api.connector(seller, true))!;
