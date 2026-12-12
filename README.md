@@ -9,13 +9,22 @@ It has two parts.
 
 > Status: pre-1.0 and not audited. Read `SECURITY.md` before you host it for other people.
 
-## Keep your CRM and choose your agent
+## Why Kritt
 
-You can self-host Kritt’s open-source core without Salesforce or Claude Enterprise. Connect any agent that supports MCP or the REST API.
+- **A harness, not a list of skills.** Skills are pre-built prompts you trigger one at a time. Kritt keeps state, runs on a schedule and enforces limits, so agents can work on their own.
+- **Knows what you sell.** Your sell profile and offerings ground every suggestion and every agent action.
+- **Live meeting coach.** It suggests the next best thing to say during the call, based on the deal's business case.
+- **Proactive agents.** Weekly mandates and rotas let agents prospect and follow up on their own, within a scope you set.
+- **Governed writes.** A person approves every agent write, or can undo it. Spend caps switch an agent off.
+- **Open and portable.** Open source and self-hostable. Works with any CRM (Twenty today; Salesforce in beta, read-only) and with any agent. No Claude Enterprise needed.
 
-- **Deal records.** Kritt stores deals in [Twenty](https://twenty.com), a separate open-source CRM, through its REST API. The optional Salesforce connector is in read-only beta for accounts and open opportunities.
-- **Other CRMs.** The `get_crm_update` MCP tool prepares a meeting update for any CRM. Review it before using your agent’s own connector to save it.
-- **Control.** For every deal field an agent edits through Kritt, you either approve the change first or have 30 days to undo it. Kritt cannot undo changes made through another connector.
+### What you can run here
+
+This repository includes [sell profiles](src/sell-profile.ts), the [live coach](src/coach.ts), [mandates](web/mandate.js) and the [rota](web/rota.html). Connect your agent through MCP or the REST API. Schedule it in its own app and check planned and completed work on Kritt’s rota. Spend caps cover Ask Kritt and the live coach.
+
+Kritt stores deals in [Twenty](https://twenty.com). For deal fields such as stage and next step, you can approve an agent’s proposal before saving or undo an edit within 30 days. The Salesforce beta reads accounts and open opportunities.
+
+The `get_crm_update` MCP tool prepares a meeting update for any CRM. Review it before using your agent’s own connector to save it. Kritt can’t undo changes made through another connector.
 
 Kritt is not affiliated with Salesforce.
 
