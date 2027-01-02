@@ -135,3 +135,53 @@ test("unknown KRITT_PERSONAL_TOKENS value fails closed: a leftover personal toke
     void result;
   } finally { await t.close(); }
 });
+
+test("account export, account deletion, consent and token management take a browser session, never a token of any kind", async () => {
+  const t = await setup({ env: svcEnv });
+  try {
+    const email = "owner@example.com";
+    const owner = await t.signUp(email);
+    const lane = (workspaces: string[]) => ({ lane: { purpose: "Account wall test", allowed_actions: ["create_deal"], workspaces } });
+    const open = await t.makeBot(owner, "No lane yet");
+    const harbor = await t.makeBot(owner, "Harbor only");
+    assert.equal((await t.call(owner, `/api/bots/${harbor.id}/lane`, "PUT", lane(["harbor"]))).status, 200);
+    const both = await t.makeBot(owner, "Both workspaces");
+    assert.equal((await t.call(owner, `/api/bots/${both.id}/lane`, "PUT", lane(["harbor", "summit"]))).status, 200);
+    const service = (await t.call(SERVICE, "/api/service/bots", "POST", { external_id: "seat-x", name: "Seat X" })).json as { token: string };
+    const personal = (await t.call(owner, "/api/tokens", "POST", { label: "personal" })).json as { id: string; token: string };
+    const tokens: [string, string, number][] = [
+      ["bot without a lane", open.token, 403],
+      ["bot with a harbor lane", harbor.token, 403],
+      ["bot with both workspaces", both.token, 403],
+      ["service-issued bot", service.token, 403],
+      ["personal token", personal.token, 403],
+      ["the service token itself", SERVICE, 401],
+    ];
+    for (const [name, token, status] of tokens) {
+      assert.ok(token, name);
+      if (status === 403) assert.ok((await t.call(token, "/api/auth/me")).json.user, `${name} is a live token, so the refusal below is the route's own`);
+      for (const [method, p, body] of [
+        ["GET", "/api/me/export"],
+        ["DELETE", "/api/me", { confirm: email }],
+        ["POST", "/api/me/consent", { accept: true, version: "old" }],
+        ["GET", "/api/tokens"],
+        ["POST", "/api/tokens", { label: "more" }],
+        ["DELETE", `/api/tokens/${personal.id}`],
+      ] as [string, string, unknown?][]) {
+        const r = await t.call(token, p, method, body);
+        assert.equal(r.status, status, `${name}: ${method} ${p} -> ${r.status}`);
+        assert.ok(!r.text.startsWith("PK") && !r.text.includes(email), `${name}: ${method} ${p} returns no account data`);
+      }
+    }
+    // A cookie next to a token does not help the token: the token is the caller.
+    const mixed = await fetch(`${t.base}/api/me/export`, { headers: { cookie: owner, authorization: `Bearer ${personal.token}` } });
+    assert.equal(mixed.status, 403);
+    await mixed.arrayBuffer();
+    // Nothing was deleted, and the person in the browser still has all of it.
+    assert.ok(t.store.userByEmail(email));
+    assert.equal((await t.call(owner, "/api/tokens")).json.tokens.length, 1);
+    const own = await fetch(`${t.base}/api/me/export`, { headers: { cookie: owner } });
+    assert.equal(own.status, 200);
+    assert.equal(Buffer.from(await own.arrayBuffer()).subarray(0, 2).toString(), "PK");
+  } finally { await t.close(); }
+});

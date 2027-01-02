@@ -350,7 +350,7 @@ test("tenant isolation: bob cannot reach any of alice's data on any path", async
     for (const [method, pathname, body] of probes) {
       const res = await call(pathname, { method, body, ...auth });
       if (pathname.startsWith("/api/tokens/")) {
-        assert.equal(res.status, 200, "token delete is scoped to the caller and is a no-op");
+        assert.equal(res.status, "token" in auth ? 403 : 200, "only a browser session manages tokens; there it is scoped to the caller and is a no-op");
         continue;
       }
       assert.equal(res.status, 404, `${method} ${pathname} should be 404 for another user, got ${res.status}`);

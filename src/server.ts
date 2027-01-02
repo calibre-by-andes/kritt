@@ -570,6 +570,16 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
     return user;
   }
 
+  /**
+   * The person in their own browser session, in any access state: a declined or paused account may still take its data and leave.
+   * The full export and the account deletion cover every workspace, so no token of any kind (bot, service-issued or personal) gets them.
+   */
+  function requireOwnSession(user: ReturnType<typeof currentUser>) {
+    const me = requireSignedIn(user);
+    if (me.via !== "session" || me.bot) throw new HttpError(403, "Sign in as yourself. A token cannot do this.");
+    return me;
+  }
+
   /** Signed in, approved, and has accepted the current privacy notice. Every data route goes through this. */
   function requireUser(user: ReturnType<typeof currentUser>) {
     const me = requireSignedIn(user);
@@ -1023,7 +1033,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
 
   // First-login privacy consent.
   on("POST", "/api/me/consent", async (req, res, _url, _params, user) => {
-    const me = requireSignedIn(user);
+    const me = requireOwnSession(user);
     const body = await readJson<{ accept?: boolean; version?: string }>(req);
     if (body.accept !== true || body.version !== PRIVACY_VERSION) throw new HttpError(400, "Tick that you have read the privacy notice.");
     send(res, 200, { user: describe(store.acceptPrivacy(me.id, PRIVACY_VERSION)) });
@@ -1031,7 +1041,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
 
   // Personal export: a zip with export.json (account, boards, notes, transcripts, history) and any kept audio.
   on("GET", "/api/me/export", async (_req, res, _url, _params, user) => {
-    const me = requireSignedIn(user);
+    const me = requireOwnSession(user);
     const data = store.exportUser(me.id);
     const entries = [
       {
@@ -1069,8 +1079,7 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
 
   // Delete everything: confirm with the account email. Hard delete of rows and audio files.
   on("DELETE", "/api/me", async (req, res, _url, _params, user) => {
-    const me = requireSignedIn(user);
-    if (me.bot) throw new HttpError(403, "A bot cannot delete the account.");
+    const me = requireOwnSession(user);
     const body = await readJson<{ confirm?: string }>(req);
     if (String(body.confirm || "").trim().toLowerCase() !== me.email.toLowerCase()) throw new HttpError(400, "Type your email to confirm.");
     const sessionIds = store.sessionIdsForUser(me.id);
@@ -1095,19 +1104,19 @@ export function createApp(config: AppConfig, overrides: { now?: () => number; pe
   });
 
   on("GET", "/api/tokens", async (_req, res, _url, _params, user) => {
-    const me = requireHuman(user);
+    const me = requireSession(user);
     send(res, 200, { tokens: store.listTokens(me.id) });
   });
 
   on("POST", "/api/tokens", async (req, res, _url, _params, user) => {
-    const me = requireHuman(user);
+    const me = requireSession(user);
     if (config.personalTokens === "refuse") throw new HttpError(403, "Personal tokens are retired. Make a bot under Bots and lock its lane.");
     const body = await readJson<{ label?: string }>(req);
     send(res, 201, store.createToken(me.id, body.label || "bot"));
   });
 
   on("DELETE", "/api/tokens/:id", async (_req, res, _url, params, user) => {
-    const me = requireHuman(user);
+    const me = requireSession(user);
     store.deleteToken(me.id, params.id);
     send(res, 200, { ok: true });
   });
